@@ -13,7 +13,7 @@
     "leadTimeDays": 4,
     "supplierName": "MedLine Supply Co.",
     "supplierContact": "orders@medlinesupplyco.example",
-    "lastRestockedAt": "2026-12-13T15:00:00+00:00",
+    "lastRestockedAt": "2026-12-13T22:00:00+00:00",
     "status": "critical",
     "isDemoData": true
   },
@@ -31,7 +31,7 @@
     "leadTimeDays": 3,
     "supplierName": "Cardinal Health",
     "supplierContact": "orders@cardinalhealth.example",
-    "lastRestockedAt": "2026-12-20T15:00:00+00:00",
+    "lastRestockedAt": "2026-12-20T22:00:00+00:00",
     "status": "healthy",
     "isDemoData": true
   },
@@ -49,7 +49,7 @@
     "leadTimeDays": 2,
     "supplierName": "Baxter Healthcare",
     "supplierContact": "orders@baxterhealthcare.example",
-    "lastRestockedAt": "2026-12-23T15:00:00+00:00",
+    "lastRestockedAt": "2026-12-23T22:00:00+00:00",
     "status": "low",
     "isDemoData": true
   },
@@ -67,7 +67,7 @@
     "leadTimeDays": 5,
     "supplierName": "Draeger Medical",
     "supplierContact": "orders@draegermedical.example",
-    "lastRestockedAt": "2026-12-16T15:00:00+00:00",
+    "lastRestockedAt": "2026-12-16T22:00:00+00:00",
     "status": "critical",
     "isDemoData": true
   },
@@ -85,7 +85,7 @@
     "leadTimeDays": 3,
     "supplierName": "BD Diagnostics",
     "supplierContact": "orders@bddiagnostics.example",
-    "lastRestockedAt": "2026-12-18T15:00:00+00:00",
+    "lastRestockedAt": "2026-12-18T22:00:00+00:00",
     "status": "healthy",
     "isDemoData": true
   },
@@ -103,7 +103,7 @@
     "leadTimeDays": 3,
     "supplierName": "McKesson Pharma",
     "supplierContact": "orders@mckessonpharma.example",
-    "lastRestockedAt": "2026-12-23T15:00:00+00:00",
+    "lastRestockedAt": "2026-12-23T22:00:00+00:00",
     "status": "low",
     "isDemoData": true
   },
@@ -121,7 +121,7 @@
     "leadTimeDays": 4,
     "supplierName": "Teleflex Medical",
     "supplierContact": "orders@teleflexmedical.example",
-    "lastRestockedAt": "2026-12-21T15:00:00+00:00",
+    "lastRestockedAt": "2026-12-21T22:00:00+00:00",
     "status": "healthy",
     "isDemoData": true
   },
@@ -139,7 +139,7 @@
     "leadTimeDays": 4,
     "supplierName": "MedLine Supply Co.",
     "supplierContact": "orders@medlinesupplyco.example",
-    "lastRestockedAt": "2026-12-14T15:00:00+00:00",
+    "lastRestockedAt": "2026-12-14T22:00:00+00:00",
     "status": "low",
     "isDemoData": true
   },
@@ -157,7 +157,7 @@
     "leadTimeDays": 3,
     "supplierName": "Ethicon Supply",
     "supplierContact": "orders@ethiconsupply.example",
-    "lastRestockedAt": "2026-12-14T15:00:00+00:00",
+    "lastRestockedAt": "2026-12-14T22:00:00+00:00",
     "status": "healthy",
     "isDemoData": true
   },
@@ -175,7 +175,7 @@
     "leadTimeDays": 2,
     "supplierName": "Stryker Emergency",
     "supplierContact": "orders@strykeremergency.example",
-    "lastRestockedAt": "2026-12-20T15:00:00+00:00",
+    "lastRestockedAt": "2026-12-20T22:00:00+00:00",
     "status": "critical",
     "isDemoData": true
   },
@@ -193,7 +193,7 @@
     "leadTimeDays": 3,
     "supplierName": "3M Health Care",
     "supplierContact": "orders@3mhealthcare.example",
-    "lastRestockedAt": "2026-12-24T15:00:00+00:00",
+    "lastRestockedAt": "2026-12-24T22:00:00+00:00",
     "status": "healthy",
     "isDemoData": true
   },
@@ -211,7 +211,7 @@
     "leadTimeDays": 3,
     "supplierName": "B. Braun Medical",
     "supplierContact": "orders@bbraunmedical.example",
-    "lastRestockedAt": "2026-12-18T15:00:00+00:00",
+    "lastRestockedAt": "2026-12-18T22:00:00+00:00",
     "status": "healthy",
     "isDemoData": true
   }

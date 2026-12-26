@@ -10,7 +10,7 @@
     "minStaffPerShift": 10,
     "baseDailyAdmissions": 11,
     "avgLengthOfStayDays": 4.2,
-    "updatedAt": "2026-12-26T13:00:00+00:00",
+    "updatedAt": "2026-12-26T20:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -24,7 +24,7 @@
     "minStaffPerShift": 12,
     "baseDailyAdmissions": 24,
     "avgLengthOfStayDays": 1.4,
-    "updatedAt": "2026-12-26T13:00:00+00:00",
+    "updatedAt": "2026-12-26T20:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -38,7 +38,7 @@
     "minStaffPerShift": 9,
     "baseDailyAdmissions": 5,
     "avgLengthOfStayDays": 5.5,
-    "updatedAt": "2026-12-26T13:00:00+00:00",
+    "updatedAt": "2026-12-26T20:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -52,7 +52,7 @@
     "minStaffPerShift": 10,
     "baseDailyAdmissions": 9,
     "avgLengthOfStayDays": 3.1,
-    "updatedAt": "2026-12-26T13:00:00+00:00",
+    "updatedAt": "2026-12-26T20:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -66,7 +66,7 @@
     "minStaffPerShift": 8,
     "baseDailyAdmissions": 7,
     "avgLengthOfStayDays": 2.9,
-    "updatedAt": "2026-12-26T13:00:00+00:00",
+    "updatedAt": "2026-12-26T20:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -80,7 +80,7 @@
     "minStaffPerShift": 8,
     "baseDailyAdmissions": 8,
     "avgLengthOfStayDays": 2.8,
-    "updatedAt": "2026-12-26T13:00:00+00:00",
+    "updatedAt": "2026-12-26T20:00:00+00:00",
     "isDemoData": true
   }
 ]

@@ -7,7 +7,7 @@
     "bedType": "general",
     "status": "occupied",
     "currentAdmissionId": "adm-0001",
-    "updatedAt": "2026-12-26T07:00:00+00:00",
+    "updatedAt": "2026-12-26T14:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -18,7 +18,7 @@
     "bedType": "general",
     "status": "occupied",
     "currentAdmissionId": "adm-0002",
-    "updatedAt": "2026-12-25T18:00:00+00:00",
+    "updatedAt": "2026-12-26T01:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -29,7 +29,7 @@
     "bedType": "general",
     "status": "occupied",
     "currentAdmissionId": "adm-0003",
-    "updatedAt": "2026-12-25T06:00:00+00:00",
+    "updatedAt": "2026-12-25T13:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -40,7 +40,7 @@
     "bedType": "general",
     "status": "occupied",
     "currentAdmissionId": "adm-0004",
-    "updatedAt": "2026-12-25T06:00:00+00:00",
+    "updatedAt": "2026-12-25T13:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -51,7 +51,7 @@
     "bedType": "general",
     "status": "occupied",
     "currentAdmissionId": "adm-0005",
-    "updatedAt": "2026-12-26T08:00:00+00:00",
+    "updatedAt": "2026-12-26T15:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -62,7 +62,7 @@
     "bedType": "general",
     "status": "occupied",
     "currentAdmissionId": "adm-0006",
-    "updatedAt": "2026-12-26T00:00:00+00:00",
+    "updatedAt": "2026-12-26T07:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -73,7 +73,7 @@
     "bedType": "general",
     "status": "occupied",
     "currentAdmissionId": "adm-0007",
-    "updatedAt": "2026-12-25T03:00:00+00:00",
+    "updatedAt": "2026-12-25T10:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -84,7 +84,7 @@
     "bedType": "general",
     "status": "occupied",
     "currentAdmissionId": "adm-0008",
-    "updatedAt": "2026-12-25T12:00:00+00:00",
+    "updatedAt": "2026-12-25T19:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -95,7 +95,7 @@
     "bedType": "general",
     "status": "occupied",
     "currentAdmissionId": "adm-0009",
-    "updatedAt": "2026-12-25T03:00:00+00:00",
+    "updatedAt": "2026-12-25T10:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -106,7 +106,7 @@
     "bedType": "general",
     "status": "occupied",
     "currentAdmissionId": "adm-0010",
-    "updatedAt": "2026-12-25T07:00:00+00:00",
+    "updatedAt": "2026-12-25T14:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -117,7 +117,7 @@
     "bedType": "general",
     "status": "occupied",
     "currentAdmissionId": "adm-0011",
-    "updatedAt": "2026-12-25T10:00:00+00:00",
+    "updatedAt": "2026-12-25T17:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -128,7 +128,7 @@
     "bedType": "general",
     "status": "occupied",
     "currentAdmissionId": "adm-0012",
-    "updatedAt": "2026-12-25T23:00:00+00:00",
+    "updatedAt": "2026-12-26T06:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -139,7 +139,7 @@
     "bedType": "general",
     "status": "occupied",
     "currentAdmissionId": "adm-0013",
-    "updatedAt": "2026-12-26T14:00:00+00:00",
+    "updatedAt": "2026-12-26T21:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -150,7 +150,7 @@
     "bedType": "general",
     "status": "occupied",
     "currentAdmissionId": "adm-0014",
-    "updatedAt": "2026-12-26T09:00:00+00:00",
+    "updatedAt": "2026-12-26T16:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -161,7 +161,7 @@
     "bedType": "general",
     "status": "occupied",
     "currentAdmissionId": "adm-0015",
-    "updatedAt": "2026-12-26T07:00:00+00:00",
+    "updatedAt": "2026-12-26T14:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -172,7 +172,7 @@
     "bedType": "general",
     "status": "occupied",
     "currentAdmissionId": "adm-0016",
-    "updatedAt": "2026-12-25T20:00:00+00:00",
+    "updatedAt": "2026-12-26T03:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -183,7 +183,7 @@
     "bedType": "general",
     "status": "occupied",
     "currentAdmissionId": "adm-0017",
-    "updatedAt": "2026-12-26T08:00:00+00:00",
+    "updatedAt": "2026-12-26T15:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -194,7 +194,7 @@
     "bedType": "general",
     "status": "occupied",
     "currentAdmissionId": "adm-0018",
-    "updatedAt": "2026-12-25T10:00:00+00:00",
+    "updatedAt": "2026-12-25T17:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -205,7 +205,7 @@
     "bedType": "general",
     "status": "occupied",
     "currentAdmissionId": "adm-0019",
-    "updatedAt": "2026-12-26T14:00:00+00:00",
+    "updatedAt": "2026-12-26T21:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -216,7 +216,7 @@
     "bedType": "general",
     "status": "occupied",
     "currentAdmissionId": "adm-0020",
-    "updatedAt": "2026-12-25T07:00:00+00:00",
+    "updatedAt": "2026-12-25T14:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -227,7 +227,7 @@
     "bedType": "general",
     "status": "occupied",
     "currentAdmissionId": "adm-0021",
-    "updatedAt": "2026-12-25T18:00:00+00:00",
+    "updatedAt": "2026-12-26T01:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -238,7 +238,7 @@
     "bedType": "general",
     "status": "occupied",
     "currentAdmissionId": "adm-0022",
-    "updatedAt": "2026-12-26T01:00:00+00:00",
+    "updatedAt": "2026-12-26T08:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -249,7 +249,7 @@
     "bedType": "general",
     "status": "occupied",
     "currentAdmissionId": "adm-0023",
-    "updatedAt": "2026-12-25T13:00:00+00:00",
+    "updatedAt": "2026-12-25T20:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -260,7 +260,7 @@
     "bedType": "general",
     "status": "occupied",
     "currentAdmissionId": "adm-0024",
-    "updatedAt": "2026-12-25T22:00:00+00:00",
+    "updatedAt": "2026-12-26T05:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -271,7 +271,7 @@
     "bedType": "general",
     "status": "occupied",
     "currentAdmissionId": "adm-0025",
-    "updatedAt": "2026-12-25T16:00:00+00:00",
+    "updatedAt": "2026-12-25T23:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -282,7 +282,7 @@
     "bedType": "general",
     "status": "occupied",
     "currentAdmissionId": "adm-0026",
-    "updatedAt": "2026-12-25T16:00:00+00:00",
+    "updatedAt": "2026-12-25T23:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -293,7 +293,7 @@
     "bedType": "general",
     "status": "occupied",
     "currentAdmissionId": "adm-0027",
-    "updatedAt": "2026-12-25T14:00:00+00:00",
+    "updatedAt": "2026-12-25T21:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -304,7 +304,7 @@
     "bedType": "general",
     "status": "occupied",
     "currentAdmissionId": "adm-0028",
-    "updatedAt": "2026-12-25T06:00:00+00:00",
+    "updatedAt": "2026-12-25T13:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -315,7 +315,7 @@
     "bedType": "general",
     "status": "occupied",
     "currentAdmissionId": "adm-0029",
-    "updatedAt": "2026-12-26T10:00:00+00:00",
+    "updatedAt": "2026-12-26T17:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -326,7 +326,7 @@
     "bedType": "general",
     "status": "occupied",
     "currentAdmissionId": "adm-0030",
-    "updatedAt": "2026-12-25T17:00:00+00:00",
+    "updatedAt": "2026-12-26T00:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -337,7 +337,7 @@
     "bedType": "general",
     "status": "occupied",
     "currentAdmissionId": "adm-0031",
-    "updatedAt": "2026-12-26T09:00:00+00:00",
+    "updatedAt": "2026-12-26T16:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -348,7 +348,7 @@
     "bedType": "general",
     "status": "occupied",
     "currentAdmissionId": "adm-0032",
-    "updatedAt": "2026-12-25T03:00:00+00:00",
+    "updatedAt": "2026-12-25T10:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -359,7 +359,7 @@
     "bedType": "general",
     "status": "occupied",
     "currentAdmissionId": "adm-0033",
-    "updatedAt": "2026-12-25T04:00:00+00:00",
+    "updatedAt": "2026-12-25T11:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -370,7 +370,7 @@
     "bedType": "general",
     "status": "occupied",
     "currentAdmissionId": "adm-0034",
-    "updatedAt": "2026-12-25T20:00:00+00:00",
+    "updatedAt": "2026-12-26T03:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -381,7 +381,7 @@
     "bedType": "general",
     "status": "occupied",
     "currentAdmissionId": "adm-0035",
-    "updatedAt": "2026-12-25T20:00:00+00:00",
+    "updatedAt": "2026-12-26T03:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -392,7 +392,7 @@
     "bedType": "general",
     "status": "occupied",
     "currentAdmissionId": "adm-0036",
-    "updatedAt": "2026-12-25T09:00:00+00:00",
+    "updatedAt": "2026-12-25T16:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -403,7 +403,7 @@
     "bedType": "general",
     "status": "occupied",
     "currentAdmissionId": "adm-0037",
-    "updatedAt": "2026-12-26T05:00:00+00:00",
+    "updatedAt": "2026-12-26T12:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -414,7 +414,7 @@
     "bedType": "general",
     "status": "occupied",
     "currentAdmissionId": "adm-0038",
-    "updatedAt": "2026-12-25T19:00:00+00:00",
+    "updatedAt": "2026-12-26T02:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -425,7 +425,7 @@
     "bedType": "general",
     "status": "occupied",
     "currentAdmissionId": "adm-0039",
-    "updatedAt": "2026-12-26T13:00:00+00:00",
+    "updatedAt": "2026-12-26T20:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -436,7 +436,7 @@
     "bedType": "general",
     "status": "occupied",
     "currentAdmissionId": "adm-0040",
-    "updatedAt": "2026-12-25T15:00:00+00:00",
+    "updatedAt": "2026-12-25T22:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -447,7 +447,7 @@
     "bedType": "general",
     "status": "occupied",
     "currentAdmissionId": "adm-0041",
-    "updatedAt": "2026-12-25T15:00:00+00:00",
+    "updatedAt": "2026-12-25T22:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -458,7 +458,7 @@
     "bedType": "general",
     "status": "maintenance",
     "currentAdmissionId": null,
-    "updatedAt": "2026-12-25T09:00:00+00:00",
+    "updatedAt": "2026-12-25T16:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -469,7 +469,7 @@
     "bedType": "general",
     "status": "reserved",
     "currentAdmissionId": null,
-    "updatedAt": "2026-12-25T11:00:00+00:00",
+    "updatedAt": "2026-12-25T18:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -480,7 +480,7 @@
     "bedType": "general",
     "status": "available",
     "currentAdmissionId": null,
-    "updatedAt": "2026-12-26T09:00:00+00:00",
+    "updatedAt": "2026-12-26T16:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -491,7 +491,7 @@
     "bedType": "general",
     "status": "available",
     "currentAdmissionId": null,
-    "updatedAt": "2026-12-25T13:00:00+00:00",
+    "updatedAt": "2026-12-25T20:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -502,7 +502,7 @@
     "bedType": "general",
     "status": "available",
     "currentAdmissionId": null,
-    "updatedAt": "2026-12-25T03:00:00+00:00",
+    "updatedAt": "2026-12-25T10:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -513,7 +513,7 @@
     "bedType": "general",
     "status": "available",
     "currentAdmissionId": null,
-    "updatedAt": "2026-12-25T07:00:00+00:00",
+    "updatedAt": "2026-12-25T14:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -524,7 +524,7 @@
     "bedType": "general",
     "status": "available",
     "currentAdmissionId": null,
-    "updatedAt": "2026-12-26T07:00:00+00:00",
+    "updatedAt": "2026-12-26T14:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -535,7 +535,7 @@
     "bedType": "emergency",
     "status": "occupied",
     "currentAdmissionId": "adm-0042",
-    "updatedAt": "2026-12-25T11:00:00+00:00",
+    "updatedAt": "2026-12-25T18:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -546,7 +546,7 @@
     "bedType": "emergency",
     "status": "occupied",
     "currentAdmissionId": "adm-0043",
-    "updatedAt": "2026-12-25T06:00:00+00:00",
+    "updatedAt": "2026-12-25T13:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -557,7 +557,7 @@
     "bedType": "emergency",
     "status": "occupied",
     "currentAdmissionId": "adm-0044",
-    "updatedAt": "2026-12-25T07:00:00+00:00",
+    "updatedAt": "2026-12-25T14:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -568,7 +568,7 @@
     "bedType": "emergency",
     "status": "occupied",
     "currentAdmissionId": "adm-0045",
-    "updatedAt": "2026-12-25T13:00:00+00:00",
+    "updatedAt": "2026-12-25T20:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -579,7 +579,7 @@
     "bedType": "emergency",
     "status": "occupied",
     "currentAdmissionId": "adm-0046",
-    "updatedAt": "2026-12-25T05:00:00+00:00",
+    "updatedAt": "2026-12-25T12:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -590,7 +590,7 @@
     "bedType": "emergency",
     "status": "occupied",
     "currentAdmissionId": "adm-0047",
-    "updatedAt": "2026-12-25T22:00:00+00:00",
+    "updatedAt": "2026-12-26T05:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -601,7 +601,7 @@
     "bedType": "emergency",
     "status": "occupied",
     "currentAdmissionId": "adm-0048",
-    "updatedAt": "2026-12-25T12:00:00+00:00",
+    "updatedAt": "2026-12-25T19:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -612,7 +612,7 @@
     "bedType": "emergency",
     "status": "occupied",
     "currentAdmissionId": "adm-0049",
-    "updatedAt": "2026-12-25T08:00:00+00:00",
+    "updatedAt": "2026-12-25T15:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -623,7 +623,7 @@
     "bedType": "emergency",
     "status": "occupied",
     "currentAdmissionId": "adm-0050",
-    "updatedAt": "2026-12-25T06:00:00+00:00",
+    "updatedAt": "2026-12-25T13:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -634,7 +634,7 @@
     "bedType": "emergency",
     "status": "occupied",
     "currentAdmissionId": "adm-0051",
-    "updatedAt": "2026-12-25T05:00:00+00:00",
+    "updatedAt": "2026-12-25T12:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -645,7 +645,7 @@
     "bedType": "emergency",
     "status": "occupied",
     "currentAdmissionId": "adm-0052",
-    "updatedAt": "2026-12-26T13:00:00+00:00",
+    "updatedAt": "2026-12-26T20:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -656,7 +656,7 @@
     "bedType": "emergency",
     "status": "occupied",
     "currentAdmissionId": "adm-0053",
-    "updatedAt": "2026-12-26T00:00:00+00:00",
+    "updatedAt": "2026-12-26T07:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -667,7 +667,7 @@
     "bedType": "emergency",
     "status": "occupied",
     "currentAdmissionId": "adm-0054",
-    "updatedAt": "2026-12-26T06:00:00+00:00",
+    "updatedAt": "2026-12-26T13:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -678,7 +678,7 @@
     "bedType": "emergency",
     "status": "occupied",
     "currentAdmissionId": "adm-0055",
-    "updatedAt": "2026-12-26T11:00:00+00:00",
+    "updatedAt": "2026-12-26T18:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -689,7 +689,7 @@
     "bedType": "emergency",
     "status": "occupied",
     "currentAdmissionId": "adm-0056",
-    "updatedAt": "2026-12-25T05:00:00+00:00",
+    "updatedAt": "2026-12-25T12:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -700,7 +700,7 @@
     "bedType": "emergency",
     "status": "occupied",
     "currentAdmissionId": "adm-0057",
-    "updatedAt": "2026-12-26T08:00:00+00:00",
+    "updatedAt": "2026-12-26T15:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -711,7 +711,7 @@
     "bedType": "emergency",
     "status": "occupied",
     "currentAdmissionId": "adm-0058",
-    "updatedAt": "2026-12-25T11:00:00+00:00",
+    "updatedAt": "2026-12-25T18:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -722,7 +722,7 @@
     "bedType": "emergency",
     "status": "occupied",
     "currentAdmissionId": "adm-0059",
-    "updatedAt": "2026-12-25T08:00:00+00:00",
+    "updatedAt": "2026-12-25T15:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -733,7 +733,7 @@
     "bedType": "emergency",
     "status": "occupied",
     "currentAdmissionId": "adm-0060",
-    "updatedAt": "2026-12-26T05:00:00+00:00",
+    "updatedAt": "2026-12-26T12:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -744,7 +744,7 @@
     "bedType": "emergency",
     "status": "occupied",
     "currentAdmissionId": "adm-0061",
-    "updatedAt": "2026-12-25T08:00:00+00:00",
+    "updatedAt": "2026-12-25T15:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -755,7 +755,7 @@
     "bedType": "emergency",
     "status": "occupied",
     "currentAdmissionId": "adm-0062",
-    "updatedAt": "2026-12-26T00:00:00+00:00",
+    "updatedAt": "2026-12-26T07:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -766,7 +766,7 @@
     "bedType": "emergency",
     "status": "occupied",
     "currentAdmissionId": "adm-0063",
-    "updatedAt": "2026-12-26T07:00:00+00:00",
+    "updatedAt": "2026-12-26T14:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -777,7 +777,7 @@
     "bedType": "emergency",
     "status": "occupied",
     "currentAdmissionId": "adm-0064",
-    "updatedAt": "2026-12-25T09:00:00+00:00",
+    "updatedAt": "2026-12-25T16:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -788,7 +788,7 @@
     "bedType": "emergency",
     "status": "occupied",
     "currentAdmissionId": "adm-0065",
-    "updatedAt": "2026-12-25T08:00:00+00:00",
+    "updatedAt": "2026-12-25T15:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -799,7 +799,7 @@
     "bedType": "emergency",
     "status": "occupied",
     "currentAdmissionId": "adm-0066",
-    "updatedAt": "2026-12-25T04:00:00+00:00",
+    "updatedAt": "2026-12-25T11:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -810,7 +810,7 @@
     "bedType": "emergency",
     "status": "maintenance",
     "currentAdmissionId": null,
-    "updatedAt": "2026-12-25T22:00:00+00:00",
+    "updatedAt": "2026-12-26T05:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -821,7 +821,7 @@
     "bedType": "emergency",
     "status": "reserved",
     "currentAdmissionId": null,
-    "updatedAt": "2026-12-25T03:00:00+00:00",
+    "updatedAt": "2026-12-25T10:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -832,7 +832,7 @@
     "bedType": "emergency",
     "status": "available",
     "currentAdmissionId": null,
-    "updatedAt": "2026-12-25T13:00:00+00:00",
+    "updatedAt": "2026-12-25T20:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -843,7 +843,7 @@
     "bedType": "icu",
     "status": "occupied",
     "currentAdmissionId": "adm-0067",
-    "updatedAt": "2026-12-25T19:00:00+00:00",
+    "updatedAt": "2026-12-26T02:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -854,7 +854,7 @@
     "bedType": "icu",
     "status": "occupied",
     "currentAdmissionId": "adm-0068",
-    "updatedAt": "2026-12-25T03:00:00+00:00",
+    "updatedAt": "2026-12-25T10:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -865,7 +865,7 @@
     "bedType": "icu",
     "status": "occupied",
     "currentAdmissionId": "adm-0069",
-    "updatedAt": "2026-12-25T06:00:00+00:00",
+    "updatedAt": "2026-12-25T13:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -876,7 +876,7 @@
     "bedType": "icu",
     "status": "occupied",
     "currentAdmissionId": "adm-0070",
-    "updatedAt": "2026-12-25T08:00:00+00:00",
+    "updatedAt": "2026-12-25T15:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -887,7 +887,7 @@
     "bedType": "icu",
     "status": "occupied",
     "currentAdmissionId": "adm-0071",
-    "updatedAt": "2026-12-25T13:00:00+00:00",
+    "updatedAt": "2026-12-25T20:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -898,7 +898,7 @@
     "bedType": "icu",
     "status": "occupied",
     "currentAdmissionId": "adm-0072",
-    "updatedAt": "2026-12-25T11:00:00+00:00",
+    "updatedAt": "2026-12-25T18:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -909,7 +909,7 @@
     "bedType": "icu",
     "status": "occupied",
     "currentAdmissionId": "adm-0073",
-    "updatedAt": "2026-12-26T02:00:00+00:00",
+    "updatedAt": "2026-12-26T09:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -920,7 +920,7 @@
     "bedType": "icu",
     "status": "occupied",
     "currentAdmissionId": "adm-0074",
-    "updatedAt": "2026-12-25T20:00:00+00:00",
+    "updatedAt": "2026-12-26T03:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -931,7 +931,7 @@
     "bedType": "icu",
     "status": "occupied",
     "currentAdmissionId": "adm-0075",
-    "updatedAt": "2026-12-25T21:00:00+00:00",
+    "updatedAt": "2026-12-26T04:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -942,7 +942,7 @@
     "bedType": "icu",
     "status": "occupied",
     "currentAdmissionId": "adm-0076",
-    "updatedAt": "2026-12-26T14:00:00+00:00",
+    "updatedAt": "2026-12-26T21:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -953,7 +953,7 @@
     "bedType": "icu",
     "status": "occupied",
     "currentAdmissionId": "adm-0077",
-    "updatedAt": "2026-12-26T12:00:00+00:00",
+    "updatedAt": "2026-12-26T19:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -964,7 +964,7 @@
     "bedType": "icu",
     "status": "occupied",
     "currentAdmissionId": "adm-0078",
-    "updatedAt": "2026-12-26T05:00:00+00:00",
+    "updatedAt": "2026-12-26T12:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -975,7 +975,7 @@
     "bedType": "icu",
     "status": "occupied",
     "currentAdmissionId": "adm-0079",
-    "updatedAt": "2026-12-25T09:00:00+00:00",
+    "updatedAt": "2026-12-25T16:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -986,7 +986,7 @@
     "bedType": "icu",
     "status": "occupied",
     "currentAdmissionId": "adm-0080",
-    "updatedAt": "2026-12-25T05:00:00+00:00",
+    "updatedAt": "2026-12-25T12:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -997,7 +997,7 @@
     "bedType": "icu",
     "status": "occupied",
     "currentAdmissionId": "adm-0081",
-    "updatedAt": "2026-12-25T07:00:00+00:00",
+    "updatedAt": "2026-12-25T14:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -1008,7 +1008,7 @@
     "bedType": "icu",
     "status": "occupied",
     "currentAdmissionId": "adm-0082",
-    "updatedAt": "2026-12-25T15:00:00+00:00",
+    "updatedAt": "2026-12-25T22:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -1019,7 +1019,7 @@
     "bedType": "icu",
     "status": "occupied",
     "currentAdmissionId": "adm-0083",
-    "updatedAt": "2026-12-26T02:00:00+00:00",
+    "updatedAt": "2026-12-26T09:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -1030,7 +1030,7 @@
     "bedType": "icu",
     "status": "occupied",
     "currentAdmissionId": "adm-0084",
-    "updatedAt": "2026-12-25T22:00:00+00:00",
+    "updatedAt": "2026-12-26T05:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -1041,7 +1041,7 @@
     "bedType": "icu",
     "status": "reserved",
     "currentAdmissionId": null,
-    "updatedAt": "2026-12-25T07:00:00+00:00",
+    "updatedAt": "2026-12-25T14:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -1052,7 +1052,7 @@
     "bedType": "icu",
     "status": "available",
     "currentAdmissionId": null,
-    "updatedAt": "2026-12-25T09:00:00+00:00",
+    "updatedAt": "2026-12-25T16:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -1063,7 +1063,7 @@
     "bedType": "ot_recovery",
     "status": "occupied",
     "currentAdmissionId": "adm-0085",
-    "updatedAt": "2026-12-25T06:00:00+00:00",
+    "updatedAt": "2026-12-25T13:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -1074,7 +1074,7 @@
     "bedType": "ot_recovery",
     "status": "occupied",
     "currentAdmissionId": "adm-0086",
-    "updatedAt": "2026-12-25T07:00:00+00:00",
+    "updatedAt": "2026-12-25T14:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -1085,7 +1085,7 @@
     "bedType": "ot_recovery",
     "status": "occupied",
     "currentAdmissionId": "adm-0087",
-    "updatedAt": "2026-12-25T11:00:00+00:00",
+    "updatedAt": "2026-12-25T18:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -1096,7 +1096,7 @@
     "bedType": "ot_recovery",
     "status": "occupied",
     "currentAdmissionId": "adm-0088",
-    "updatedAt": "2026-12-25T03:00:00+00:00",
+    "updatedAt": "2026-12-25T10:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -1107,7 +1107,7 @@
     "bedType": "ot_recovery",
     "status": "occupied",
     "currentAdmissionId": "adm-0089",
-    "updatedAt": "2026-12-26T12:00:00+00:00",
+    "updatedAt": "2026-12-26T19:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -1118,7 +1118,7 @@
     "bedType": "ot_recovery",
     "status": "occupied",
     "currentAdmissionId": "adm-0090",
-    "updatedAt": "2026-12-25T20:00:00+00:00",
+    "updatedAt": "2026-12-26T03:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -1129,7 +1129,7 @@
     "bedType": "ot_recovery",
     "status": "occupied",
     "currentAdmissionId": "adm-0091",
-    "updatedAt": "2026-12-25T18:00:00+00:00",
+    "updatedAt": "2026-12-26T01:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -1140,7 +1140,7 @@
     "bedType": "ot_recovery",
     "status": "occupied",
     "currentAdmissionId": "adm-0092",
-    "updatedAt": "2026-12-25T09:00:00+00:00",
+    "updatedAt": "2026-12-25T16:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -1151,7 +1151,7 @@
     "bedType": "ot_recovery",
     "status": "occupied",
     "currentAdmissionId": "adm-0093",
-    "updatedAt": "2026-12-26T08:00:00+00:00",
+    "updatedAt": "2026-12-26T15:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -1162,7 +1162,7 @@
     "bedType": "ot_recovery",
     "status": "occupied",
     "currentAdmissionId": "adm-0094",
-    "updatedAt": "2026-12-25T10:00:00+00:00",
+    "updatedAt": "2026-12-25T17:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -1173,7 +1173,7 @@
     "bedType": "ot_recovery",
     "status": "occupied",
     "currentAdmissionId": "adm-0095",
-    "updatedAt": "2026-12-25T06:00:00+00:00",
+    "updatedAt": "2026-12-25T13:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -1184,7 +1184,7 @@
     "bedType": "ot_recovery",
     "status": "occupied",
     "currentAdmissionId": "adm-0096",
-    "updatedAt": "2026-12-25T22:00:00+00:00",
+    "updatedAt": "2026-12-26T05:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -1195,7 +1195,7 @@
     "bedType": "ot_recovery",
     "status": "occupied",
     "currentAdmissionId": "adm-0097",
-    "updatedAt": "2026-12-25T10:00:00+00:00",
+    "updatedAt": "2026-12-25T17:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -1206,7 +1206,7 @@
     "bedType": "ot_recovery",
     "status": "occupied",
     "currentAdmissionId": "adm-0098",
-    "updatedAt": "2026-12-26T03:00:00+00:00",
+    "updatedAt": "2026-12-26T10:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -1217,7 +1217,7 @@
     "bedType": "ot_recovery",
     "status": "occupied",
     "currentAdmissionId": "adm-0099",
-    "updatedAt": "2026-12-25T11:00:00+00:00",
+    "updatedAt": "2026-12-25T18:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -1228,7 +1228,7 @@
     "bedType": "ot_recovery",
     "status": "occupied",
     "currentAdmissionId": "adm-0100",
-    "updatedAt": "2026-12-25T08:00:00+00:00",
+    "updatedAt": "2026-12-25T15:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -1239,7 +1239,7 @@
     "bedType": "ot_recovery",
     "status": "occupied",
     "currentAdmissionId": "adm-0101",
-    "updatedAt": "2026-12-26T10:00:00+00:00",
+    "updatedAt": "2026-12-26T17:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -1250,7 +1250,7 @@
     "bedType": "ot_recovery",
     "status": "maintenance",
     "currentAdmissionId": null,
-    "updatedAt": "2026-12-25T21:00:00+00:00",
+    "updatedAt": "2026-12-26T04:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -1261,7 +1261,7 @@
     "bedType": "ot_recovery",
     "status": "reserved",
     "currentAdmissionId": null,
-    "updatedAt": "2026-12-25T07:00:00+00:00",
+    "updatedAt": "2026-12-25T14:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -1272,7 +1272,7 @@
     "bedType": "ot_recovery",
     "status": "available",
     "currentAdmissionId": null,
-    "updatedAt": "2026-12-25T15:00:00+00:00",
+    "updatedAt": "2026-12-25T22:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -1283,7 +1283,7 @@
     "bedType": "ot_recovery",
     "status": "available",
     "currentAdmissionId": null,
-    "updatedAt": "2026-12-26T08:00:00+00:00",
+    "updatedAt": "2026-12-26T15:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -1294,7 +1294,7 @@
     "bedType": "ot_recovery",
     "status": "available",
     "currentAdmissionId": null,
-    "updatedAt": "2026-12-26T02:00:00+00:00",
+    "updatedAt": "2026-12-26T09:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -1305,7 +1305,7 @@
     "bedType": "ot_recovery",
     "status": "available",
     "currentAdmissionId": null,
-    "updatedAt": "2026-12-25T12:00:00+00:00",
+    "updatedAt": "2026-12-25T19:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -1316,7 +1316,7 @@
     "bedType": "ot_recovery",
     "status": "available",
     "currentAdmissionId": null,
-    "updatedAt": "2026-12-26T05:00:00+00:00",
+    "updatedAt": "2026-12-26T12:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -1327,7 +1327,7 @@
     "bedType": "pediatric",
     "status": "occupied",
     "currentAdmissionId": "adm-0102",
-    "updatedAt": "2026-12-25T10:00:00+00:00",
+    "updatedAt": "2026-12-25T17:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -1338,7 +1338,7 @@
     "bedType": "pediatric",
     "status": "occupied",
     "currentAdmissionId": "adm-0103",
-    "updatedAt": "2026-12-26T14:00:00+00:00",
+    "updatedAt": "2026-12-26T21:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -1349,7 +1349,7 @@
     "bedType": "pediatric",
     "status": "occupied",
     "currentAdmissionId": "adm-0104",
-    "updatedAt": "2026-12-26T09:00:00+00:00",
+    "updatedAt": "2026-12-26T16:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -1360,7 +1360,7 @@
     "bedType": "pediatric",
     "status": "occupied",
     "currentAdmissionId": "adm-0105",
-    "updatedAt": "2026-12-26T14:00:00+00:00",
+    "updatedAt": "2026-12-26T21:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -1371,7 +1371,7 @@
     "bedType": "pediatric",
     "status": "occupied",
     "currentAdmissionId": "adm-0106",
-    "updatedAt": "2026-12-25T10:00:00+00:00",
+    "updatedAt": "2026-12-25T17:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -1382,7 +1382,7 @@
     "bedType": "pediatric",
     "status": "occupied",
     "currentAdmissionId": "adm-0107",
-    "updatedAt": "2026-12-25T04:00:00+00:00",
+    "updatedAt": "2026-12-25T11:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -1393,7 +1393,7 @@
     "bedType": "pediatric",
     "status": "occupied",
     "currentAdmissionId": "adm-0108",
-    "updatedAt": "2026-12-26T09:00:00+00:00",
+    "updatedAt": "2026-12-26T16:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -1404,7 +1404,7 @@
     "bedType": "pediatric",
     "status": "occupied",
     "currentAdmissionId": "adm-0109",
-    "updatedAt": "2026-12-26T02:00:00+00:00",
+    "updatedAt": "2026-12-26T09:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -1415,7 +1415,7 @@
     "bedType": "pediatric",
     "status": "occupied",
     "currentAdmissionId": "adm-0110",
-    "updatedAt": "2026-12-25T23:00:00+00:00",
+    "updatedAt": "2026-12-26T06:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -1426,7 +1426,7 @@
     "bedType": "pediatric",
     "status": "occupied",
     "currentAdmissionId": "adm-0111",
-    "updatedAt": "2026-12-26T07:00:00+00:00",
+    "updatedAt": "2026-12-26T14:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -1437,7 +1437,7 @@
     "bedType": "pediatric",
     "status": "occupied",
     "currentAdmissionId": "adm-0112",
-    "updatedAt": "2026-12-26T12:00:00+00:00",
+    "updatedAt": "2026-12-26T19:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -1448,7 +1448,7 @@
     "bedType": "pediatric",
     "status": "occupied",
     "currentAdmissionId": "adm-0113",
-    "updatedAt": "2026-12-25T04:00:00+00:00",
+    "updatedAt": "2026-12-25T11:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -1459,7 +1459,7 @@
     "bedType": "pediatric",
     "status": "occupied",
     "currentAdmissionId": "adm-0114",
-    "updatedAt": "2026-12-25T21:00:00+00:00",
+    "updatedAt": "2026-12-26T04:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -1470,7 +1470,7 @@
     "bedType": "pediatric",
     "status": "occupied",
     "currentAdmissionId": "adm-0115",
-    "updatedAt": "2026-12-25T16:00:00+00:00",
+    "updatedAt": "2026-12-25T23:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -1481,7 +1481,7 @@
     "bedType": "pediatric",
     "status": "occupied",
     "currentAdmissionId": "adm-0116",
-    "updatedAt": "2026-12-26T05:00:00+00:00",
+    "updatedAt": "2026-12-26T12:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -1492,7 +1492,7 @@
     "bedType": "pediatric",
     "status": "occupied",
     "currentAdmissionId": "adm-0117",
-    "updatedAt": "2026-12-26T14:00:00+00:00",
+    "updatedAt": "2026-12-26T21:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -1503,7 +1503,7 @@
     "bedType": "pediatric",
     "status": "occupied",
     "currentAdmissionId": "adm-0118",
-    "updatedAt": "2026-12-25T18:00:00+00:00",
+    "updatedAt": "2026-12-26T01:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -1514,7 +1514,7 @@
     "bedType": "pediatric",
     "status": "occupied",
     "currentAdmissionId": "adm-0119",
-    "updatedAt": "2026-12-25T07:00:00+00:00",
+    "updatedAt": "2026-12-25T14:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -1525,7 +1525,7 @@
     "bedType": "pediatric",
     "status": "occupied",
     "currentAdmissionId": "adm-0120",
-    "updatedAt": "2026-12-26T06:00:00+00:00",
+    "updatedAt": "2026-12-26T13:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -1536,7 +1536,7 @@
     "bedType": "pediatric",
     "status": "occupied",
     "currentAdmissionId": "adm-0121",
-    "updatedAt": "2026-12-25T04:00:00+00:00",
+    "updatedAt": "2026-12-25T11:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -1547,7 +1547,7 @@
     "bedType": "pediatric",
     "status": "maintenance",
     "currentAdmissionId": null,
-    "updatedAt": "2026-12-26T00:00:00+00:00",
+    "updatedAt": "2026-12-26T07:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -1558,7 +1558,7 @@
     "bedType": "pediatric",
     "status": "reserved",
     "currentAdmissionId": null,
-    "updatedAt": "2026-12-25T08:00:00+00:00",
+    "updatedAt": "2026-12-25T15:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -1569,7 +1569,7 @@
     "bedType": "pediatric",
     "status": "available",
     "currentAdmissionId": null,
-    "updatedAt": "2026-12-26T06:00:00+00:00",
+    "updatedAt": "2026-12-26T13:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -1580,7 +1580,7 @@
     "bedType": "pediatric",
     "status": "available",
     "currentAdmissionId": null,
-    "updatedAt": "2026-12-25T06:00:00+00:00",
+    "updatedAt": "2026-12-25T13:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -1591,7 +1591,7 @@
     "bedType": "pediatric",
     "status": "available",
     "currentAdmissionId": null,
-    "updatedAt": "2026-12-25T20:00:00+00:00",
+    "updatedAt": "2026-12-26T03:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -1602,7 +1602,7 @@
     "bedType": "pediatric",
     "status": "available",
     "currentAdmissionId": null,
-    "updatedAt": "2026-12-26T09:00:00+00:00",
+    "updatedAt": "2026-12-26T16:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -1613,7 +1613,7 @@
     "bedType": "pediatric",
     "status": "available",
     "currentAdmissionId": null,
-    "updatedAt": "2026-12-25T12:00:00+00:00",
+    "updatedAt": "2026-12-25T19:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -1624,7 +1624,7 @@
     "bedType": "pediatric",
     "status": "available",
     "currentAdmissionId": null,
-    "updatedAt": "2026-12-26T04:00:00+00:00",
+    "updatedAt": "2026-12-26T11:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -1635,7 +1635,7 @@
     "bedType": "pediatric",
     "status": "available",
     "currentAdmissionId": null,
-    "updatedAt": "2026-12-26T06:00:00+00:00",
+    "updatedAt": "2026-12-26T13:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -1646,7 +1646,7 @@
     "bedType": "pediatric",
     "status": "available",
     "currentAdmissionId": null,
-    "updatedAt": "2026-12-25T19:00:00+00:00",
+    "updatedAt": "2026-12-26T02:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -1657,7 +1657,7 @@
     "bedType": "maternity",
     "status": "occupied",
     "currentAdmissionId": "adm-0122",
-    "updatedAt": "2026-12-25T06:00:00+00:00",
+    "updatedAt": "2026-12-25T13:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -1668,7 +1668,7 @@
     "bedType": "maternity",
     "status": "occupied",
     "currentAdmissionId": "adm-0123",
-    "updatedAt": "2026-12-25T12:00:00+00:00",
+    "updatedAt": "2026-12-25T19:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -1679,7 +1679,7 @@
     "bedType": "maternity",
     "status": "occupied",
     "currentAdmissionId": "adm-0124",
-    "updatedAt": "2026-12-25T14:00:00+00:00",
+    "updatedAt": "2026-12-25T21:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -1690,7 +1690,7 @@
     "bedType": "maternity",
     "status": "occupied",
     "currentAdmissionId": "adm-0125",
-    "updatedAt": "2026-12-26T05:00:00+00:00",
+    "updatedAt": "2026-12-26T12:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -1701,7 +1701,7 @@
     "bedType": "maternity",
     "status": "occupied",
     "currentAdmissionId": "adm-0126",
-    "updatedAt": "2026-12-25T05:00:00+00:00",
+    "updatedAt": "2026-12-25T12:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -1712,7 +1712,7 @@
     "bedType": "maternity",
     "status": "occupied",
     "currentAdmissionId": "adm-0127",
-    "updatedAt": "2026-12-26T02:00:00+00:00",
+    "updatedAt": "2026-12-26T09:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -1723,7 +1723,7 @@
     "bedType": "maternity",
     "status": "occupied",
     "currentAdmissionId": "adm-0128",
-    "updatedAt": "2026-12-25T14:00:00+00:00",
+    "updatedAt": "2026-12-25T21:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -1734,7 +1734,7 @@
     "bedType": "maternity",
     "status": "occupied",
     "currentAdmissionId": "adm-0129",
-    "updatedAt": "2026-12-26T14:00:00+00:00",
+    "updatedAt": "2026-12-26T21:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -1745,7 +1745,7 @@
     "bedType": "maternity",
     "status": "occupied",
     "currentAdmissionId": "adm-0130",
-    "updatedAt": "2026-12-26T08:00:00+00:00",
+    "updatedAt": "2026-12-26T15:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -1756,7 +1756,7 @@
     "bedType": "maternity",
     "status": "occupied",
     "currentAdmissionId": "adm-0131",
-    "updatedAt": "2026-12-25T14:00:00+00:00",
+    "updatedAt": "2026-12-25T21:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -1767,7 +1767,7 @@
     "bedType": "maternity",
     "status": "occupied",
     "currentAdmissionId": "adm-0132",
-    "updatedAt": "2026-12-26T10:00:00+00:00",
+    "updatedAt": "2026-12-26T17:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -1778,7 +1778,7 @@
     "bedType": "maternity",
     "status": "occupied",
     "currentAdmissionId": "adm-0133",
-    "updatedAt": "2026-12-26T11:00:00+00:00",
+    "updatedAt": "2026-12-26T18:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -1789,7 +1789,7 @@
     "bedType": "maternity",
     "status": "occupied",
     "currentAdmissionId": "adm-0134",
-    "updatedAt": "2026-12-25T16:00:00+00:00",
+    "updatedAt": "2026-12-25T23:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -1800,7 +1800,7 @@
     "bedType": "maternity",
     "status": "occupied",
     "currentAdmissionId": "adm-0135",
-    "updatedAt": "2026-12-25T16:00:00+00:00",
+    "updatedAt": "2026-12-25T23:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -1811,7 +1811,7 @@
     "bedType": "maternity",
     "status": "occupied",
     "currentAdmissionId": "adm-0136",
-    "updatedAt": "2026-12-26T13:00:00+00:00",
+    "updatedAt": "2026-12-26T20:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -1822,7 +1822,7 @@
     "bedType": "maternity",
     "status": "occupied",
     "currentAdmissionId": "adm-0137",
-    "updatedAt": "2026-12-26T13:00:00+00:00",
+    "updatedAt": "2026-12-26T20:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -1833,7 +1833,7 @@
     "bedType": "maternity",
     "status": "occupied",
     "currentAdmissionId": "adm-0138",
-    "updatedAt": "2026-12-25T06:00:00+00:00",
+    "updatedAt": "2026-12-25T13:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -1844,7 +1844,7 @@
     "bedType": "maternity",
     "status": "occupied",
     "currentAdmissionId": "adm-0139",
-    "updatedAt": "2026-12-25T08:00:00+00:00",
+    "updatedAt": "2026-12-25T15:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -1855,7 +1855,7 @@
     "bedType": "maternity",
     "status": "occupied",
     "currentAdmissionId": "adm-0140",
-    "updatedAt": "2026-12-25T18:00:00+00:00",
+    "updatedAt": "2026-12-26T01:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -1866,7 +1866,7 @@
     "bedType": "maternity",
     "status": "occupied",
     "currentAdmissionId": "adm-0141",
-    "updatedAt": "2026-12-25T19:00:00+00:00",
+    "updatedAt": "2026-12-26T02:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -1877,7 +1877,7 @@
     "bedType": "maternity",
     "status": "maintenance",
     "currentAdmissionId": null,
-    "updatedAt": "2026-12-25T10:00:00+00:00",
+    "updatedAt": "2026-12-25T17:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -1888,7 +1888,7 @@
     "bedType": "maternity",
     "status": "reserved",
     "currentAdmissionId": null,
-    "updatedAt": "2026-12-25T18:00:00+00:00",
+    "updatedAt": "2026-12-26T01:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -1899,7 +1899,7 @@
     "bedType": "maternity",
     "status": "available",
     "currentAdmissionId": null,
-    "updatedAt": "2026-12-26T07:00:00+00:00",
+    "updatedAt": "2026-12-26T14:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -1910,7 +1910,7 @@
     "bedType": "maternity",
     "status": "available",
     "currentAdmissionId": null,
-    "updatedAt": "2026-12-25T07:00:00+00:00",
+    "updatedAt": "2026-12-25T14:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -1921,7 +1921,7 @@
     "bedType": "maternity",
     "status": "available",
     "currentAdmissionId": null,
-    "updatedAt": "2026-12-25T09:00:00+00:00",
+    "updatedAt": "2026-12-25T16:00:00+00:00",
     "isDemoData": true
   },
   {
@@ -1932,7 +1932,7 @@
     "bedType": "maternity",
     "status": "available",
     "currentAdmissionId": null,
-    "updatedAt": "2026-12-26T04:00:00+00:00",
+    "updatedAt": "2026-12-26T11:00:00+00:00",
     "isDemoData": true
   }
 ]
