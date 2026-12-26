@@ -1,0 +1,3782 @@
+[
+  {
+    "date": "2026-09-27",
+    "departmentId": "general_medicine",
+    "admissionsCount": 9,
+    "dischargesCount": 10,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-09-27",
+    "departmentId": "emergency",
+    "admissionsCount": 33,
+    "dischargesCount": 29,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-09-27",
+    "departmentId": "icu",
+    "admissionsCount": 4,
+    "dischargesCount": 4,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-09-27",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 2,
+    "dischargesCount": 2,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-09-27",
+    "departmentId": "pediatrics",
+    "admissionsCount": 3,
+    "dischargesCount": 3,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-09-27",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 7,
+    "dischargesCount": 7,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-09-28",
+    "departmentId": "general_medicine",
+    "admissionsCount": 11,
+    "dischargesCount": 9,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-09-28",
+    "departmentId": "emergency",
+    "admissionsCount": 21,
+    "dischargesCount": 20,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-09-28",
+    "departmentId": "icu",
+    "admissionsCount": 5,
+    "dischargesCount": 4,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-09-28",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 12,
+    "dischargesCount": 11,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-09-28",
+    "departmentId": "pediatrics",
+    "admissionsCount": 7,
+    "dischargesCount": 7,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-09-28",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 9,
+    "dischargesCount": 7,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-09-29",
+    "departmentId": "general_medicine",
+    "admissionsCount": 11,
+    "dischargesCount": 11,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-09-29",
+    "departmentId": "emergency",
+    "admissionsCount": 21,
+    "dischargesCount": 19,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-09-29",
+    "departmentId": "icu",
+    "admissionsCount": 6,
+    "dischargesCount": 5,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-09-29",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 11,
+    "dischargesCount": 11,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-09-29",
+    "departmentId": "pediatrics",
+    "admissionsCount": 7,
+    "dischargesCount": 6,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-09-29",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 6,
+    "dischargesCount": 6,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-09-30",
+    "departmentId": "general_medicine",
+    "admissionsCount": 10,
+    "dischargesCount": 9,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-09-30",
+    "departmentId": "emergency",
+    "admissionsCount": 24,
+    "dischargesCount": 20,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-09-30",
+    "departmentId": "icu",
+    "admissionsCount": 5,
+    "dischargesCount": 4,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-09-30",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 10,
+    "dischargesCount": 10,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-09-30",
+    "departmentId": "pediatrics",
+    "admissionsCount": 7,
+    "dischargesCount": 6,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-09-30",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 6,
+    "dischargesCount": 6,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-01",
+    "departmentId": "general_medicine",
+    "admissionsCount": 10,
+    "dischargesCount": 8,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-01",
+    "departmentId": "emergency",
+    "admissionsCount": 20,
+    "dischargesCount": 18,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-01",
+    "departmentId": "icu",
+    "admissionsCount": 4,
+    "dischargesCount": 4,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-01",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 9,
+    "dischargesCount": 9,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-01",
+    "departmentId": "pediatrics",
+    "admissionsCount": 6,
+    "dischargesCount": 6,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-01",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 9,
+    "dischargesCount": 9,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-02",
+    "departmentId": "general_medicine",
+    "admissionsCount": 8,
+    "dischargesCount": 7,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-02",
+    "departmentId": "emergency",
+    "admissionsCount": 34,
+    "dischargesCount": 32,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-02",
+    "departmentId": "icu",
+    "admissionsCount": 6,
+    "dischargesCount": 5,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-02",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 10,
+    "dischargesCount": 8,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-02",
+    "departmentId": "pediatrics",
+    "admissionsCount": 6,
+    "dischargesCount": 5,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-02",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 9,
+    "dischargesCount": 8,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-03",
+    "departmentId": "general_medicine",
+    "admissionsCount": 8,
+    "dischargesCount": 7,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-03",
+    "departmentId": "emergency",
+    "admissionsCount": 26,
+    "dischargesCount": 21,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-03",
+    "departmentId": "icu",
+    "admissionsCount": 3,
+    "dischargesCount": 3,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-03",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 3,
+    "dischargesCount": 3,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-03",
+    "departmentId": "pediatrics",
+    "admissionsCount": 7,
+    "dischargesCount": 7,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-03",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 6,
+    "dischargesCount": 6,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-04",
+    "departmentId": "general_medicine",
+    "admissionsCount": 10,
+    "dischargesCount": 10,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-04",
+    "departmentId": "emergency",
+    "admissionsCount": 25,
+    "dischargesCount": 27,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-04",
+    "departmentId": "icu",
+    "admissionsCount": 2,
+    "dischargesCount": 2,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-04",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 4,
+    "dischargesCount": 4,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-04",
+    "departmentId": "pediatrics",
+    "admissionsCount": 6,
+    "dischargesCount": 5,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-04",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 8,
+    "dischargesCount": 8,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-05",
+    "departmentId": "general_medicine",
+    "admissionsCount": 14,
+    "dischargesCount": 14,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-05",
+    "departmentId": "emergency",
+    "admissionsCount": 17,
+    "dischargesCount": 16,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-05",
+    "departmentId": "icu",
+    "admissionsCount": 3,
+    "dischargesCount": 3,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-05",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 12,
+    "dischargesCount": 9,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-05",
+    "departmentId": "pediatrics",
+    "admissionsCount": 7,
+    "dischargesCount": 7,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-05",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 9,
+    "dischargesCount": 8,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-06",
+    "departmentId": "general_medicine",
+    "admissionsCount": 11,
+    "dischargesCount": 9,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-06",
+    "departmentId": "emergency",
+    "admissionsCount": 18,
+    "dischargesCount": 14,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-06",
+    "departmentId": "icu",
+    "admissionsCount": 5,
+    "dischargesCount": 4,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-06",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 10,
+    "dischargesCount": 8,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-06",
+    "departmentId": "pediatrics",
+    "admissionsCount": 6,
+    "dischargesCount": 6,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-06",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 7,
+    "dischargesCount": 7,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-07",
+    "departmentId": "general_medicine",
+    "admissionsCount": 9,
+    "dischargesCount": 9,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-07",
+    "departmentId": "emergency",
+    "admissionsCount": 23,
+    "dischargesCount": 19,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-07",
+    "departmentId": "icu",
+    "admissionsCount": 6,
+    "dischargesCount": 5,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-07",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 10,
+    "dischargesCount": 10,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-07",
+    "departmentId": "pediatrics",
+    "admissionsCount": 7,
+    "dischargesCount": 7,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-07",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 8,
+    "dischargesCount": 8,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-08",
+    "departmentId": "general_medicine",
+    "admissionsCount": 9,
+    "dischargesCount": 9,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-08",
+    "departmentId": "emergency",
+    "admissionsCount": 20,
+    "dischargesCount": 16,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-08",
+    "departmentId": "icu",
+    "admissionsCount": 5,
+    "dischargesCount": 5,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-08",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 10,
+    "dischargesCount": 10,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-08",
+    "departmentId": "pediatrics",
+    "admissionsCount": 10,
+    "dischargesCount": 10,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-08",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 11,
+    "dischargesCount": 10,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-09",
+    "departmentId": "general_medicine",
+    "admissionsCount": 12,
+    "dischargesCount": 12,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-09",
+    "departmentId": "emergency",
+    "admissionsCount": 27,
+    "dischargesCount": 24,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-09",
+    "departmentId": "icu",
+    "admissionsCount": 6,
+    "dischargesCount": 5,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-09",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 10,
+    "dischargesCount": 9,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-09",
+    "departmentId": "pediatrics",
+    "admissionsCount": 7,
+    "dischargesCount": 6,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-09",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 4,
+    "dischargesCount": 4,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-10",
+    "departmentId": "general_medicine",
+    "admissionsCount": 12,
+    "dischargesCount": 11,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-10",
+    "departmentId": "emergency",
+    "admissionsCount": 30,
+    "dischargesCount": 27,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-10",
+    "departmentId": "icu",
+    "admissionsCount": 4,
+    "dischargesCount": 4,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-10",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 5,
+    "dischargesCount": 5,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-10",
+    "departmentId": "pediatrics",
+    "admissionsCount": 6,
+    "dischargesCount": 6,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-10",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 6,
+    "dischargesCount": 6,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-11",
+    "departmentId": "general_medicine",
+    "admissionsCount": 9,
+    "dischargesCount": 9,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-11",
+    "departmentId": "emergency",
+    "admissionsCount": 25,
+    "dischargesCount": 23,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-11",
+    "departmentId": "icu",
+    "admissionsCount": 3,
+    "dischargesCount": 3,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-11",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 3,
+    "dischargesCount": 3,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-11",
+    "departmentId": "pediatrics",
+    "admissionsCount": 7,
+    "dischargesCount": 6,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-11",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 5,
+    "dischargesCount": 5,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-12",
+    "departmentId": "general_medicine",
+    "admissionsCount": 11,
+    "dischargesCount": 10,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-12",
+    "departmentId": "emergency",
+    "admissionsCount": 22,
+    "dischargesCount": 17,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-12",
+    "departmentId": "icu",
+    "admissionsCount": 4,
+    "dischargesCount": 3,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-12",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 9,
+    "dischargesCount": 9,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-12",
+    "departmentId": "pediatrics",
+    "admissionsCount": 8,
+    "dischargesCount": 8,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-12",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 8,
+    "dischargesCount": 8,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-13",
+    "departmentId": "general_medicine",
+    "admissionsCount": 10,
+    "dischargesCount": 9,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-13",
+    "departmentId": "emergency",
+    "admissionsCount": 25,
+    "dischargesCount": 27,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-13",
+    "departmentId": "icu",
+    "admissionsCount": 5,
+    "dischargesCount": 4,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-13",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 13,
+    "dischargesCount": 14,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-13",
+    "departmentId": "pediatrics",
+    "admissionsCount": 7,
+    "dischargesCount": 6,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-13",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 8,
+    "dischargesCount": 8,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-14",
+    "departmentId": "general_medicine",
+    "admissionsCount": 10,
+    "dischargesCount": 9,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-14",
+    "departmentId": "emergency",
+    "admissionsCount": 20,
+    "dischargesCount": 18,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-14",
+    "departmentId": "icu",
+    "admissionsCount": 5,
+    "dischargesCount": 4,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-14",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 11,
+    "dischargesCount": 10,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-14",
+    "departmentId": "pediatrics",
+    "admissionsCount": 8,
+    "dischargesCount": 8,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-14",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 8,
+    "dischargesCount": 8,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-15",
+    "departmentId": "general_medicine",
+    "admissionsCount": 11,
+    "dischargesCount": 11,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-15",
+    "departmentId": "emergency",
+    "admissionsCount": 23,
+    "dischargesCount": 21,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-15",
+    "departmentId": "icu",
+    "admissionsCount": 5,
+    "dischargesCount": 5,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-15",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 12,
+    "dischargesCount": 11,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-15",
+    "departmentId": "pediatrics",
+    "admissionsCount": 6,
+    "dischargesCount": 6,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-15",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 9,
+    "dischargesCount": 8,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-16",
+    "departmentId": "general_medicine",
+    "admissionsCount": 15,
+    "dischargesCount": 12,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-16",
+    "departmentId": "emergency",
+    "admissionsCount": 30,
+    "dischargesCount": 26,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-16",
+    "departmentId": "icu",
+    "admissionsCount": 6,
+    "dischargesCount": 6,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-16",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 12,
+    "dischargesCount": 12,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-16",
+    "departmentId": "pediatrics",
+    "admissionsCount": 9,
+    "dischargesCount": 7,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-16",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 9,
+    "dischargesCount": 7,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-17",
+    "departmentId": "general_medicine",
+    "admissionsCount": 9,
+    "dischargesCount": 10,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-17",
+    "departmentId": "emergency",
+    "admissionsCount": 22,
+    "dischargesCount": 21,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-17",
+    "departmentId": "icu",
+    "admissionsCount": 6,
+    "dischargesCount": 6,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-17",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 6,
+    "dischargesCount": 6,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-17",
+    "departmentId": "pediatrics",
+    "admissionsCount": 6,
+    "dischargesCount": 5,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-17",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 8,
+    "dischargesCount": 7,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-18",
+    "departmentId": "general_medicine",
+    "admissionsCount": 14,
+    "dischargesCount": 14,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-18",
+    "departmentId": "emergency",
+    "admissionsCount": 31,
+    "dischargesCount": 25,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-18",
+    "departmentId": "icu",
+    "admissionsCount": 3,
+    "dischargesCount": 3,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-18",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 3,
+    "dischargesCount": 2,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-18",
+    "departmentId": "pediatrics",
+    "admissionsCount": 8,
+    "dischargesCount": 6,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-18",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 7,
+    "dischargesCount": 7,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-19",
+    "departmentId": "general_medicine",
+    "admissionsCount": 12,
+    "dischargesCount": 11,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-19",
+    "departmentId": "emergency",
+    "admissionsCount": 34,
+    "dischargesCount": 35,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-19",
+    "departmentId": "icu",
+    "admissionsCount": 4,
+    "dischargesCount": 4,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-19",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 12,
+    "dischargesCount": 10,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-19",
+    "departmentId": "pediatrics",
+    "admissionsCount": 6,
+    "dischargesCount": 5,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-19",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 6,
+    "dischargesCount": 5,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-20",
+    "departmentId": "general_medicine",
+    "admissionsCount": 14,
+    "dischargesCount": 13,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-20",
+    "departmentId": "emergency",
+    "admissionsCount": 27,
+    "dischargesCount": 28,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-20",
+    "departmentId": "icu",
+    "admissionsCount": 4,
+    "dischargesCount": 4,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-20",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 12,
+    "dischargesCount": 10,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-20",
+    "departmentId": "pediatrics",
+    "admissionsCount": 8,
+    "dischargesCount": 7,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-20",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 7,
+    "dischargesCount": 6,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-21",
+    "departmentId": "general_medicine",
+    "admissionsCount": 12,
+    "dischargesCount": 10,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-21",
+    "departmentId": "emergency",
+    "admissionsCount": 21,
+    "dischargesCount": 18,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-21",
+    "departmentId": "icu",
+    "admissionsCount": 6,
+    "dischargesCount": 5,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-21",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 9,
+    "dischargesCount": 7,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-21",
+    "departmentId": "pediatrics",
+    "admissionsCount": 8,
+    "dischargesCount": 7,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-21",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 9,
+    "dischargesCount": 7,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-22",
+    "departmentId": "general_medicine",
+    "admissionsCount": 14,
+    "dischargesCount": 14,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-22",
+    "departmentId": "emergency",
+    "admissionsCount": 25,
+    "dischargesCount": 22,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-22",
+    "departmentId": "icu",
+    "admissionsCount": 6,
+    "dischargesCount": 5,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-22",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 12,
+    "dischargesCount": 11,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-22",
+    "departmentId": "pediatrics",
+    "admissionsCount": 9,
+    "dischargesCount": 9,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-22",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 10,
+    "dischargesCount": 9,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-23",
+    "departmentId": "general_medicine",
+    "admissionsCount": 11,
+    "dischargesCount": 9,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-23",
+    "departmentId": "emergency",
+    "admissionsCount": 36,
+    "dischargesCount": 30,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-23",
+    "departmentId": "icu",
+    "admissionsCount": 4,
+    "dischargesCount": 4,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-23",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 10,
+    "dischargesCount": 10,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-23",
+    "departmentId": "pediatrics",
+    "admissionsCount": 7,
+    "dischargesCount": 7,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-23",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 9,
+    "dischargesCount": 10,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-24",
+    "departmentId": "general_medicine",
+    "admissionsCount": 6,
+    "dischargesCount": 6,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-24",
+    "departmentId": "emergency",
+    "admissionsCount": 32,
+    "dischargesCount": 31,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-24",
+    "departmentId": "icu",
+    "admissionsCount": 4,
+    "dischargesCount": 4,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-24",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 9,
+    "dischargesCount": 10,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-24",
+    "departmentId": "pediatrics",
+    "admissionsCount": 5,
+    "dischargesCount": 5,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-24",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 10,
+    "dischargesCount": 9,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-25",
+    "departmentId": "general_medicine",
+    "admissionsCount": 13,
+    "dischargesCount": 11,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-25",
+    "departmentId": "emergency",
+    "admissionsCount": 26,
+    "dischargesCount": 24,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-25",
+    "departmentId": "icu",
+    "admissionsCount": 6,
+    "dischargesCount": 6,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-25",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 2,
+    "dischargesCount": 2,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-25",
+    "departmentId": "pediatrics",
+    "admissionsCount": 8,
+    "dischargesCount": 8,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-25",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 10,
+    "dischargesCount": 8,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-26",
+    "departmentId": "general_medicine",
+    "admissionsCount": 11,
+    "dischargesCount": 12,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-26",
+    "departmentId": "emergency",
+    "admissionsCount": 27,
+    "dischargesCount": 27,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-26",
+    "departmentId": "icu",
+    "admissionsCount": 7,
+    "dischargesCount": 6,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-26",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 8,
+    "dischargesCount": 7,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-26",
+    "departmentId": "pediatrics",
+    "admissionsCount": 9,
+    "dischargesCount": 10,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-26",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 7,
+    "dischargesCount": 5,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-27",
+    "departmentId": "general_medicine",
+    "admissionsCount": 13,
+    "dischargesCount": 13,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-27",
+    "departmentId": "emergency",
+    "admissionsCount": 23,
+    "dischargesCount": 20,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-27",
+    "departmentId": "icu",
+    "admissionsCount": 5,
+    "dischargesCount": 5,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-27",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 14,
+    "dischargesCount": 14,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-27",
+    "departmentId": "pediatrics",
+    "admissionsCount": 6,
+    "dischargesCount": 5,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-27",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 8,
+    "dischargesCount": 8,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-28",
+    "departmentId": "general_medicine",
+    "admissionsCount": 10,
+    "dischargesCount": 10,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-28",
+    "departmentId": "emergency",
+    "admissionsCount": 21,
+    "dischargesCount": 21,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-28",
+    "departmentId": "icu",
+    "admissionsCount": 7,
+    "dischargesCount": 7,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-28",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 11,
+    "dischargesCount": 9,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-28",
+    "departmentId": "pediatrics",
+    "admissionsCount": 9,
+    "dischargesCount": 8,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-28",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 8,
+    "dischargesCount": 8,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-29",
+    "departmentId": "general_medicine",
+    "admissionsCount": 8,
+    "dischargesCount": 8,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-29",
+    "departmentId": "emergency",
+    "admissionsCount": 21,
+    "dischargesCount": 22,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-29",
+    "departmentId": "icu",
+    "admissionsCount": 5,
+    "dischargesCount": 5,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-29",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 9,
+    "dischargesCount": 7,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-29",
+    "departmentId": "pediatrics",
+    "admissionsCount": 6,
+    "dischargesCount": 6,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-29",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 7,
+    "dischargesCount": 6,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-30",
+    "departmentId": "general_medicine",
+    "admissionsCount": 14,
+    "dischargesCount": 15,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-30",
+    "departmentId": "emergency",
+    "admissionsCount": 34,
+    "dischargesCount": 36,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-30",
+    "departmentId": "icu",
+    "admissionsCount": 5,
+    "dischargesCount": 4,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-30",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 11,
+    "dischargesCount": 9,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-30",
+    "departmentId": "pediatrics",
+    "admissionsCount": 8,
+    "dischargesCount": 8,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-30",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 8,
+    "dischargesCount": 7,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-31",
+    "departmentId": "general_medicine",
+    "admissionsCount": 9,
+    "dischargesCount": 8,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-31",
+    "departmentId": "emergency",
+    "admissionsCount": 23,
+    "dischargesCount": 21,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-31",
+    "departmentId": "icu",
+    "admissionsCount": 5,
+    "dischargesCount": 5,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-31",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 2,
+    "dischargesCount": 2,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-31",
+    "departmentId": "pediatrics",
+    "admissionsCount": 5,
+    "dischargesCount": 5,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-10-31",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 8,
+    "dischargesCount": 7,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-01",
+    "departmentId": "general_medicine",
+    "admissionsCount": 7,
+    "dischargesCount": 6,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-01",
+    "departmentId": "emergency",
+    "admissionsCount": 29,
+    "dischargesCount": 26,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-01",
+    "departmentId": "icu",
+    "admissionsCount": 4,
+    "dischargesCount": 4,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-01",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 5,
+    "dischargesCount": 5,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-01",
+    "departmentId": "pediatrics",
+    "admissionsCount": 6,
+    "dischargesCount": 5,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-01",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 3,
+    "dischargesCount": 3,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-02",
+    "departmentId": "general_medicine",
+    "admissionsCount": 10,
+    "dischargesCount": 10,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-02",
+    "departmentId": "emergency",
+    "admissionsCount": 16,
+    "dischargesCount": 17,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-02",
+    "departmentId": "icu",
+    "admissionsCount": 5,
+    "dischargesCount": 4,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-02",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 10,
+    "dischargesCount": 9,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-02",
+    "departmentId": "pediatrics",
+    "admissionsCount": 8,
+    "dischargesCount": 8,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-02",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 8,
+    "dischargesCount": 7,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-03",
+    "departmentId": "general_medicine",
+    "admissionsCount": 10,
+    "dischargesCount": 10,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-03",
+    "departmentId": "emergency",
+    "admissionsCount": 26,
+    "dischargesCount": 21,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-03",
+    "departmentId": "icu",
+    "admissionsCount": 5,
+    "dischargesCount": 5,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-03",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 13,
+    "dischargesCount": 11,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-03",
+    "departmentId": "pediatrics",
+    "admissionsCount": 7,
+    "dischargesCount": 7,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-03",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 8,
+    "dischargesCount": 8,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-04",
+    "departmentId": "general_medicine",
+    "admissionsCount": 9,
+    "dischargesCount": 9,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-04",
+    "departmentId": "emergency",
+    "admissionsCount": 28,
+    "dischargesCount": 29,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-04",
+    "departmentId": "icu",
+    "admissionsCount": 3,
+    "dischargesCount": 3,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-04",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 10,
+    "dischargesCount": 8,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-04",
+    "departmentId": "pediatrics",
+    "admissionsCount": 7,
+    "dischargesCount": 6,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-04",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 7,
+    "dischargesCount": 7,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-05",
+    "departmentId": "general_medicine",
+    "admissionsCount": 11,
+    "dischargesCount": 10,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-05",
+    "departmentId": "emergency",
+    "admissionsCount": 26,
+    "dischargesCount": 23,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-05",
+    "departmentId": "icu",
+    "admissionsCount": 5,
+    "dischargesCount": 4,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-05",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 12,
+    "dischargesCount": 12,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-05",
+    "departmentId": "pediatrics",
+    "admissionsCount": 8,
+    "dischargesCount": 7,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-05",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 7,
+    "dischargesCount": 6,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-06",
+    "departmentId": "general_medicine",
+    "admissionsCount": 9,
+    "dischargesCount": 9,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-06",
+    "departmentId": "emergency",
+    "admissionsCount": 29,
+    "dischargesCount": 29,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-06",
+    "departmentId": "icu",
+    "admissionsCount": 5,
+    "dischargesCount": 5,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-06",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 9,
+    "dischargesCount": 8,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-06",
+    "departmentId": "pediatrics",
+    "admissionsCount": 8,
+    "dischargesCount": 8,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-06",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 11,
+    "dischargesCount": 10,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-07",
+    "departmentId": "general_medicine",
+    "admissionsCount": 9,
+    "dischargesCount": 9,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-07",
+    "departmentId": "emergency",
+    "admissionsCount": 28,
+    "dischargesCount": 22,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-07",
+    "departmentId": "icu",
+    "admissionsCount": 6,
+    "dischargesCount": 5,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-07",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 1,
+    "dischargesCount": 1,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-07",
+    "departmentId": "pediatrics",
+    "admissionsCount": 6,
+    "dischargesCount": 5,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-07",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 7,
+    "dischargesCount": 5,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-08",
+    "departmentId": "general_medicine",
+    "admissionsCount": 11,
+    "dischargesCount": 9,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-08",
+    "departmentId": "emergency",
+    "admissionsCount": 27,
+    "dischargesCount": 27,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-08",
+    "departmentId": "icu",
+    "admissionsCount": 3,
+    "dischargesCount": 3,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-08",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 3,
+    "dischargesCount": 2,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-08",
+    "departmentId": "pediatrics",
+    "admissionsCount": 5,
+    "dischargesCount": 4,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-08",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 7,
+    "dischargesCount": 8,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-09",
+    "departmentId": "general_medicine",
+    "admissionsCount": 9,
+    "dischargesCount": 9,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-09",
+    "departmentId": "emergency",
+    "admissionsCount": 24,
+    "dischargesCount": 19,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-09",
+    "departmentId": "icu",
+    "admissionsCount": 4,
+    "dischargesCount": 4,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-09",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 11,
+    "dischargesCount": 12,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-09",
+    "departmentId": "pediatrics",
+    "admissionsCount": 7,
+    "dischargesCount": 6,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-09",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 9,
+    "dischargesCount": 7,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-10",
+    "departmentId": "general_medicine",
+    "admissionsCount": 14,
+    "dischargesCount": 15,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-10",
+    "departmentId": "emergency",
+    "admissionsCount": 24,
+    "dischargesCount": 19,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-10",
+    "departmentId": "icu",
+    "admissionsCount": 5,
+    "dischargesCount": 4,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-10",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 12,
+    "dischargesCount": 9,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-10",
+    "departmentId": "pediatrics",
+    "admissionsCount": 8,
+    "dischargesCount": 7,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-10",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 9,
+    "dischargesCount": 7,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-11",
+    "departmentId": "general_medicine",
+    "admissionsCount": 11,
+    "dischargesCount": 12,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-11",
+    "departmentId": "emergency",
+    "admissionsCount": 25,
+    "dischargesCount": 21,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-11",
+    "departmentId": "icu",
+    "admissionsCount": 4,
+    "dischargesCount": 3,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-11",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 9,
+    "dischargesCount": 10,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-11",
+    "departmentId": "pediatrics",
+    "admissionsCount": 7,
+    "dischargesCount": 7,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-11",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 9,
+    "dischargesCount": 9,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-12",
+    "departmentId": "general_medicine",
+    "admissionsCount": 13,
+    "dischargesCount": 12,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-12",
+    "departmentId": "emergency",
+    "admissionsCount": 17,
+    "dischargesCount": 13,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-12",
+    "departmentId": "icu",
+    "admissionsCount": 5,
+    "dischargesCount": 5,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-12",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 12,
+    "dischargesCount": 11,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-12",
+    "departmentId": "pediatrics",
+    "admissionsCount": 7,
+    "dischargesCount": 7,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-12",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 8,
+    "dischargesCount": 6,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-13",
+    "departmentId": "general_medicine",
+    "admissionsCount": 13,
+    "dischargesCount": 12,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-13",
+    "departmentId": "emergency",
+    "admissionsCount": 29,
+    "dischargesCount": 30,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-13",
+    "departmentId": "icu",
+    "admissionsCount": 7,
+    "dischargesCount": 6,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-13",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 11,
+    "dischargesCount": 10,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-13",
+    "departmentId": "pediatrics",
+    "admissionsCount": 6,
+    "dischargesCount": 5,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-13",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 11,
+    "dischargesCount": 11,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-14",
+    "departmentId": "general_medicine",
+    "admissionsCount": 12,
+    "dischargesCount": 13,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-14",
+    "departmentId": "emergency",
+    "admissionsCount": 27,
+    "dischargesCount": 29,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-14",
+    "departmentId": "icu",
+    "admissionsCount": 6,
+    "dischargesCount": 6,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-14",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 4,
+    "dischargesCount": 4,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-14",
+    "departmentId": "pediatrics",
+    "admissionsCount": 6,
+    "dischargesCount": 5,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-14",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 10,
+    "dischargesCount": 9,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-15",
+    "departmentId": "general_medicine",
+    "admissionsCount": 13,
+    "dischargesCount": 11,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-15",
+    "departmentId": "emergency",
+    "admissionsCount": 30,
+    "dischargesCount": 28,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-15",
+    "departmentId": "icu",
+    "admissionsCount": 5,
+    "dischargesCount": 5,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-15",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 3,
+    "dischargesCount": 3,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-15",
+    "departmentId": "pediatrics",
+    "admissionsCount": 6,
+    "dischargesCount": 6,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-15",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 7,
+    "dischargesCount": 6,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-16",
+    "departmentId": "general_medicine",
+    "admissionsCount": 12,
+    "dischargesCount": 13,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-16",
+    "departmentId": "emergency",
+    "admissionsCount": 30,
+    "dischargesCount": 30,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-16",
+    "departmentId": "icu",
+    "admissionsCount": 6,
+    "dischargesCount": 5,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-16",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 11,
+    "dischargesCount": 11,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-16",
+    "departmentId": "pediatrics",
+    "admissionsCount": 8,
+    "dischargesCount": 8,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-16",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 8,
+    "dischargesCount": 7,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-17",
+    "departmentId": "general_medicine",
+    "admissionsCount": 13,
+    "dischargesCount": 13,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-17",
+    "departmentId": "emergency",
+    "admissionsCount": 27,
+    "dischargesCount": 26,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-17",
+    "departmentId": "icu",
+    "admissionsCount": 6,
+    "dischargesCount": 6,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-17",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 11,
+    "dischargesCount": 11,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-17",
+    "departmentId": "pediatrics",
+    "admissionsCount": 9,
+    "dischargesCount": 7,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-17",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 11,
+    "dischargesCount": 9,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-18",
+    "departmentId": "general_medicine",
+    "admissionsCount": 13,
+    "dischargesCount": 11,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-18",
+    "departmentId": "emergency",
+    "admissionsCount": 24,
+    "dischargesCount": 20,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-18",
+    "departmentId": "icu",
+    "admissionsCount": 3,
+    "dischargesCount": 3,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-18",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 12,
+    "dischargesCount": 12,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-18",
+    "departmentId": "pediatrics",
+    "admissionsCount": 7,
+    "dischargesCount": 6,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-18",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 8,
+    "dischargesCount": 6,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-19",
+    "departmentId": "general_medicine",
+    "admissionsCount": 14,
+    "dischargesCount": 15,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-19",
+    "departmentId": "emergency",
+    "admissionsCount": 26,
+    "dischargesCount": 25,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-19",
+    "departmentId": "icu",
+    "admissionsCount": 6,
+    "dischargesCount": 5,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-19",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 11,
+    "dischargesCount": 9,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-19",
+    "departmentId": "pediatrics",
+    "admissionsCount": 8,
+    "dischargesCount": 6,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-19",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 9,
+    "dischargesCount": 8,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-20",
+    "departmentId": "general_medicine",
+    "admissionsCount": 12,
+    "dischargesCount": 10,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-20",
+    "departmentId": "emergency",
+    "admissionsCount": 30,
+    "dischargesCount": 29,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-20",
+    "departmentId": "icu",
+    "admissionsCount": 7,
+    "dischargesCount": 7,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-20",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 10,
+    "dischargesCount": 11,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-20",
+    "departmentId": "pediatrics",
+    "admissionsCount": 5,
+    "dischargesCount": 5,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-20",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 10,
+    "dischargesCount": 11,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-21",
+    "departmentId": "general_medicine",
+    "admissionsCount": 10,
+    "dischargesCount": 9,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-21",
+    "departmentId": "emergency",
+    "admissionsCount": 33,
+    "dischargesCount": 27,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-21",
+    "departmentId": "icu",
+    "admissionsCount": 5,
+    "dischargesCount": 4,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-21",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 4,
+    "dischargesCount": 3,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-21",
+    "departmentId": "pediatrics",
+    "admissionsCount": 6,
+    "dischargesCount": 5,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-21",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 7,
+    "dischargesCount": 6,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-22",
+    "departmentId": "general_medicine",
+    "admissionsCount": 11,
+    "dischargesCount": 10,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-22",
+    "departmentId": "emergency",
+    "admissionsCount": 34,
+    "dischargesCount": 34,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-22",
+    "departmentId": "icu",
+    "admissionsCount": 4,
+    "dischargesCount": 4,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-22",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 4,
+    "dischargesCount": 3,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-22",
+    "departmentId": "pediatrics",
+    "admissionsCount": 7,
+    "dischargesCount": 6,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-22",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 8,
+    "dischargesCount": 7,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-23",
+    "departmentId": "general_medicine",
+    "admissionsCount": 12,
+    "dischargesCount": 12,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-23",
+    "departmentId": "emergency",
+    "admissionsCount": 27,
+    "dischargesCount": 27,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-23",
+    "departmentId": "icu",
+    "admissionsCount": 7,
+    "dischargesCount": 8,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-23",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 13,
+    "dischargesCount": 10,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-23",
+    "departmentId": "pediatrics",
+    "admissionsCount": 9,
+    "dischargesCount": 8,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-23",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 11,
+    "dischargesCount": 9,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-24",
+    "departmentId": "general_medicine",
+    "admissionsCount": 12,
+    "dischargesCount": 11,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-24",
+    "departmentId": "emergency",
+    "admissionsCount": 17,
+    "dischargesCount": 18,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-24",
+    "departmentId": "icu",
+    "admissionsCount": 7,
+    "dischargesCount": 7,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-24",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 13,
+    "dischargesCount": 11,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-24",
+    "departmentId": "pediatrics",
+    "admissionsCount": 7,
+    "dischargesCount": 6,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-24",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 9,
+    "dischargesCount": 8,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-25",
+    "departmentId": "general_medicine",
+    "admissionsCount": 10,
+    "dischargesCount": 9,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-25",
+    "departmentId": "emergency",
+    "admissionsCount": 22,
+    "dischargesCount": 21,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-25",
+    "departmentId": "icu",
+    "admissionsCount": 6,
+    "dischargesCount": 5,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-25",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 10,
+    "dischargesCount": 9,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-25",
+    "departmentId": "pediatrics",
+    "admissionsCount": 10,
+    "dischargesCount": 11,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-25",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 10,
+    "dischargesCount": 8,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-26",
+    "departmentId": "general_medicine",
+    "admissionsCount": 11,
+    "dischargesCount": 10,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-26",
+    "departmentId": "emergency",
+    "admissionsCount": 26,
+    "dischargesCount": 22,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-26",
+    "departmentId": "icu",
+    "admissionsCount": 4,
+    "dischargesCount": 3,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-26",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 12,
+    "dischargesCount": 11,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-26",
+    "departmentId": "pediatrics",
+    "admissionsCount": 9,
+    "dischargesCount": 9,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-26",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 10,
+    "dischargesCount": 10,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-27",
+    "departmentId": "general_medicine",
+    "admissionsCount": 13,
+    "dischargesCount": 12,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-27",
+    "departmentId": "emergency",
+    "admissionsCount": 29,
+    "dischargesCount": 30,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-27",
+    "departmentId": "icu",
+    "admissionsCount": 6,
+    "dischargesCount": 6,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-27",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 11,
+    "dischargesCount": 11,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-27",
+    "departmentId": "pediatrics",
+    "admissionsCount": 8,
+    "dischargesCount": 8,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-27",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 9,
+    "dischargesCount": 9,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-28",
+    "departmentId": "general_medicine",
+    "admissionsCount": 10,
+    "dischargesCount": 8,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-28",
+    "departmentId": "emergency",
+    "admissionsCount": 28,
+    "dischargesCount": 24,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-28",
+    "departmentId": "icu",
+    "admissionsCount": 5,
+    "dischargesCount": 5,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-28",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 3,
+    "dischargesCount": 3,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-28",
+    "departmentId": "pediatrics",
+    "admissionsCount": 4,
+    "dischargesCount": 4,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-28",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 7,
+    "dischargesCount": 6,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-29",
+    "departmentId": "general_medicine",
+    "admissionsCount": 8,
+    "dischargesCount": 6,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-29",
+    "departmentId": "emergency",
+    "admissionsCount": 31,
+    "dischargesCount": 27,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-29",
+    "departmentId": "icu",
+    "admissionsCount": 5,
+    "dischargesCount": 5,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-29",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 7,
+    "dischargesCount": 6,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-29",
+    "departmentId": "pediatrics",
+    "admissionsCount": 6,
+    "dischargesCount": 6,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-29",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 6,
+    "dischargesCount": 5,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-30",
+    "departmentId": "general_medicine",
+    "admissionsCount": 12,
+    "dischargesCount": 12,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-30",
+    "departmentId": "emergency",
+    "admissionsCount": 22,
+    "dischargesCount": 21,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-30",
+    "departmentId": "icu",
+    "admissionsCount": 6,
+    "dischargesCount": 6,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-30",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 9,
+    "dischargesCount": 8,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-30",
+    "departmentId": "pediatrics",
+    "admissionsCount": 6,
+    "dischargesCount": 5,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-11-30",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 7,
+    "dischargesCount": 7,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-01",
+    "departmentId": "general_medicine",
+    "admissionsCount": 13,
+    "dischargesCount": 11,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-01",
+    "departmentId": "emergency",
+    "admissionsCount": 21,
+    "dischargesCount": 18,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-01",
+    "departmentId": "icu",
+    "admissionsCount": 5,
+    "dischargesCount": 4,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-01",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 8,
+    "dischargesCount": 7,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-01",
+    "departmentId": "pediatrics",
+    "admissionsCount": 5,
+    "dischargesCount": 4,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-01",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 10,
+    "dischargesCount": 9,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-02",
+    "departmentId": "general_medicine",
+    "admissionsCount": 10,
+    "dischargesCount": 8,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-02",
+    "departmentId": "emergency",
+    "admissionsCount": 25,
+    "dischargesCount": 21,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-02",
+    "departmentId": "icu",
+    "admissionsCount": 3,
+    "dischargesCount": 3,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-02",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 10,
+    "dischargesCount": 8,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-02",
+    "departmentId": "pediatrics",
+    "admissionsCount": 6,
+    "dischargesCount": 5,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-02",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 8,
+    "dischargesCount": 8,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-03",
+    "departmentId": "general_medicine",
+    "admissionsCount": 13,
+    "dischargesCount": 11,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-03",
+    "departmentId": "emergency",
+    "admissionsCount": 21,
+    "dischargesCount": 19,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-03",
+    "departmentId": "icu",
+    "admissionsCount": 4,
+    "dischargesCount": 3,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-03",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 8,
+    "dischargesCount": 7,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-03",
+    "departmentId": "pediatrics",
+    "admissionsCount": 7,
+    "dischargesCount": 7,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-03",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 9,
+    "dischargesCount": 9,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-04",
+    "departmentId": "general_medicine",
+    "admissionsCount": 14,
+    "dischargesCount": 13,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-04",
+    "departmentId": "emergency",
+    "admissionsCount": 24,
+    "dischargesCount": 24,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-04",
+    "departmentId": "icu",
+    "admissionsCount": 6,
+    "dischargesCount": 6,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-04",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 10,
+    "dischargesCount": 11,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-04",
+    "departmentId": "pediatrics",
+    "admissionsCount": 6,
+    "dischargesCount": 5,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-04",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 9,
+    "dischargesCount": 7,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-05",
+    "departmentId": "general_medicine",
+    "admissionsCount": 8,
+    "dischargesCount": 8,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-05",
+    "departmentId": "emergency",
+    "admissionsCount": 27,
+    "dischargesCount": 28,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-05",
+    "departmentId": "icu",
+    "admissionsCount": 4,
+    "dischargesCount": 3,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-05",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 4,
+    "dischargesCount": 4,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-05",
+    "departmentId": "pediatrics",
+    "admissionsCount": 5,
+    "dischargesCount": 5,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-05",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 6,
+    "dischargesCount": 5,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-06",
+    "departmentId": "general_medicine",
+    "admissionsCount": 11,
+    "dischargesCount": 10,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-06",
+    "departmentId": "emergency",
+    "admissionsCount": 25,
+    "dischargesCount": 20,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-06",
+    "departmentId": "icu",
+    "admissionsCount": 6,
+    "dischargesCount": 6,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-06",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 4,
+    "dischargesCount": 4,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-06",
+    "departmentId": "pediatrics",
+    "admissionsCount": 6,
+    "dischargesCount": 6,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-06",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 6,
+    "dischargesCount": 6,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-07",
+    "departmentId": "general_medicine",
+    "admissionsCount": 11,
+    "dischargesCount": 10,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-07",
+    "departmentId": "emergency",
+    "admissionsCount": 24,
+    "dischargesCount": 26,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-07",
+    "departmentId": "icu",
+    "admissionsCount": 4,
+    "dischargesCount": 4,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-07",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 8,
+    "dischargesCount": 7,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-07",
+    "departmentId": "pediatrics",
+    "admissionsCount": 6,
+    "dischargesCount": 5,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-07",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 7,
+    "dischargesCount": 7,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-08",
+    "departmentId": "general_medicine",
+    "admissionsCount": 13,
+    "dischargesCount": 13,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-08",
+    "departmentId": "emergency",
+    "admissionsCount": 28,
+    "dischargesCount": 29,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-08",
+    "departmentId": "icu",
+    "admissionsCount": 5,
+    "dischargesCount": 4,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-08",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 11,
+    "dischargesCount": 10,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-08",
+    "departmentId": "pediatrics",
+    "admissionsCount": 6,
+    "dischargesCount": 6,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-08",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 9,
+    "dischargesCount": 8,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-09",
+    "departmentId": "general_medicine",
+    "admissionsCount": 12,
+    "dischargesCount": 11,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-09",
+    "departmentId": "emergency",
+    "admissionsCount": 26,
+    "dischargesCount": 24,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-09",
+    "departmentId": "icu",
+    "admissionsCount": 4,
+    "dischargesCount": 3,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-09",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 11,
+    "dischargesCount": 9,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-09",
+    "departmentId": "pediatrics",
+    "admissionsCount": 5,
+    "dischargesCount": 5,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-09",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 11,
+    "dischargesCount": 11,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-10",
+    "departmentId": "general_medicine",
+    "admissionsCount": 11,
+    "dischargesCount": 11,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-10",
+    "departmentId": "emergency",
+    "admissionsCount": 28,
+    "dischargesCount": 30,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-10",
+    "departmentId": "icu",
+    "admissionsCount": 5,
+    "dischargesCount": 4,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-10",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 11,
+    "dischargesCount": 9,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-10",
+    "departmentId": "pediatrics",
+    "admissionsCount": 6,
+    "dischargesCount": 5,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-10",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 8,
+    "dischargesCount": 7,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-11",
+    "departmentId": "general_medicine",
+    "admissionsCount": 12,
+    "dischargesCount": 11,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-11",
+    "departmentId": "emergency",
+    "admissionsCount": 32,
+    "dischargesCount": 29,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-11",
+    "departmentId": "icu",
+    "admissionsCount": 4,
+    "dischargesCount": 4,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-11",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 12,
+    "dischargesCount": 10,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-11",
+    "departmentId": "pediatrics",
+    "admissionsCount": 8,
+    "dischargesCount": 7,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-11",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 8,
+    "dischargesCount": 8,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-12",
+    "departmentId": "general_medicine",
+    "admissionsCount": 11,
+    "dischargesCount": 11,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-12",
+    "departmentId": "emergency",
+    "admissionsCount": 35,
+    "dischargesCount": 32,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-12",
+    "departmentId": "icu",
+    "admissionsCount": 5,
+    "dischargesCount": 5,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-12",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 5,
+    "dischargesCount": 4,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-12",
+    "departmentId": "pediatrics",
+    "admissionsCount": 6,
+    "dischargesCount": 5,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-12",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 5,
+    "dischargesCount": 4,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-13",
+    "departmentId": "general_medicine",
+    "admissionsCount": 9,
+    "dischargesCount": 8,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-13",
+    "departmentId": "emergency",
+    "admissionsCount": 32,
+    "dischargesCount": 28,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-13",
+    "departmentId": "icu",
+    "admissionsCount": 4,
+    "dischargesCount": 3,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-13",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 4,
+    "dischargesCount": 4,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-13",
+    "departmentId": "pediatrics",
+    "admissionsCount": 7,
+    "dischargesCount": 6,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-13",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 8,
+    "dischargesCount": 8,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-14",
+    "departmentId": "general_medicine",
+    "admissionsCount": 12,
+    "dischargesCount": 10,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-14",
+    "departmentId": "emergency",
+    "admissionsCount": 18,
+    "dischargesCount": 14,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-14",
+    "departmentId": "icu",
+    "admissionsCount": 6,
+    "dischargesCount": 5,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-14",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 11,
+    "dischargesCount": 12,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-14",
+    "departmentId": "pediatrics",
+    "admissionsCount": 8,
+    "dischargesCount": 8,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-14",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 9,
+    "dischargesCount": 8,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-15",
+    "departmentId": "general_medicine",
+    "admissionsCount": 11,
+    "dischargesCount": 10,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-15",
+    "departmentId": "emergency",
+    "admissionsCount": 31,
+    "dischargesCount": 31,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-15",
+    "departmentId": "icu",
+    "admissionsCount": 6,
+    "dischargesCount": 6,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-15",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 11,
+    "dischargesCount": 11,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-15",
+    "departmentId": "pediatrics",
+    "admissionsCount": 7,
+    "dischargesCount": 7,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-15",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 12,
+    "dischargesCount": 13,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-16",
+    "departmentId": "general_medicine",
+    "admissionsCount": 15,
+    "dischargesCount": 12,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-16",
+    "departmentId": "emergency",
+    "admissionsCount": 31,
+    "dischargesCount": 31,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-16",
+    "departmentId": "icu",
+    "admissionsCount": 5,
+    "dischargesCount": 5,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-16",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 12,
+    "dischargesCount": 11,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-16",
+    "departmentId": "pediatrics",
+    "admissionsCount": 9,
+    "dischargesCount": 8,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-16",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 7,
+    "dischargesCount": 7,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-17",
+    "departmentId": "general_medicine",
+    "admissionsCount": 10,
+    "dischargesCount": 10,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-17",
+    "departmentId": "emergency",
+    "admissionsCount": 22,
+    "dischargesCount": 23,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-17",
+    "departmentId": "icu",
+    "admissionsCount": 4,
+    "dischargesCount": 3,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-17",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 13,
+    "dischargesCount": 10,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-17",
+    "departmentId": "pediatrics",
+    "admissionsCount": 6,
+    "dischargesCount": 6,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-17",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 8,
+    "dischargesCount": 8,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-18",
+    "departmentId": "general_medicine",
+    "admissionsCount": 17,
+    "dischargesCount": 15,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-18",
+    "departmentId": "emergency",
+    "admissionsCount": 30,
+    "dischargesCount": 24,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-18",
+    "departmentId": "icu",
+    "admissionsCount": 7,
+    "dischargesCount": 6,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-18",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 12,
+    "dischargesCount": 12,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-18",
+    "departmentId": "pediatrics",
+    "admissionsCount": 8,
+    "dischargesCount": 7,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-18",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 11,
+    "dischargesCount": 9,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-19",
+    "departmentId": "general_medicine",
+    "admissionsCount": 10,
+    "dischargesCount": 10,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-19",
+    "departmentId": "emergency",
+    "admissionsCount": 30,
+    "dischargesCount": 30,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-19",
+    "departmentId": "icu",
+    "admissionsCount": 6,
+    "dischargesCount": 6,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-19",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 3,
+    "dischargesCount": 3,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-19",
+    "departmentId": "pediatrics",
+    "admissionsCount": 8,
+    "dischargesCount": 7,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-19",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 6,
+    "dischargesCount": 6,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-20",
+    "departmentId": "general_medicine",
+    "admissionsCount": 10,
+    "dischargesCount": 10,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-20",
+    "departmentId": "emergency",
+    "admissionsCount": 30,
+    "dischargesCount": 26,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-20",
+    "departmentId": "icu",
+    "admissionsCount": 6,
+    "dischargesCount": 5,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-20",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 5,
+    "dischargesCount": 5,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-20",
+    "departmentId": "pediatrics",
+    "admissionsCount": 7,
+    "dischargesCount": 7,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-20",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 9,
+    "dischargesCount": 8,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-21",
+    "departmentId": "general_medicine",
+    "admissionsCount": 10,
+    "dischargesCount": 9,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-21",
+    "departmentId": "emergency",
+    "admissionsCount": 38,
+    "dischargesCount": 33,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-21",
+    "departmentId": "icu",
+    "admissionsCount": 7,
+    "dischargesCount": 6,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-21",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 11,
+    "dischargesCount": 9,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-21",
+    "departmentId": "pediatrics",
+    "admissionsCount": 8,
+    "dischargesCount": 8,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-21",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 9,
+    "dischargesCount": 10,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-22",
+    "departmentId": "general_medicine",
+    "admissionsCount": 10,
+    "dischargesCount": 9,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-22",
+    "departmentId": "emergency",
+    "admissionsCount": 26,
+    "dischargesCount": 24,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-22",
+    "departmentId": "icu",
+    "admissionsCount": 5,
+    "dischargesCount": 5,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-22",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 13,
+    "dischargesCount": 11,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-22",
+    "departmentId": "pediatrics",
+    "admissionsCount": 7,
+    "dischargesCount": 6,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-22",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 11,
+    "dischargesCount": 11,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-23",
+    "departmentId": "general_medicine",
+    "admissionsCount": 14,
+    "dischargesCount": 15,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-23",
+    "departmentId": "emergency",
+    "admissionsCount": 28,
+    "dischargesCount": 28,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-23",
+    "departmentId": "icu",
+    "admissionsCount": 6,
+    "dischargesCount": 5,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-23",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 13,
+    "dischargesCount": 11,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-23",
+    "departmentId": "pediatrics",
+    "admissionsCount": 7,
+    "dischargesCount": 6,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-23",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 9,
+    "dischargesCount": 9,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-24",
+    "departmentId": "general_medicine",
+    "admissionsCount": 14,
+    "dischargesCount": 14,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-24",
+    "departmentId": "emergency",
+    "admissionsCount": 31,
+    "dischargesCount": 29,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-24",
+    "departmentId": "icu",
+    "admissionsCount": 7,
+    "dischargesCount": 6,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-24",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 12,
+    "dischargesCount": 10,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-24",
+    "departmentId": "pediatrics",
+    "admissionsCount": 6,
+    "dischargesCount": 6,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-24",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 7,
+    "dischargesCount": 6,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-25",
+    "departmentId": "general_medicine",
+    "admissionsCount": 14,
+    "dischargesCount": 13,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-25",
+    "departmentId": "emergency",
+    "admissionsCount": 32,
+    "dischargesCount": 29,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-25",
+    "departmentId": "icu",
+    "admissionsCount": 5,
+    "dischargesCount": 5,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-25",
+    "departmentId": "surgery_ot",
+    "admissionsCount": 9,
+    "dischargesCount": 8,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-25",
+    "departmentId": "pediatrics",
+    "admissionsCount": 6,
+    "dischargesCount": 5,
+    "isDemoData": true
+  },
+  {
+    "date": "2026-12-25",
+    "departmentId": "obstetrics_gynecology",
+    "admissionsCount": 8,
+    "dischargesCount": 8,
+    "isDemoData": true
+  }
+]

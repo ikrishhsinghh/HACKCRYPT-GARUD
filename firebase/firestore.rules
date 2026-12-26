@@ -1,0 +1,198 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function userDocPath() {
+      return /databases/$(database)/documents/users/$(request.auth.uid);
+    }
+
+    function hasProfile() {
+      return isAuthenticated() && exists(userDocPath());
+    }
+
+    function userProfile() {
+      return get(userDocPath()).data;
+    }
+
+    function isActive() {
+      return hasProfile() && (
+        (!('accountStatus' in userProfile()) && !('status' in userProfile())) ||
+        userProfile().get('accountStatus', '').lower().trim() == 'active' ||
+        userProfile().get('status', '').lower().trim() == 'active'
+      );
+    }
+
+    function role() {
+      return userProfile().get('role', '').lower().trim();
+    }
+
+    function deptId() {
+      let raw = userProfile().get('departmentId', '');
+      return raw == null ? '' : string(raw).lower().trim();
+    }
+
+    function isMainAdmin() {
+      return isActive() && role() in ['main_admin', 'main admin', 'admin', 'super_admin'];
+    }
+
+    function isResourceManager() {
+      return isActive() && role() in ['resource_manager', 'resource manager'];
+    }
+
+    function isDepartmentManager() {
+      return isActive() && role() in ['department_manager', 'department manager'];
+    }
+
+    function isMedicalStaff() {
+      return isActive() && role() in ['medical_staff', 'medical staff', 'staff'];
+    }
+
+    function canManageHospital() {
+      return isMainAdmin() || isResourceManager();
+    }
+
+    function matchesUserDepartment(targetDepartmentId) {
+      let target = targetDepartmentId == null ? '' : string(targetDepartmentId).lower().trim();
+      return isActive() && deptId() != '' && deptId() == target;
+    }
+
+    match /users/{uid} {
+      allow read: if isAuthenticated() && (
+        request.auth.uid == uid ||
+        isMainAdmin() ||
+        isResourceManager()
+      );
+      allow create: if !('password' in request.resource.data) && (
+        (isMainAdmin() && request.resource.data.role in ['resource_manager', 'department_manager', 'medical_staff']) ||
+        (isResourceManager() && request.resource.data.role in ['department_manager', 'medical_staff'])
+      );
+      allow update: if !('password' in request.resource.data) && (
+        (isMainAdmin() && uid != request.auth.uid) ||
+        (isResourceManager()
+          && resource.data.role in ['department_manager', 'medical_staff']
+          && request.resource.data.role in ['department_manager', 'medical_staff'])
+      );
+      allow delete: if false;
+    }
+
+    match /departments/{departmentId} {
+      allow read: if canManageHospital() || matchesUserDepartment(departmentId);
+      allow write: if canManageHospital();
+    }
+
+    match /admissionsHistory/{docId} {
+      allow read: if canManageHospital() || isDepartmentManager();
+      allow write: if canManageHospital();
+    }
+
+    match /staff/{staffId} {
+      allow read: if canManageHospital()
+        || (isDepartmentManager() && matchesUserDepartment(resource.data.get('departmentId', '')))
+        || (isMedicalStaff() && resource.data.get('uid', '') == request.auth.uid);
+      allow create, update: if canManageHospital() || (isDepartmentManager() && matchesUserDepartment(request.resource.data.get('departmentId', '')));
+      allow delete: if false;
+    }
+
+    match /doctors/{doctorId} {
+      allow read: if canManageHospital()
+        || ((isDepartmentManager() || isMedicalStaff()) && matchesUserDepartment(resource.data.get('departmentId', '')));
+      allow create, update: if canManageHospital();
+      allow delete: if false;
+    }
+
+    match /admissions/{admissionId} {
+      allow read: if canManageHospital()
+        || ((isDepartmentManager() || isMedicalStaff()) && matchesUserDepartment(resource.data.get('departmentId', '')));
+      allow create, update: if canManageHospital()
+        || ((isDepartmentManager() || isMedicalStaff()) && matchesUserDepartment(request.resource.data.get('departmentId', '')));
+      allow delete: if false;
+    }
+
+    match /beds/{bedId} {
+      allow read: if canManageHospital()
+        || ((isDepartmentManager() || isMedicalStaff()) && matchesUserDepartment(resource.data.get('departmentId', '')));
+      allow create, update: if canManageHospital()
+        || (isDepartmentManager() && matchesUserDepartment(request.resource.data.get('departmentId', '')));
+      allow delete: if false;
+    }
+
+    match /shifts/{shiftId} {
+      allow read: if canManageHospital()
+        || (isDepartmentManager() && matchesUserDepartment(resource.data.get('departmentId', '')))
+        || (isMedicalStaff() && resource.data.get('staffUid', '') == request.auth.uid);
+      allow create, update: if canManageHospital()
+        || (isDepartmentManager() && matchesUserDepartment(request.resource.data.get('departmentId', '')));
+      allow delete: if false;
+    }
+
+    match /inventory/{itemId} {
+      allow read: if canManageHospital()
+        || (isDepartmentManager() && (resource.data.get('departmentId', '') == deptId() || resource.data.get('departmentId', '') == 'hospital_wide'));
+      allow create, update: if canManageHospital();
+      allow delete: if false;
+    }
+
+    match /equipment/{equipmentId} {
+      allow read: if canManageHospital()
+        || ((isDepartmentManager() || isMedicalStaff()) && matchesUserDepartment(resource.data.get('departmentId', '')));
+      allow create, update: if canManageHospital()
+        || (isDepartmentManager() && matchesUserDepartment(request.resource.data.get('departmentId', '')));
+      allow delete: if false;
+    }
+
+    match /forecasts/{forecastId} {
+      allow read: if canManageHospital()
+        || (isDepartmentManager() && matchesUserDepartment(resource.data.get('departmentId', '')));
+      allow write: if canManageHospital();
+    }
+
+    match /resourcePlans/{planId} {
+      allow read: if canManageHospital()
+        || (isDepartmentManager() && matchesUserDepartment(resource.data.get('departmentId', '')));
+      allow write: if canManageHospital();
+    }
+
+    match /alerts/{alertId} {
+      allow read: if isMainAdmin()
+        || (isResourceManager() && resource.data.get('audience', 'all_authorized') != 'main_admin_only')
+        || (isDepartmentManager() && matchesUserDepartment(resource.data.get('departmentId', '')))
+        || (isMedicalStaff() && matchesUserDepartment(resource.data.get('departmentId', '')));
+      allow create: if isActive();
+      allow update: if isActive();
+      allow delete: if false;
+    }
+
+    match /aiReports/{reportId} {
+      allow read: if isActive() && resource.data.createdByUid == request.auth.uid;
+      allow create: if isActive() && request.resource.data.createdByUid == request.auth.uid;
+      allow update: if false;
+      allow delete: if isActive() && resource.data.createdByUid == request.auth.uid;
+    }
+
+    match /aiChats/{chatId} {
+      allow read: if isActive() && resource.data.userId == request.auth.uid;
+      allow create: if isActive() && request.resource.data.userId == request.auth.uid;
+      allow update: if false;
+      allow delete: if isActive() && resource.data.userId == request.auth.uid;
+    }
+
+    match /systemSettings/{docId} {
+      allow read: if canManageHospital();
+      allow write: if isMainAdmin();
+    }
+
+    match /auditLogs/{logId} {
+      allow read: if isMainAdmin();
+      allow create: if canManageHospital();
+      allow update, delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

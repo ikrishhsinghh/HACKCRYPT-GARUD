@@ -1,0 +1,824 @@
+@import "tailwindcss";
+
+:root {
+  /* Institutional Brand Palette */
+  --ms-navy: #10243A;
+  --ms-navy-deep: #0B1928;
+  --ms-navy-hover: #173452;
+  --ms-blue: #176B87;
+  --ms-teal: #168C83;
+  --ms-white: #FFFFFF;
+  --ms-paper: #F5F5F0;
+  --ms-paper-alt: #EFEFE9;
+  --ms-surface: #FFFFFF;
+  --ms-rule: #D9DDD6;
+  --ms-rule-soft: #E7EAE4;
+  --ms-input-rule: #C5CCC6;
+  --ms-ink: #14222F;
+  --ms-ink-2: #4A5A67;
+  --ms-ink-3: #667582;
+  --ms-warning: #A96E18;
+  --ms-critical: #A93636;
+  --ms-success: #256B52;
+
+  /* Single Uniform Font Family Everywhere — crisp, solid, zero thin AI fonts */
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Motion Timing */
+  --ms-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ms-ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    height: 100%;
+    overflow-x: hidden;
+    font-family: var(--font-body);
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: var(--ms-paper);
+    color: var(--ms-ink);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-body);
+    font-weight: 700;
+    color: var(--ms-ink);
+    letter-spacing: -0.02em;
+  }
+
+  /* Enforce uniform IBM Plex Sans everywhere (including legacy font-mono / font-display utilities) */
+  code,
+  kbd,
+  pre,
+  .font-mono,
+  .font-display,
+  .font-sans {
+    font-family: var(--font-body) !important;
+  }
+
+  .font-mono {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.005em;
+  }
+
+  .font-display {
+    letter-spacing: -0.022em;
+  }
+
+  label {
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+    color: #243646;
+  }
+
+  /* Solid, crisp form controls */
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="number"],
+  input[type="date"],
+  select,
+  textarea {
+    font-family: var(--font-body);
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--ms-ink);
+    background-color: #FFFFFF;
+    border: 1px solid var(--ms-input-rule);
+    border-radius: 4px;
+    box-shadow: none;
+    transition:
+      border-color 170ms var(--ms-ease-out),
+      box-shadow 170ms var(--ms-ease-out),
+      background-color 170ms var(--ms-ease-out);
+  }
+
+  input[type="text"]::placeholder,
+  input[type="email"]::placeholder,
+  input[type="password"]::placeholder,
+  input[type="number"]::placeholder,
+  textarea::placeholder {
+    color: #7D8994;
+    font-weight: 400;
+  }
+
+  input[type="text"]:hover:not(:disabled),
+  input[type="email"]:hover:not(:disabled),
+  input[type="password"]:hover:not(:disabled),
+  input[type="number"]:hover:not(:disabled),
+  input[type="date"]:hover:not(:disabled),
+  select:hover:not(:disabled),
+  textarea:hover:not(:disabled) {
+    border-color: #8A9AA6;
+  }
+
+  input[type="text"]:focus,
+  input[type="email"]:focus,
+  input[type="password"]:focus,
+  input[type="number"]:focus,
+  input[type="date"]:focus,
+  select:focus,
+  textarea:focus {
+    outline: none;
+    border-color: var(--ms-navy);
+    background-color: #FFFFFF;
+    box-shadow: 0 0 0 2.5px rgba(16, 36, 58, 0.12);
+  }
+
+  input:disabled,
+  select:disabled,
+  textarea:disabled {
+    background-color: #F0F1EC;
+    color: #7D8992;
+    cursor: not-allowed;
+  }
+
+  /* Native Select Fallback */
+  select {
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='13' viewBox='0 0 24 24' fill='none' stroke='%234A5A67' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.65rem center;
+    background-size: 13px 13px;
+    padding-left: 0.75rem;
+    padding-right: 2rem;
+    cursor: pointer;
+  }
+
+  button,
+  a {
+    font-family: var(--font-body);
+    transition:
+      background-color 160ms var(--ms-ease-out),
+      border-color 160ms var(--ms-ease-out),
+      color 160ms var(--ms-ease-out),
+      opacity 160ms var(--ms-ease-out),
+      transform 140ms var(--ms-ease-out);
+  }
+
+  button {
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  button:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  button:focus-visible,
+  a:focus-visible {
+    outline: 2px solid var(--ms-blue);
+    outline-offset: 2px;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+
+  form.bg-\[\#F7FAFC\],
+  form.bg-\[\#F4F7FA\] {
+    background-color: #FAFAF7 !important;
+    border-color: var(--ms-rule) !important;
+    border-radius: 4px !important;
+  }
+
+  input[type="checkbox"] {
+    accent-color: var(--ms-navy);
+    cursor: pointer;
+    border-radius: 3px;
+  }
+
+  /* Clear, solid table headers & rows */
+  table {
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+
+  table thead th {
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: #3E4E5C;
+    border-bottom: 1.5px solid var(--ms-navy);
+  }
+
+  table tbody tr {
+    border-bottom: 1px solid var(--ms-rule-soft);
+    transition: background-color 130ms var(--ms-ease-out);
+  }
+
+  table tbody tr:hover {
+    background-color: #F7F7F3;
+  }
+
+  table tbody td {
+    color: var(--ms-ink);
+    font-size: 13px;
+    font-weight: 400;
+  }
+
+  ::selection {
+    background-color: #10243A;
+    color: #FFFFFF;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Selective corner rhythm — crisp controls, curved primary containers */
+.ms-shell .border-\[\#E9EEF2\],
+.ms-shell .border-\[\#DCE4EC\],
+.ms-shell .border-\[\#E6EDF3\],
+.ms-shell .border-\[\#d6dfe6\] {
+  border-color: var(--ms-rule);
+}
+
+.ms-shell .divide-\[\#E9EEF2\]> :not(:first-child),
+.ms-shell .divide-\[\#EEF2F6\]> :not(:first-child) {
+  border-color: var(--ms-rule-soft);
+}
+
+/* Underline hover transition for action links */
+.ms-link-underline {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.ms-link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1.5px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 210ms var(--ms-ease-expo);
+}
+
+.ms-link-underline:hover::after {
+  transform: scaleX(1);
+}
+
+/* =====================================================================
+ * Intentional Motion Choreography — GPU-Composited
+ * ===================================================================== */
+
+@keyframes msPageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes msCardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes msPanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes msMsgIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes msDropdownIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px) scale(0.988);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes msDropdownUpIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px) scale(0.988);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes msDrawerIn {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes msBackdropIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes msBarGrow {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes msRuleDraw {
+  from {
+    transform: scaleX(0);
+    opacity: 0.4;
+  }
+
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+@keyframes msNavAccent {
+  from {
+    transform: scaleY(0);
+    opacity: 0;
+  }
+
+  to {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes msShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes msBrandIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes msFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes msSplashProgress {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes msSplashRingDraw {
+  from {
+    stroke-dashoffset: 377;
+    opacity: 0.2;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes msSplashOrbit {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(120deg);
+  }
+}
+
+@keyframes msSplashEcgDraw {
+  0% {
+    stroke-dashoffset: 1600;
+    opacity: 0;
+  }
+
+  12% {
+    opacity: 0.9;
+  }
+
+  75% {
+    stroke-dashoffset: 0;
+    opacity: 0.65;
+  }
+
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0.22;
+  }
+}
+
+@keyframes msSplashLogoIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.84);
+  }
+
+  65% {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes msSplashMaskUp {
+  from {
+    transform: translateY(110%);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0%);
+    opacity: 1;
+  }
+}
+
+@keyframes msSplashTrackIn {
+  from {
+    opacity: 0;
+    letter-spacing: 0.42em;
+  }
+
+  to {
+    opacity: 1;
+    letter-spacing: 0.2em;
+  }
+}
+
+@keyframes msSplashTextIn {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes msSplashAtmos {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes msSplashCurtainUp {
+  from {
+    transform: translateY(0%);
+  }
+
+  to {
+    transform: translateY(-100%);
+  }
+}
+
+.ms-splash-progress {
+  transform-origin: left center;
+  animation: msSplashProgress 4.05s cubic-bezier(0.22, 0.92, 0.32, 1) forwards;
+}
+
+.ms-splash-ring {
+  stroke-dasharray: 377;
+  stroke-dashoffset: 377;
+  animation: msSplashRingDraw 1.9s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
+}
+
+.ms-splash-orbit {
+  animation: msSplashOrbit 5s cubic-bezier(0.25, 0.6, 0.35, 1) forwards;
+  transform-origin: center;
+}
+
+.ms-splash-ecg {
+  stroke-dasharray: 1600;
+  stroke-dashoffset: 1600;
+  animation: msSplashEcgDraw 3.1s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards;
+}
+
+.ms-splash-logo {
+  animation: msSplashLogoIn 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
+}
+
+.ms-splash-mask {
+  animation: msSplashMaskUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--ms-delay, 0.6s) both;
+}
+
+.ms-splash-track {
+  animation: msSplashTrackIn 1.05s cubic-bezier(0.16, 1, 0.3, 1) var(--ms-delay, 1.05s) both;
+}
+
+.ms-splash-text {
+  animation: msSplashTextIn 0.78s cubic-bezier(0.16, 1, 0.3, 1) var(--ms-delay, 0ms) both;
+}
+
+.ms-splash-atmos {
+  animation: msSplashAtmos 2.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.ms-splash-curtain-exit {
+  animation: msSplashCurtainUp 0.78s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+
+@keyframes msSplashProgress {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes msSplashRingDraw {
+  from {
+    stroke-dashoffset: 314;
+    opacity: 0.25;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes msSplashLogoIn {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.92);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes msSplashTextIn {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ms-splash-progress {
+  transform-origin: left center;
+  animation: msSplashProgress 3.9s cubic-bezier(0.25, 0.9, 0.35, 1) forwards;
+}
+
+.ms-splash-ring {
+  stroke-dasharray: 314;
+  stroke-dashoffset: 314;
+  animation: msSplashRingDraw 1.8s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards;
+}
+
+.ms-splash-logo {
+  animation: msSplashLogoIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+}
+
+.ms-splash-text {
+  animation: msSplashTextIn 0.75s cubic-bezier(0.16, 1, 0.3, 1) var(--ms-delay, 0ms) both;
+}
+
+.ms-page-enter {
+  animation: msPageEnter 260ms var(--ms-ease-out) both;
+}
+
+.ms-stagger {
+  animation: msCardEnter 320ms var(--ms-ease-out) both;
+  animation-delay: var(--ms-delay, 0ms);
+}
+
+.ms-panel-in {
+  animation: msPanelIn 200ms var(--ms-ease-expo) both;
+}
+
+.ms-msg-in {
+  animation: msMsgIn 220ms var(--ms-ease-out) both;
+}
+
+.ms-dropdown-menu {
+  animation: msDropdownIn 160ms var(--ms-ease-expo) both;
+  transform-origin: top center;
+}
+
+.ms-dropdown-menu[data-open-up="true"] {
+  animation: msDropdownUpIn 160ms var(--ms-ease-expo) both;
+  transform-origin: bottom center;
+}
+
+.ms-drawer-in {
+  animation: msDrawerIn 240ms var(--ms-ease-expo) both;
+}
+
+.ms-backdrop-in {
+  animation: msBackdropIn 180ms var(--ms-ease-out) both;
+}
+
+.ms-bar-grow {
+  transform-origin: left center;
+  animation: msBarGrow 650ms var(--ms-ease-expo) both;
+  animation-delay: var(--ms-delay, 120ms);
+}
+
+.ms-rule-draw {
+  transform-origin: left center;
+  animation: msRuleDraw 500ms var(--ms-ease-expo) both;
+  animation-delay: var(--ms-delay, 60ms);
+}
+
+.ms-nav-accent {
+  transform-origin: top center;
+  animation: msNavAccent 220ms var(--ms-ease-expo) both;
+}
+
+.ms-brand-in {
+  animation: msBrandIn 480ms var(--ms-ease-expo) both;
+  animation-delay: var(--ms-delay, 0ms);
+}
+
+.ms-fade-in {
+  animation: msFadeIn 200ms var(--ms-ease-out) both;
+}
+
+.ms-reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 400ms var(--ms-ease-out), transform 400ms var(--ms-ease-expo);
+  transition-delay: var(--ms-delay, 0ms);
+}
+
+.ms-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.ms-card {
+  box-shadow: none;
+  transition: border-color 180ms var(--ms-ease-out), background-color 180ms var(--ms-ease-out);
+}
+
+.ms-card-interactive {
+  transition: border-color 180ms var(--ms-ease-out), background-color 180ms var(--ms-ease-out), transform 180ms var(--ms-ease-expo);
+}
+
+.ms-card-interactive:hover {
+  border-color: #9DA9B2;
+  background-color: #FFFFFF;
+}
+
+.ms-skeleton {
+  background: linear-gradient(90deg, #EBECE7 25%, #F6F6F2 50%, #EBECE7 75%);
+  background-size: 200% 100%;
+  animation: msShimmer 1.6s ease-in-out infinite;
+  border-radius: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .ms-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C2C7C1;
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #89949E;
+}

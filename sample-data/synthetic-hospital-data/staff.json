@@ -1,0 +1,753 @@
+[
+  {
+    "id": "staff-001",
+    "uid": "demo-dept-gm",
+    "name": "Dr. Robert Vance",
+    "email": "robert.vance@blountmemorial.org",
+    "role": "department_manager",
+    "designation": "Senior Attending Physician",
+    "departmentId": "general_medicine",
+    "employmentStatus": "full_time",
+    "availability": "on_duty",
+    "workloadScore": 51,
+    "accountStatus": "active",
+    "qualifications": [
+      "MD",
+      "Internal Medicine"
+    ],
+    "isDemoData": true
+  },
+  {
+    "id": "staff-002",
+    "uid": "demo-staff-gm",
+    "name": "James Holloway, RN",
+    "email": "james.holloway@blountmemorial.org",
+    "role": "medical_staff",
+    "designation": "Ward Charge Nurse",
+    "departmentId": "general_medicine",
+    "employmentStatus": "full_time",
+    "availability": "on_duty",
+    "workloadScore": 75,
+    "accountStatus": "active",
+    "qualifications": [
+      "RN",
+      "ACLS"
+    ],
+    "isDemoData": true
+  },
+  {
+    "id": "staff-003",
+    "uid": "unlinked-staff-003",
+    "name": "Dr. Kavya Menon",
+    "email": "kavya.menon@blountmemorial.org",
+    "role": "medical_staff",
+    "designation": "Resident Physician",
+    "departmentId": "general_medicine",
+    "employmentStatus": "full_time",
+    "availability": "available",
+    "workloadScore": 55,
+    "accountStatus": "active",
+    "qualifications": [
+      "MD"
+    ],
+    "isDemoData": true
+  },
+  {
+    "id": "staff-004",
+    "uid": "unlinked-staff-004",
+    "name": "Rachel Foster, RN",
+    "email": "rachel.foster@blountmemorial.org",
+    "role": "medical_staff",
+    "designation": "Registered Nurse",
+    "departmentId": "general_medicine",
+    "employmentStatus": "full_time",
+    "availability": "on_leave",
+    "workloadScore": 69,
+    "accountStatus": "active",
+    "qualifications": [
+      "RN",
+      "BLS"
+    ],
+    "isDemoData": true
+  },
+  {
+    "id": "staff-005",
+    "uid": "unlinked-staff-005",
+    "name": "Thomas Rivera, RN",
+    "email": "thomas.rivera@blountmemorial.org",
+    "role": "medical_staff",
+    "designation": "Registered Nurse",
+    "departmentId": "general_medicine",
+    "employmentStatus": "full_time",
+    "availability": "on_duty",
+    "workloadScore": 63,
+    "accountStatus": "active",
+    "qualifications": [
+      "RN",
+      "BLS"
+    ],
+    "isDemoData": true
+  },
+  {
+    "id": "staff-006",
+    "uid": "unlinked-staff-006",
+    "name": "Anita Sharma",
+    "email": "anita.sharma@blountmemorial.org",
+    "role": "medical_staff",
+    "designation": "Patient Care Technician",
+    "departmentId": "general_medicine",
+    "employmentStatus": "full_time",
+    "availability": "on_duty",
+    "workloadScore": 71,
+    "accountStatus": "active",
+    "qualifications": [
+      "CNA"
+    ],
+    "isDemoData": true
+  },
+  {
+    "id": "staff-007",
+    "uid": "unlinked-staff-007",
+    "name": "Liam O'Connor, RN",
+    "email": "liam.oconnor@blountmemorial.org",
+    "role": "medical_staff",
+    "designation": "Night Shift Nurse",
+    "departmentId": "general_medicine",
+    "employmentStatus": "full_time",
+    "availability": "available",
+    "workloadScore": 56,
+    "accountStatus": "active",
+    "qualifications": [
+      "RN",
+      "ACLS"
+    ],
+    "isDemoData": true
+  },
+  {
+    "id": "staff-008",
+    "uid": "unlinked-staff-008",
+    "name": "Dr. Nina Kowalski",
+    "email": "nina.kowalski@blountmemorial.org",
+    "role": "medical_staff",
+    "designation": "Hospitalist",
+    "departmentId": "general_medicine",
+    "employmentStatus": "full_time",
+    "availability": "on_leave",
+    "workloadScore": 46,
+    "accountStatus": "active",
+    "qualifications": [
+      "MD",
+      "Internal Medicine"
+    ],
+    "isDemoData": true
+  },
+  {
+    "id": "staff-009",
+    "uid": "unlinked-staff-009",
+    "name": "Dr. Elena Brooks",
+    "email": "elena.brooks@blountmemorial.org",
+    "role": "department_manager",
+    "designation": "Emergency Dept Head",
+    "departmentId": "emergency",
+    "employmentStatus": "full_time",
+    "availability": "on_duty",
+    "workloadScore": 83,
+    "accountStatus": "active",
+    "qualifications": [
+      "MD",
+      "Emergency Medicine"
+    ],
+    "isDemoData": true
+  },
+  {
+    "id": "staff-010",
+    "uid": "demo-staff-er",
+    "name": "Maya Patel, RN",
+    "email": "maya.patel@blountmemorial.org",
+    "role": "medical_staff",
+    "designation": "Senior Emergency Nurse",
+    "departmentId": "emergency",
+    "employmentStatus": "full_time",
+    "availability": "on_duty",
+    "workloadScore": 60,
+    "accountStatus": "active",
+    "qualifications": [
+      "RN",
+      "CEN",
+      "TNCC"
+    ],
+    "isDemoData": true
+  },
+  {
+    "id": "staff-011",
+    "uid": "unlinked-staff-011",
+    "name": "Dr. Marcus Reid",
+    "email": "marcus.reid@blountmemorial.org",
+    "role": "medical_staff",
+    "designation": "Trauma Physician",
+    "departmentId": "emergency",
+    "employmentStatus": "full_time",
+    "availability": "available",
+    "workloadScore": 70,
+    "accountStatus": "active",
+    "qualifications": [
+      "MD",
+      "ATLS"
+    ],
+    "isDemoData": true
+  },
+  {
+    "id": "staff-012",
+    "uid": "unlinked-staff-012",
+    "name": "Chloe Kim, RN",
+    "email": "chloe.kim@blountmemorial.org",
+    "role": "medical_staff",
+    "designation": "Triage Nurse",
+    "departmentId": "emergency",
+    "employmentStatus": "full_time",
+    "availability": "on_leave",
+    "workloadScore": 69,
+    "accountStatus": "active",
+    "qualifications": [
+      "RN",
+      "BLS"
+    ],
+    "isDemoData": true
+  },
+  {
+    "id": "staff-013",
+    "uid": "unlinked-staff-013",
+    "name": "Devon Price, EMT",
+    "email": "devon.price@blountmemorial.org",
+    "role": "medical_staff",
+    "designation": "Emergency Paramedic",
+    "departmentId": "emergency",
+    "employmentStatus": "full_time",
+    "availability": "on_duty",
+    "workloadScore": 60,
+    "accountStatus": "active",
+    "qualifications": [
+      "EMT-P",
+      "ACLS"
+    ],
+    "isDemoData": true
+  },
+  {
+    "id": "staff-014",
+    "uid": "unlinked-staff-014",
+    "name": "Dr. Omar Farooq",
+    "email": "omar.farooq@blountmemorial.org",
+    "role": "medical_staff",
+    "designation": "ER Attending",
+    "departmentId": "emergency",
+    "employmentStatus": "full_time",
+    "availability": "on_duty",
+    "workloadScore": 92,
+    "accountStatus": "active",
+    "qualifications": [
+      "MD",
+      "Emergency Medicine"
+    ],
+    "isDemoData": true
+  },
+  {
+    "id": "staff-015",
+    "uid": "unlinked-staff-015",
+    "name": "Grace Nguyen, RN",
+    "email": "grace.nguyen@blountmemorial.org",
+    "role": "medical_staff",
+    "designation": "Critical ER Nurse",
+    "departmentId": "emergency",
+    "employmentStatus": "full_time",
+    "availability": "available",
+    "workloadScore": 61,
+    "accountStatus": "active",
+    "qualifications": [
+      "RN",
+      "CEN"
+    ],
+    "isDemoData": true
+  },
+  {
+    "id": "staff-016",
+    "uid": "unlinked-staff-016",
+    "name": "Samuel Boateng, RN",
+    "email": "samuel.boateng@blountmemorial.org",
+    "role": "medical_staff",
+    "designation": "Registered Nurse",
+    "departmentId": "emergency",
+    "employmentStatus": "full_time",
+    "availability": "on_leave",
+    "workloadScore": 86,
+    "accountStatus": "active",
+    "qualifications": [
+      "RN",
+      "ACLS"
+    ],
+    "isDemoData": true
+  },
+  {
+    "id": "staff-017",
+    "uid": "demo-dept-icu",
+    "name": "Dr. Arjun Mehta",
+    "email": "arjun.mehta@blountmemorial.org",
+    "role": "department_manager",
+    "designation": "ICU Department Manager",
+    "departmentId": "icu",
+    "employmentStatus": "full_time",
+    "availability": "on_duty",
+    "workloadScore": 70,
+    "accountStatus": "active",
+    "qualifications": [
+      "MD",
+      "Critical Care"
+    ],
+    "isDemoData": true
+  },
+  {
+    "id": "staff-018",
+    "uid": "unlinked-staff-018",
+    "name": "Sophia Alvarez, RN",
+    "email": "sophia.alvarez@blountmemorial.org",
+    "role": "medical_staff",
+    "designation": "ICU Charge Nurse",
+    "departmentId": "icu",
+    "employmentStatus": "full_time",
+    "availability": "on_duty",
+    "workloadScore": 88,
+    "accountStatus": "active",
+    "qualifications": [
+      "RN",
+      "CCRN"
+    ],
+    "isDemoData": true
+  },
+  {
+    "id": "staff-019",
+    "uid": "unlinked-staff-019",
+    "name": "Dr. Peter Walsh",
+    "email": "peter.walsh@blountmemorial.org",
+    "role": "medical_staff",
+    "designation": "Intensivist",
+    "departmentId": "icu",
+    "employmentStatus": "full_time",
+    "availability": "available",
+    "workloadScore": 59,
+    "accountStatus": "active",
+    "qualifications": [
+      "MD",
+      "Pulmonary CC"
+    ],
+    "isDemoData": true
+  },
+  {
+    "id": "staff-020",
+    "uid": "unlinked-staff-020",
+    "name": "Meera Joshi, RN",
+    "email": "meera.joshi@blountmemorial.org",
+    "role": "medical_staff",
+    "designation": "Critical Care Nurse",
+    "departmentId": "icu",
+    "employmentStatus": "full_time",
+    "availability": "on_leave",
+    "workloadScore": 66,
+    "accountStatus": "active",
+    "qualifications": [
+      "RN",
+      "CCRN"
+    ],
+    "isDemoData": true
+  },
+  {
+    "id": "staff-021",
+    "uid": "unlinked-staff-021",
+    "name": "Ethan Cooper, RT",
+    "email": "ethan.cooper@blountmemorial.org",
+    "role": "medical_staff",
+    "designation": "Respiratory Therapist",
+    "departmentId": "icu",
+    "employmentStatus": "full_time",
+    "availability": "on_duty",
+    "workloadScore": 91,
+    "accountStatus": "active",
+    "qualifications": [
+      "RRT"
+    ],
+    "isDemoData": true
+  },
+  {
+    "id": "staff-022",
+    "uid": "unlinked-staff-022",
+    "name": "Zoe Harrison, RN",
+    "email": "zoe.harrison@blountmemorial.org",
+    "role": "medical_staff",
+    "designation": "Critical Care Nurse",
+    "departmentId": "icu",
+    "employmentStatus": "full_time",
+    "availability": "on_duty",
+    "workloadScore": 71,
+    "accountStatus": "active",
+    "qualifications": [
+      "RN",
+      "CCRN"
+    ],
+    "isDemoData": true
+  },
+  {
+    "id": "staff-023",
+    "uid": "unlinked-staff-023",
+    "name": "Dr. David Park",
+    "email": "david.park@blountmemorial.org",
+    "role": "medical_staff",
+    "designation": "Critical Care Fellow",
+    "departmentId": "icu",
+    "employmentStatus": "full_time",
+    "availability": "available",
+    "workloadScore": 91,
+    "accountStatus": "active",
+    "qualifications": [
+      "MD"
+    ],
+    "isDemoData": true
+  },
+  {
+    "id": "staff-024",
+    "uid": "unlinked-staff-024",
+    "name": "Dr. Hannah Lin",
+    "email": "hannah.lin@blountmemorial.org",
+    "role": "department_manager",
+    "designation": "Chief of Surgery",
+    "departmentId": "surgery_ot",
+    "employmentStatus": "full_time",
+    "availability": "on_duty",
+    "workloadScore": 50,
+    "accountStatus": "active",
+    "qualifications": [
+      "MD",
+      "General Surgery"
+    ],
+    "isDemoData": true
+  },
+  {
+    "id": "staff-025",
+    "uid": "unlinked-staff-025",
+    "name": "Lucas Bell, RN",
+    "email": "lucas.bell@blountmemorial.org",
+    "role": "medical_staff",
+    "designation": "OT Scrub Nurse",
+    "departmentId": "surgery_ot",
+    "employmentStatus": "full_time",
+    "availability": "available",
+    "workloadScore": 52,
+    "accountStatus": "active",
+    "qualifications": [
+      "RN",
+      "CNOR"
+    ],
+    "isDemoData": true
+  },
+  {
+    "id": "staff-026",
+    "uid": "unlinked-staff-026",
+    "name": "Dr. Amir Hassan",
+    "email": "amir.hassan@blountmemorial.org",
+    "role": "medical_staff",
+    "designation": "Anesthesiologist",
+    "departmentId": "surgery_ot",
+    "employmentStatus": "full_time",
+    "availability": "off_duty",
+    "workloadScore": 53,
+    "accountStatus": "active",
+    "qualifications": [
+      "MD",
+      "Anesthesiology"
+    ],
+    "isDemoData": true
+  },
+  {
+    "id": "staff-027",
+    "uid": "unlinked-staff-027",
+    "name": "Olivia Shaw, RN",
+    "email": "olivia.shaw@blountmemorial.org",
+    "role": "medical_staff",
+    "designation": "PACU Recovery Nurse",
+    "departmentId": "surgery_ot",
+    "employmentStatus": "full_time",
+    "availability": "on_duty",
+    "workloadScore": 66,
+    "accountStatus": "active",
+    "qualifications": [
+      "RN",
+      "CPAN"
+    ],
+    "isDemoData": true
+  },
+  {
+    "id": "staff-028",
+    "uid": "unlinked-staff-028",
+    "name": "Noah Grant",
+    "email": "noah.grant@blountmemorial.org",
+    "role": "medical_staff",
+    "designation": "Surgical Technologist",
+    "departmentId": "surgery_ot",
+    "employmentStatus": "full_time",
+    "availability": "on_duty",
+    "workloadScore": 59,
+    "accountStatus": "active",
+    "qualifications": [
+      "CST"
+    ],
+    "isDemoData": true
+  },
+  {
+    "id": "staff-029",
+    "uid": "unlinked-staff-029",
+    "name": "Dr. Victoria Cruz",
+    "email": "victoria.cruz@blountmemorial.org",
+    "role": "medical_staff",
+    "designation": "Orthopedic Surgeon",
+    "departmentId": "surgery_ot",
+    "employmentStatus": "full_time",
+    "availability": "available",
+    "workloadScore": 69,
+    "accountStatus": "active",
+    "qualifications": [
+      "MD",
+      "Orthopedics"
+    ],
+    "isDemoData": true
+  },
+  {
+    "id": "staff-030",
+    "uid": "unlinked-staff-030",
+    "name": "Emily Sanders, RN",
+    "email": "emily.sanders@blountmemorial.org",
+    "role": "medical_staff",
+    "designation": "Circulating Nurse",
+    "departmentId": "surgery_ot",
+    "employmentStatus": "full_time",
+    "availability": "off_duty",
+    "workloadScore": 76,
+    "accountStatus": "active",
+    "qualifications": [
+      "RN",
+      "CNOR"
+    ],
+    "isDemoData": true
+  },
+  {
+    "id": "staff-031",
+    "uid": "unlinked-staff-031",
+    "name": "Dr. Claire Bennett",
+    "email": "claire.bennett@blountmemorial.org",
+    "role": "department_manager",
+    "designation": "Pediatrics Dept Head",
+    "departmentId": "pediatrics",
+    "employmentStatus": "full_time",
+    "availability": "on_leave",
+    "workloadScore": 68,
+    "accountStatus": "active",
+    "qualifications": [
+      "MD",
+      "Pediatrics"
+    ],
+    "isDemoData": true
+  },
+  {
+    "id": "staff-032",
+    "uid": "unlinked-staff-032",
+    "name": "Avery Morales, RN",
+    "email": "avery.morales@blountmemorial.org",
+    "role": "medical_staff",
+    "designation": "Pediatric Nurse",
+    "departmentId": "pediatrics",
+    "employmentStatus": "full_time",
+    "availability": "on_duty",
+    "workloadScore": 47,
+    "accountStatus": "active",
+    "qualifications": [
+      "RN",
+      "CPN",
+      "PALS"
+    ],
+    "isDemoData": true
+  },
+  {
+    "id": "staff-033",
+    "uid": "unlinked-staff-033",
+    "name": "Dr. Rohan Kulkarni",
+    "email": "rohan.kulkarni@blountmemorial.org",
+    "role": "medical_staff",
+    "designation": "Pediatrician",
+    "departmentId": "pediatrics",
+    "employmentStatus": "full_time",
+    "availability": "on_duty",
+    "workloadScore": 66,
+    "accountStatus": "active",
+    "qualifications": [
+      "MD",
+      "Pediatrics"
+    ],
+    "isDemoData": true
+  },
+  {
+    "id": "staff-034",
+    "uid": "unlinked-staff-034",
+    "name": "Hannah Ross, RN",
+    "email": "hannah.ross@blountmemorial.org",
+    "role": "medical_staff",
+    "designation": "NICU/Peds Nurse",
+    "departmentId": "pediatrics",
+    "employmentStatus": "full_time",
+    "availability": "available",
+    "workloadScore": 61,
+    "accountStatus": "active",
+    "qualifications": [
+      "RN",
+      "PALS"
+    ],
+    "isDemoData": true
+  },
+  {
+    "id": "staff-035",
+    "uid": "unlinked-staff-035",
+    "name": "Benjamin Lee, RN",
+    "email": "benjamin.lee@blountmemorial.org",
+    "role": "medical_staff",
+    "designation": "Registered Nurse",
+    "departmentId": "pediatrics",
+    "employmentStatus": "full_time",
+    "availability": "on_leave",
+    "workloadScore": 53,
+    "accountStatus": "active",
+    "qualifications": [
+      "RN",
+      "PALS"
+    ],
+    "isDemoData": true
+  },
+  {
+    "id": "staff-036",
+    "uid": "unlinked-staff-036",
+    "name": "Maya Dawson",
+    "email": "maya.dawson@blountmemorial.org",
+    "role": "medical_staff",
+    "designation": "Pediatric Care Tech",
+    "departmentId": "pediatrics",
+    "employmentStatus": "full_time",
+    "availability": "on_duty",
+    "workloadScore": 64,
+    "accountStatus": "active",
+    "qualifications": [
+      "CNA"
+    ],
+    "isDemoData": true
+  },
+  {
+    "id": "staff-037",
+    "uid": "unlinked-staff-037",
+    "name": "Dr. Priya Nair",
+    "email": "priya.nair@blountmemorial.org",
+    "role": "department_manager",
+    "designation": "OB/GYN Dept Head",
+    "departmentId": "obstetrics_gynecology",
+    "employmentStatus": "full_time",
+    "availability": "available",
+    "workloadScore": 53,
+    "accountStatus": "active",
+    "qualifications": [
+      "MD",
+      "OB/GYN"
+    ],
+    "isDemoData": true
+  },
+  {
+    "id": "staff-038",
+    "uid": "unlinked-staff-038",
+    "name": "Isabella Ward, RN",
+    "email": "isabella.ward@blountmemorial.org",
+    "role": "medical_staff",
+    "designation": "Labor & Delivery Nurse",
+    "departmentId": "obstetrics_gynecology",
+    "employmentStatus": "full_time",
+    "availability": "on_leave",
+    "workloadScore": 58,
+    "accountStatus": "active",
+    "qualifications": [
+      "RN",
+      "RNC-OB"
+    ],
+    "isDemoData": true
+  },
+  {
+    "id": "staff-039",
+    "uid": "unlinked-staff-039",
+    "name": "Dr. Natalie Green",
+    "email": "natalie.green@blountmemorial.org",
+    "role": "medical_staff",
+    "designation": "Obstetrician",
+    "departmentId": "obstetrics_gynecology",
+    "employmentStatus": "full_time",
+    "availability": "on_duty",
+    "workloadScore": 71,
+    "accountStatus": "active",
+    "qualifications": [
+      "MD",
+      "OB/GYN"
+    ],
+    "isDemoData": true
+  },
+  {
+    "id": "staff-040",
+    "uid": "unlinked-staff-040",
+    "name": "Sonia Verma, RN",
+    "email": "sonia.verma@blountmemorial.org",
+    "role": "medical_staff",
+    "designation": "Postpartum Nurse",
+    "departmentId": "obstetrics_gynecology",
+    "employmentStatus": "full_time",
+    "availability": "on_duty",
+    "workloadScore": 73,
+    "accountStatus": "active",
+    "qualifications": [
+      "RN",
+      "NRP"
+    ],
+    "isDemoData": true
+  },
+  {
+    "id": "staff-041",
+    "uid": "unlinked-staff-041",
+    "name": "Lauren Hayes, CNM",
+    "email": "lauren.hayes@blountmemorial.org",
+    "role": "medical_staff",
+    "designation": "Nurse Midwife",
+    "departmentId": "obstetrics_gynecology",
+    "employmentStatus": "full_time",
+    "availability": "available",
+    "workloadScore": 68,
+    "accountStatus": "active",
+    "qualifications": [
+      "CNM"
+    ],
+    "isDemoData": true
+  },
+  {
+    "id": "staff-042",
+    "uid": "unlinked-staff-042",
+    "name": "Keiko Tanaka, RN",
+    "email": "keiko.tanaka@blountmemorial.org",
+    "role": "medical_staff",
+    "designation": "Maternity Nurse",
+    "departmentId": "obstetrics_gynecology",
+    "employmentStatus": "full_time",
+    "availability": "on_leave",
+    "workloadScore": 60,
+    "accountStatus": "active",
+    "qualifications": [
+      "RN",
+      "RNC-OB"
+    ],
+    "isDemoData": true
+  }
+]
