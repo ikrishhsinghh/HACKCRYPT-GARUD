@@ -49,10 +49,21 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.cors_origin_list,
+    allow_origin_regex=settings.cors_origin_regex,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+@app.get("/", tags=["Health"])
+def root() -> dict:
+    return {
+        "status": "ok",
+        "service": settings.APP_NAME,
+        "health": f"{settings.API_PREFIX}/health",
+        "docs": "/docs",
+    }
 
 
 @app.get(f"{settings.API_PREFIX}/health", tags=["Health"])

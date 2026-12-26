@@ -1,0 +1,42 @@
+# Render Blueprint for MedSync by GARUD Backend (FastAPI + Gemini AI + Firebase Admin)
+# Note: Use plan: starter (paid) if you want zero idle sleep / instant cold-start-free responses.
+services:
+  - type: web
+    name: medsync-garud-api
+    runtime: python
+    rootDir: backend
+    plan: free
+    region: oregon
+    branch: main
+    autoDeploy: true
+    buildCommand: pip install --upgrade pip && pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: APP_ENV
+        value: production
+      - key: APP_NAME
+        value: MedSync by GARUD API
+      - key: HOSPITAL_NAME
+        value: Blount Memorial Foundation Hospital
+      - key: API_PREFIX
+        value: /api
+      - key: FIREBASE_PROJECT_ID
+        value: medsync-12a3e
+      - key: ENABLE_LOCAL_DEMO_MODE
+        value: "false"
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: LOG_LEVEL
+        value: INFO
+      # Set these securely in the Render Dashboard (do NOT commit secrets to Git):
+      - key: CORS_ORIGINS
+        sync: false
+      - key: CORS_ORIGIN_REGEX
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: FIREBASE_SERVICE_ACCOUNT_JSON
+        sync: false

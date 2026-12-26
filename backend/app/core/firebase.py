@@ -41,7 +41,7 @@ def init_firebase() -> bool:
             _firebase_app = firebase_admin.get_app()
         else:
             if sa_json:
-                cred_dict = json.loads(sa_json)
+                cred_dict = json.loads(sa_json, strict=False)
                 cred = credentials.Certificate(cred_dict)
             else:
                 cred = credentials.Certificate(str(sa_path))

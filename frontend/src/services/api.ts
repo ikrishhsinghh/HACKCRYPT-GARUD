@@ -1,7 +1,14 @@
 import { auth } from '../lib/firebase';
 import type { HealthStatus } from '../types';
 
-const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000/api';
+function normalizeApiBase(raw: string | undefined): string {
+  const cleaned = (raw || 'http://localhost:8000/api').trim().replace(/\/+$/, '');
+  if (!cleaned) return 'http://localhost:8000/api';
+  if (/\/api$/i.test(cleaned)) return cleaned;
+  return `${cleaned}/api`;
+}
+
+const API_BASE = normalizeApiBase(import.meta.env.VITE_API_BASE_URL);
 const DEMO_TOKEN_KEY = 'medsync_demo_token';
 
 export function setStoredDemoToken(token: string | null, remember: boolean) {
@@ -36,10 +43,17 @@ export class ApiError extends Error {
   }
 }
 
+function defaultTimeoutForPath(path: string): number {
+  if (path === '/health') return 8000;
+  if (path.startsWith('/ai/')) return 75000;
+  return 30000;
+}
+
 export async function apiRequest<T>(
   path: string,
   options: RequestInit = {},
-  skipAuth = false
+  skipAuth = false,
+  timeoutMs?: number
 ): Promise<T> {
   const headers: Record<string, string> = {
     'Content-Type': 'application/json',
@@ -53,7 +67,32 @@ export async function apiRequest<T>(
     }
   }
 
-  const res = await fetch(`${API_BASE}${path}`, { ...options, headers });
+  const effectiveTimeout = timeoutMs ?? defaultTimeoutForPath(path);
+  const controller = new AbortController();
+  const timeoutId = window.setTimeout(() => controller.abort(), effectiveTimeout);
+
+  let res: Response;
+  try {
+    res = await fetch(`${API_BASE}${path}`, {
+      ...options,
+      headers,
+      signal: options.signal ?? controller.signal,
+    });
+  } catch (err: any) {
+    if (err?.name === 'AbortError') {
+      throw new ApiError(
+        'The backend service took too long to respond (it may be waking up). Please try again in a moment.',
+        0
+      );
+    }
+    throw new ApiError(
+      'Unable to reach the backend service. Please verify your network connection and API configuration.',
+      0
+    );
+  } finally {
+    window.clearTimeout(timeoutId);
+  }
+
   const text = await res.text();
   let data: any = null;
   try {
@@ -69,10 +108,20 @@ export async function apiRequest<T>(
 }
 
 export const api = {
-  health: () => apiRequest<HealthStatus>('/health', {}, true),
-  get: <T>(path: string) => apiRequest<T>(path, { method: 'GET' }),
-  post: <T>(path: string, body?: unknown) =>
-    apiRequest<T>(path, { method: 'POST', body: body ? JSON.stringify(body) : undefined }),
-  patch: <T>(path: string, body?: unknown) =>
-    apiRequest<T>(path, { method: 'PATCH', body: body ? JSON.stringify(body) : undefined }),
+  health: () => apiRequest<HealthStatus>('/health', {}, true, 8000),
+  get: <T>(path: string, timeoutMs?: number) => apiRequest<T>(path, { method: 'GET' }, false, timeoutMs),
+  post: <T>(path: string, body?: unknown, timeoutMs?: number) =>
+    apiRequest<T>(
+      path,
+      { method: 'POST', body: body ? JSON.stringify(body) : undefined },
+      false,
+      timeoutMs
+    ),
+  patch: <T>(path: string, body?: unknown, timeoutMs?: number) =>
+    apiRequest<T>(
+      path,
+      { method: 'PATCH', body: body ? JSON.stringify(body) : undefined },
+      false,
+      timeoutMs
+    ),
 };

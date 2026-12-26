@@ -19,6 +19,7 @@ class Settings(BaseSettings):
     HOSPITAL_NAME: str = "Blount Memorial Foundation Hospital"
     API_PREFIX: str = "/api"
     CORS_ORIGINS: str = "http://localhost:5173,http://127.0.0.1:5173"
+    CORS_ORIGIN_REGEX: str = ""
 
     # Firebase
     FIREBASE_PROJECT_ID: str = "medsync-12a3e"
@@ -39,7 +40,17 @@ class Settings(BaseSettings):
 
     @property
     def cors_origin_list(self) -> list[str]:
-        return [o.strip() for o in self.CORS_ORIGINS.split(",") if o.strip()]
+        origins: list[str] = []
+        for raw in self.CORS_ORIGINS.split(","):
+            cleaned = raw.strip().strip('"').strip("'").rstrip("/")
+            if cleaned and cleaned not in origins:
+                origins.append(cleaned)
+        return origins
+
+    @property
+    def cors_origin_regex(self) -> str | None:
+        raw = self.CORS_ORIGIN_REGEX.strip()
+        return raw or None
 
     @property
     def resolved_service_account_path(self) -> Path | None:

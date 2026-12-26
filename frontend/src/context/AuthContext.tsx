@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useState, useCallback } from 'react';
+import React, { createContext, useContext, useEffect, useRef, useState, useCallback } from 'react';
 import { onAuthStateChanged } from 'firebase/auth';
 import { auth, firebaseSignIn, firebaseSignOut, firebaseResetPassword } from '../lib/firebase';
 import { api, ApiError } from '../services/api';
@@ -53,14 +53,17 @@ function mapFirebaseAuthError(code?: string, rawMessage?: string): string {
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [user, setUser] = useState<UserProfile | null>(null);
   const [health, setHealth] = useState<HealthStatus | null>(null);
+  const healthRef = useRef<HealthStatus | null>(null);
   const [loading, setLoading] = useState(true);
 
   const loadHealth = useCallback(async (): Promise<HealthStatus | null> => {
     try {
       const h = await api.health();
+      healthRef.current = h;
       setHealth(h);
       return h;
     } catch {
+      healthRef.current = null;
       setHealth(null);
       return null;
     }
@@ -82,39 +85,37 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const refreshProfile = useCallback(async () => {
     const fbUser = auth.currentUser;
     if (!fbUser) return;
-    const h = health || (await loadHealth());
+    const h = healthRef.current || (await loadHealth());
     const profile = await loadProfileForCurrentAuth(fbUser.uid, h);
     setUser(profile);
-  }, [health, loadHealth, loadProfileForCurrentAuth]);
+  }, [loadHealth, loadProfileForCurrentAuth]);
 
   useEffect(() => {
     let active = true;
-    let unsub = () => {};
 
-    (async () => {
-      const h = await loadHealth();
+    // Warm up backend health in the background without blocking Firebase Auth startup
+    // (prevents Render free-tier cold starts from freezing the initial loading screen).
+    void loadHealth();
+
+    const unsub = onAuthStateChanged(auth, async (fbUser) => {
       if (!active) return;
-
-      unsub = onAuthStateChanged(auth, async (fbUser) => {
-        if (!active) return;
-        if (fbUser) {
-          try {
-            const profile = await loadProfileForCurrentAuth(fbUser.uid, h);
-            if (active) setUser(profile);
-          } catch {
-            await firebaseSignOut().catch(() => {});
-            if (active) setUser(null);
-          } finally {
-            if (active) setLoading(false);
-          }
-          return;
+      if (fbUser) {
+        try {
+          const profile = await loadProfileForCurrentAuth(fbUser.uid, healthRef.current);
+          if (active) setUser(profile);
+        } catch {
+          await firebaseSignOut().catch(() => {});
+          if (active) setUser(null);
+        } finally {
+          if (active) setLoading(false);
         }
-        if (active) {
-          setUser(null);
-          setLoading(false);
-        }
-      });
-    })();
+        return;
+      }
+      if (active) {
+        setUser(null);
+        setLoading(false);
+      }
+    });
 
     return () => {
       active = false;
@@ -124,7 +125,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const login = async (email: string, password: string, rememberMe: boolean) => {
     const cleanEmail = email.trim().toLowerCase();
-    const currentHealth = health || (await loadHealth());
+    // Use already-loaded health state immediately; trigger background refresh if not loaded yet.
+    const currentHealth = healthRef.current;
+    if (!currentHealth) {
+      void loadHealth();
+    }
 
     try {
       const cred = await firebaseSignIn(cleanEmail, password, rememberMe);
