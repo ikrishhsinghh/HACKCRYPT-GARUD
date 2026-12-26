@@ -19,34 +19,29 @@ interface AuthContextValue {
 
 const AuthContext = createContext<AuthContextValue | null>(null);
 
-function mapFirebaseAuthError(code?: string, rawMessage?: string): string {
+function mapFirebaseAuthError(code?: string): string {
   switch (code) {
     case 'auth/invalid-credential':
     case 'auth/wrong-password':
     case 'auth/user-not-found':
     case 'auth/invalid-email':
-      return `Invalid login credentials. Please verify this email and password exist under Firebase Console → Authentication → Users (code: ${code}).`;
+      return 'Invalid login credentials';
     case 'auth/operation-not-allowed':
-      return 'Email/Password sign-in is disabled in Firebase Console. Enable it under Authentication → Sign-in method → Email/Password.';
     case 'auth/configuration-not-found':
-      return 'Firebase Authentication is not enabled yet for project medsync-12a3e. Open Firebase Console → Authentication → Get started.';
     case 'auth/unauthorized-domain':
-      return 'This host/domain is not authorized in Firebase Authentication. Add it under Authentication → Settings → Authorized domains.';
-    case 'auth/network-request-failed':
-      return 'Network error while reaching Firebase Authentication. Check your internet connection or firewall.';
     case 'auth/invalid-api-key':
     case 'auth/api-key-not-valid.-please-pass-a-valid-api-key.':
-      return 'Firebase Web API key is invalid or restricted. Check frontend/.env and Google Cloud API key restrictions.';
+      return 'Authentication service is temporarily unavailable. Please contact the hospital administrator.';
+    case 'auth/network-request-failed':
+      return 'Network error while signing in. Please check your internet connection and try again.';
     case 'auth/user-disabled':
       return 'Your account is currently inactive. Please contact the hospital administrator.';
     case 'auth/too-many-requests':
       return 'Too many unsuccessful attempts. Please wait briefly and try again.';
     case 'auth/email-already-in-use':
-      return 'An account with this official email already exists in Firebase.';
+      return 'An account with this official email already exists.';
     default:
-      return rawMessage
-        ? `Firebase Authentication error (${code || 'unknown'}): ${rawMessage}`
-        : `Authentication failed (${code || 'unknown'}). Please contact the hospital administrator.`;
+      return 'Unable to sign in. Please contact the hospital administrator.';
   }
 }
 
@@ -142,11 +137,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         throw new Error(err.message);
       }
       if (err?.code && String(err.code).startsWith('auth/')) {
-        throw new Error(mapFirebaseAuthError(err.code, err.message));
+        throw new Error(mapFirebaseAuthError(err.code));
       }
       if (err?.code === 'permission-denied') {
         throw new Error(
-          'Firestore permission denied. Please deploy firebase/firestore.rules to project medsync-12a3e so authenticated users can read their profile.'
+          'Unable to load your account profile. Please contact the hospital administrator.'
         );
       }
       throw new Error(err?.message || 'Unable to sign in. Please try again.');
