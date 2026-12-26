@@ -201,6 +201,14 @@ export const DashboardPage: React.FC = () => {
           className="xl:col-span-8"
         >
           <div className="h-[290px] w-full">
+            {admissionsTrend.length === 0 ? (
+              <div className="flex h-full flex-col items-center justify-center px-4 text-center text-xs text-[#5C6B77]">
+                <p className="font-medium text-[#10243A]">No historical admissions records found in Firestore.</p>
+                <p className="mt-1 max-w-md">
+                  Populate the <code className="rounded bg-[#F4F7FA] px-1.5 py-0.5 font-mono text-[11px]">admissionsHistory</code> collection (via <code className="rounded bg-[#F4F7FA] px-1.5 py-0.5 font-mono text-[11px]">backend/scripts/seed_demo_data.py</code>) to display the 14-day flow chart.
+                </p>
+              </div>
+            ) : (
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={admissionsTrend} margin={{ top: 10, right: 16, left: -14, bottom: 0 }}>
                 <CartesianGrid strokeDasharray="2 4" stroke="#E2E5DF" vertical={false} />
@@ -251,6 +259,7 @@ export const DashboardPage: React.FC = () => {
                 />
               </LineChart>
             </ResponsiveContainer>
+            )}
           </div>
         </SectionCard>
 
@@ -405,6 +414,11 @@ export const DashboardPage: React.FC = () => {
             className="xl:col-span-4"
           >
             <div className="h-[270px] w-full">
+              {departments.length === 0 ? (
+                <div className="flex h-full flex-col items-center justify-center px-4 text-center text-xs text-[#5C6B77]">
+                  <p className="font-medium text-[#10243A]">No departments found in Firestore yet.</p>
+                </div>
+              ) : (
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={departments} margin={{ top: 8, right: 6, left: -16, bottom: 0 }}>
                   <CartesianGrid strokeDasharray="2 4" stroke="#E2E5DF" vertical={false} />
@@ -435,6 +449,7 @@ export const DashboardPage: React.FC = () => {
                   <Bar dataKey="maintenanceBeds" name="Maint." stackId="a" fill="#C98924" animationDuration={760} />
                 </BarChart>
               </ResponsiveContainer>
+              )}
             </div>
           </SectionCard>
         </div>

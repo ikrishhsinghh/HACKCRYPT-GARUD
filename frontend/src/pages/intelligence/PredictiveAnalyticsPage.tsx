@@ -185,7 +185,7 @@ export const PredictiveAnalyticsPage: React.FC<{ emergencyFocus?: boolean }> = (
       </div>
 
       {/* Historical vs Predicted Chart */}
-      {activeFc && (
+      {activeFc && chartData.length > 0 ? (
         <SectionCard
           title={`Admissions Forecast — ${activeFc.departmentName}`}
           subtitle={`${activeFc.modelType} · MAE: ${activeFc.metrics?.mae ?? '—'} · RMSE: ${activeFc.metrics?.rmse ?? '—'} · MAPE: ${activeFc.metrics?.mape ?? '—'}% (${activeFc.metrics?.holdoutDays}d holdout)`}
@@ -238,6 +238,18 @@ export const PredictiveAnalyticsPage: React.FC<{ emergencyFocus?: boolean }> = (
           <p className="mt-3 rounded bg-[#F4F7FA] px-3 py-2 text-[11px] text-[#687887]">
             <strong className="text-[#182B3A]">Model Transparency:</strong> {activeFc.limitations}
           </p>
+        </SectionCard>
+      ) : (
+        <SectionCard
+          title="Admissions Forecast"
+          subtitle="Historical admissions data required to render forecast charts"
+        >
+          <div className="flex h-[220px] flex-col items-center justify-center text-center text-xs text-[#687887]">
+            <p className="font-medium text-[#182B3A]">No historical admissions data found in Firestore yet.</p>
+            <p className="mt-1 max-w-md">
+              Run <code className="rounded bg-[#F4F7FA] px-1.5 py-0.5 font-mono text-[11px]">python backend/scripts/seed_demo_data.py</code> with your Firebase service account configured to populate departments, beds, and 90-day admissions history.
+            </p>
+          </div>
         </SectionCard>
       )}
 

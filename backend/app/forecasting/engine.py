@@ -130,8 +130,15 @@ def forecast_department_admissions(
             "isMlModel": False,
             "historyDays": 0,
             "metrics": {"mae": None, "rmse": None, "mape": None, "holdoutDays": 0},
+            "modelComparisons": [],
             "historical": [],
             "predictions": [],
+            "horizonPredictions": [],
+            "summary": {
+                "next24hAdmissions": 0.0,
+                "next3dAdmissions": 0.0,
+                "next7dAdmissions": 0.0,
+            },
             "limitations": "No historical admissions records are available for this department yet.",
         }
 
@@ -144,6 +151,53 @@ def forecast_department_admissions(
     vals = df["admissionsCount"].to_numpy(dtype=float)
     last_date = df["date"].max()
     start_date = last_date + timedelta(days=1)
+
+    if len(df) < 4:
+        avg_val = round(float(np.mean(vals)), 1)
+        avg_dis_ratio = float(
+            np.clip(df["dischargesCount"].sum() / max(1.0, df["admissionsCount"].sum()), 0.70, 1.15)
+        )
+        spread = max(1.0, round(avg_val * 0.2, 1))
+        predictions = []
+        for i in range(horizon_days):
+            target_d = start_date + timedelta(days=i)
+            predictions.append(
+                {
+                    "date": target_d.isoformat(),
+                    "dayLabel": target_d.strftime("%a %b %d"),
+                    "predictedAdmissions": avg_val,
+                    "predictedDischarges": round(max(0.0, avg_val * avg_dis_ratio), 1),
+                    "lowerBound": round(max(0.0, avg_val - spread), 1),
+                    "upperBound": round(avg_val + spread, 1),
+                }
+            )
+        historical = [
+            {
+                "date": row["date"].isoformat(),
+                "dayLabel": row["date"].strftime("%a %b %d"),
+                "admissions": int(row["admissionsCount"]),
+                "discharges": int(row["dischargesCount"]),
+            }
+            for _, row in df.iterrows()
+        ]
+        return {
+            "departmentId": department_id,
+            "departmentName": dept_info["name"],
+            "modelType": "Short-History Average Baseline",
+            "isMlModel": False,
+            "historyDays": int(len(df)),
+            "metrics": {"mae": None, "rmse": None, "mape": None, "holdoutDays": 0},
+            "modelComparisons": [],
+            "historical": historical,
+            "predictions": predictions,
+            "horizonPredictions": predictions,
+            "summary": {
+                "next24hAdmissions": round(predictions[0]["predictedAdmissions"], 1),
+                "next3dAdmissions": round(sum(p["predictedAdmissions"] for p in predictions[:3]), 1),
+                "next7dAdmissions": round(sum(p["predictedAdmissions"] for p in predictions[:7]), 1),
+            },
+            "limitations": "Fewer than 4 days of historical admissions data exist; seed or accumulate more history for holdout evaluation and ML forecasting.",
+        }
 
     # Chronological holdout evaluation (last 14 days when enough data)
     test_days = 14 if len(df) >= 35 else max(3, len(df) // 4)
@@ -411,7 +465,7 @@ def generate_comprehensive_forecasts(
     # Emergency Demand Forecast highlight
     ed_fc = next((f for f in admissions_forecasts if f["departmentId"] == "emergency"), None)
     emergency_forecast = None
-    if ed_fc:
+    if ed_fc and ed_fc.get("predictions"):
         ed_peak = max(ed_fc["predictions"][:horizon_days], key=lambda p: p["predictedAdmissions"], default=None)
         emergency_forecast = {
             "departmentId": "emergency",
