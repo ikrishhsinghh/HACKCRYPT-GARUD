@@ -3,8 +3,9 @@ from __future__ import annotations
 from contextlib import asynccontextmanager
 import logging
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 
 from app.api.routes import auth_users, governance, intelligence, operations
 from app.core.config import get_settings
@@ -45,6 +46,30 @@ app = FastAPI(
     redoc_url="/redoc",
     lifespan=lifespan,
 )
+
+# Register error-catching middleware BEFORE CORSMiddleware so Starlette wraps CORSMiddleware
+# around it and ALWAYS attaches Access-Control-Allow-Origin headers to 500/503 JSON responses.
+@app.middleware("http")
+async def catch_unhandled_exceptions(request: Request, call_next):
+    try:
+        return await call_next(request)
+    except Exception as exc:
+        err_text = str(exc)
+        err_name = type(exc).__name__
+        if "ResourceExhausted" in err_name or "Quota exceeded" in err_text or "429" in err_text:
+            logger.warning("Database quota exhausted on %s %s: %s", request.method, request.url.path, err_text)
+            return JSONResponse(
+                status_code=503,
+                content={
+                    "detail": "The database has temporarily reached its daily read limit. Please try again shortly or upgrade the database plan."
+                },
+            )
+        logger.exception("Unhandled error on %s %s", request.method, request.url.path)
+        return JSONResponse(
+            status_code=500,
+            content={"detail": "An internal server error occurred. Please try again shortly."},
+        )
+
 
 app.add_middleware(
     CORSMiddleware,

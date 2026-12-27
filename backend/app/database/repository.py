@@ -138,19 +138,28 @@ class DataRepository:
             now = time.monotonic()
             ttl = _COLLECTION_TTLS.get(collection, _DEFAULT_TTL)
             cached_docs: list[dict[str, Any]] | None = None
+            stale_docs: list[dict[str, Any]] | None = None
             with self._lock:
                 entry = self._fs_cache.get(collection)
-                if entry and (now - entry[0]) < ttl:
-                    cached_docs = entry[1]
+                if entry:
+                    stale_docs = entry[1]
+                    if (now - entry[0]) < ttl:
+                        cached_docs = entry[1]
 
             if cached_docs is None:
-                db = get_firestore_client()
-                cached_docs = [
-                    self._normalize_doc(snap.id, snap.to_dict() or {}, collection)
-                    for snap in db.collection(collection).stream()
-                ]
-                with self._lock:
-                    self._fs_cache[collection] = (now, cached_docs)
+                try:
+                    db = get_firestore_client()
+                    cached_docs = [
+                        self._normalize_doc(snap.id, snap.to_dict() or {}, collection)
+                        for snap in db.collection(collection).stream()
+                    ]
+                    with self._lock:
+                        self._fs_cache[collection] = (now, cached_docs)
+                except Exception:
+                    if stale_docs is not None:
+                        cached_docs = stale_docs
+                    else:
+                        raise
 
             results: list[dict[str, Any]] = []
             for item in cached_docs:
