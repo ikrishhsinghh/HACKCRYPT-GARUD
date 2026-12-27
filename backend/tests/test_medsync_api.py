@@ -165,3 +165,102 @@ def test_garud_ai_assistant_grounded_response():
     data = res.json()
     assert data["scopeDepartmentId"] == "icu"
     assert len(data["answer"]) > 20
+
+
+def test_user_edit_and_password_rbac():
+    admin_token = login_as("admin@blountmemorial.org", "MedSyncAdmin@2026")
+    rm_token = login_as("resources@blountmemorial.org", "MedSyncResource@2026")
+
+    # Main Admin sees all users with password oversight metadata (no plaintext passwords)
+    admin_users = client.get("/api/users", headers=auth_headers(admin_token))
+    assert admin_users.status_code == 200
+    items = admin_users.json()["items"]
+    assert any(u["role"] == "main_admin" for u in items)
+    assert all("password" not in u and "initialPassword" not in u and "newPassword" not in u for u in items)
+    assert all(u.get("passwordManagedBy") for u in items)
+
+    # Main Admin CAN generate a password reset link
+    reset_res = client.post(
+        "/api/users/demo-staff-er/password-reset-link",
+        headers=auth_headers(admin_token),
+    )
+    assert reset_res.status_code == 200
+    assert reset_res.json()["resetLink"]
+
+    # Main Admin CANNOT edit user details or passwords
+    assert client.patch(
+        "/api/users/demo-staff-er",
+        headers=auth_headers(admin_token),
+        json={"designation": "Blocked Edit"},
+    ).status_code == 403
+
+    # Resource Manager sees all non-admin users, NEVER Main Admin
+    rm_users = client.get("/api/users", headers=auth_headers(rm_token))
+    assert rm_users.status_code == 200
+    assert all(u["role"] != "main_admin" for u in rm_users.json()["items"])
+    assert any(u["role"] == "resource_manager" for u in rm_users.json()["items"])
+
+    # Resource Manager CANNOT generate Main Admin password reset links
+    assert client.post(
+        "/api/users/demo-staff-er/password-reset-link",
+        headers=auth_headers(rm_token),
+    ).status_code == 403
+
+    # Resource Manager CANNOT edit Main Admin or assign Main Admin role
+    assert client.patch(
+        "/api/users/demo-main-admin",
+        headers=auth_headers(rm_token),
+        json={"name": "Hacked", "newPassword": "NewPassword@2026"},
+    ).status_code == 403
+    assert client.patch(
+        "/api/users/demo-staff-er",
+        headers=auth_headers(rm_token),
+        json={"role": "main_admin"},
+    ).status_code == 403
+
+    # Resource Manager CAN edit non-admin user details & password (without storing plaintext password)
+    upd = client.patch(
+        "/api/users/demo-staff-er",
+        headers=auth_headers(rm_token),
+        json={
+            "name": "Maya Patel Updated",
+            "designation": "Lead Emergency Nurse",
+            "newPassword": "UpdatedStaffPass@2026",
+        },
+    )
+    assert upd.status_code == 200, upd.text
+    assert upd.json()["passwordUpdated"] is True
+    updated_user = upd.json()["user"]
+    assert updated_user["name"] == "Maya Patel Updated"
+    assert updated_user["designation"] == "Lead Emergency Nurse"
+    assert "newPassword" not in updated_user and "password" not in updated_user
+    assert updated_user.get("passwordUpdatedAt")
+
+    # Verify new password works immediately and old password no longer works
+    assert client.post(
+        "/api/auth/demo-login",
+        json={"email": "er.staff@blountmemorial.org", "password": "MedSyncStaffER@2026"},
+    ).status_code == 401
+    assert client.post(
+        "/api/auth/demo-login",
+        json={"email": "er.staff@blountmemorial.org", "password": "UpdatedStaffPass@2026"},
+    ).status_code == 200
+
+    # Verify audit log does NOT contain plaintext password
+    logs = client.get("/api/audit-logs", headers=auth_headers(admin_token))
+    assert logs.status_code == 200
+    assert all("UpdatedStaffPass@2026" not in str(entry) for entry in logs.json()["items"])
+
+    # Resource Manager CAN also update own/peer RM details & password (without changing role)
+    rm_upd = client.patch(
+        "/api/users/demo-resource-mgr",
+        headers=auth_headers(rm_token),
+        json={"designation": "VP Hospital Resources", "newPassword": "UpdatedRMPass@2026"},
+    )
+    assert rm_upd.status_code == 200
+    assert rm_upd.json()["passwordUpdated"] is True
+    assert client.patch(
+        "/api/users/demo-resource-mgr",
+        headers=auth_headers(rm_token),
+        json={"role": "department_manager"},
+    ).status_code == 403

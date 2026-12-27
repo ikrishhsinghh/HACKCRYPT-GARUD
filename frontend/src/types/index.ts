@@ -31,6 +31,9 @@ export interface UserProfile {
   approvedBy?: string | null;
   createdAt?: string;
   updatedAt?: string;
+  passwordUpdatedAt?: string | null;
+  passwordUpdatedBy?: string | null;
+  passwordManagedBy?: string;
   isDemoData?: boolean;
 }
 

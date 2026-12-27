@@ -106,7 +106,7 @@ export async function fetchUsersFromFirestore(actor: UserProfile): Promise<UserP
   const visible =
     actor.role === 'main_admin'
       ? all
-      : all.filter((u) => u.role === 'department_manager' || u.role === 'medical_staff' || u.uid === actor.uid);
+      : all.filter((u) => u.role !== 'main_admin');
   visible.sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
   return visible;
 }
@@ -215,14 +215,26 @@ export async function updateUserInFirestore(
   actor: UserProfile,
   uid: string,
   patch: {
+    name?: string;
     role?: UserRole;
     departmentId?: DepartmentId | null;
     accountStatus?: AccountStatus;
     designation?: string;
   }
 ): Promise<void> {
-  if (actor.role !== 'main_admin' && actor.role !== 'resource_manager') {
-    throw new Error('Unauthorized to modify user accounts.');
+  if (actor.role !== 'resource_manager') {
+    throw new Error('Only Resource Managers may edit user account details.');
+  }
+  const targetSnap = await getDoc(doc(db, 'users', uid));
+  if (!targetSnap.exists()) {
+    throw new Error('User account not found.');
+  }
+  const targetRole = normalizeRole(targetSnap.data()?.role);
+  if (targetRole === 'main_admin') {
+    throw new Error('Resource Managers cannot modify Main Admin accounts.');
+  }
+  if (patch.role === 'main_admin') {
+    throw new Error('Resource Managers cannot assign the Main Admin role.');
   }
   await updateDoc(doc(db, 'users', uid), {
     ...patch,
@@ -236,7 +248,7 @@ export async function updateUserInFirestore(
     targetType: 'user',
     targetId: uid,
     departmentId: patch.departmentId ?? null,
-    details: `Updated user account: ${JSON.stringify(patch)}`,
+    details: `Resource Manager updated user account fields: ${Object.keys(patch).join(', ')}`,
     timestamp: serverTimestamp(),
   }).catch(() => {});
 }

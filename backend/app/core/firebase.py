@@ -124,6 +124,20 @@ def set_auth_user_disabled(uid: str, disabled: bool) -> None:
         auth.revoke_refresh_tokens(uid, app=_firebase_app)
 
 
+def update_auth_user_password(uid: str, new_password: str) -> None:
+    """Update a user's password directly in Firebase Auth and revoke old refresh tokens."""
+    from firebase_admin import auth
+
+    auth.update_user(uid, password=new_password, app=_firebase_app)
+    auth.revoke_refresh_tokens(uid, app=_firebase_app)
+
+
+def update_auth_user_display_name(uid: str, display_name: str) -> None:
+    from firebase_admin import auth
+
+    auth.update_user(uid, display_name=display_name, app=_firebase_app)
+
+
 def is_demo_mode_active() -> bool:
     """Local demo sandbox is ONLY active when Firebase Admin SDK is absent AND explicitly opted in."""
     settings = get_settings()

@@ -21,7 +21,20 @@ STRICT RULES:
 8. End operational recommendations with a brief reminder that authorized hospital personnel approve operational changes.
 """
 
-_PII_KEYS = {"email", "phone", "contact", "supplierContact", "patientName", "password", "initialPassword"}
+_PII_KEYS = {
+    "email",
+    "phone",
+    "contact",
+    "supplierContact",
+    "patientName",
+    "password",
+    "initialPassword",
+    "newPassword",
+    "passwordResetLink",
+    "passwordSetupLink",
+    "passwordUpdatedBy",
+    "passwordManagedBy",
+}
 
 
 def _scrub_pii(obj: Any) -> Any:

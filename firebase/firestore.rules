@@ -64,18 +64,20 @@ service cloud.firestore {
       allow read: if isAuthenticated() && (
         request.auth.uid == uid ||
         isMainAdmin() ||
-        isResourceManager()
+        (isResourceManager() && resource.data.get('role', '').lower().trim() != 'main_admin')
       );
-      allow create: if !('password' in request.resource.data) && (
-        (isMainAdmin() && request.resource.data.role in ['resource_manager', 'department_manager', 'medical_staff']) ||
-        (isResourceManager() && request.resource.data.role in ['department_manager', 'medical_staff'])
-      );
-      allow update: if !('password' in request.resource.data) && (
-        (isMainAdmin() && uid != request.auth.uid) ||
-        (isResourceManager()
-          && resource.data.role in ['department_manager', 'medical_staff']
-          && request.resource.data.role in ['department_manager', 'medical_staff'])
-      );
+      allow create: if !('password' in request.resource.data)
+        && !('initialPassword' in request.resource.data)
+        && !('newPassword' in request.resource.data) && (
+          (isMainAdmin() && request.resource.data.role in ['resource_manager', 'department_manager', 'medical_staff']) ||
+          (isResourceManager() && request.resource.data.role in ['department_manager', 'medical_staff'])
+        );
+      allow update: if !('password' in request.resource.data)
+        && !('initialPassword' in request.resource.data)
+        && !('newPassword' in request.resource.data)
+        && isResourceManager()
+        && resource.data.get('role', '').lower().trim() != 'main_admin'
+        && request.resource.data.get('role', '').lower().trim() != 'main_admin';
       allow delete: if false;
     }
 

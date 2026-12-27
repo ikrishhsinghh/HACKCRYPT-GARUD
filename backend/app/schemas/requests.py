@@ -20,10 +20,12 @@ class CreateUserRequest(BaseModel):
 
 
 class UpdateUserRequest(BaseModel):
+    name: str | None = Field(default=None, min_length=2, max_length=120)
     role: Literal["main_admin", "resource_manager", "department_manager", "medical_staff"] | None = None
     departmentId: str | None = None
-    designation: str | None = None
+    designation: str | None = Field(default=None, min_length=2, max_length=120)
     accountStatus: Literal["active", "suspended", "deactivated", "pending_approval", "rejected"] | None = None
+    newPassword: str | None = Field(default=None, min_length=8, max_length=128)
 
 
 class ApprovalActionRequest(BaseModel):
