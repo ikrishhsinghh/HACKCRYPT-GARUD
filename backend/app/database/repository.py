@@ -5,6 +5,7 @@ from datetime import datetime, timezone
 import json
 from pathlib import Path
 import threading
+import time
 from typing import Any
 import uuid
 
@@ -13,6 +14,27 @@ from app.core.firebase import get_firestore_client, is_demo_mode_active, is_fire
 from app.database.demo_seed import build_synthetic_dataset
 
 DEMO_STATE_FILE = BACKEND_DIR / "data" / "demo_state.json"
+
+# Per-collection in-memory TTL cache (seconds) to avoid exhausting Firestore read quotas.
+# Every write/update/delete immediately invalidates the affected collection cache.
+_COLLECTION_TTLS: dict[str, float] = {
+    "admissionsHistory": 600.0,
+    "departments": 300.0,
+    "beds": 30.0,
+    "admissions": 30.0,
+    "staff": 45.0,
+    "shifts": 30.0,
+    "inventory": 30.0,
+    "equipment": 30.0,
+    "alerts": 20.0,
+    "resourcePlans": 30.0,
+    "users": 30.0,
+    "auditLogs": 20.0,
+    "forecasts": 60.0,
+    "aiReports": 30.0,
+}
+_DEFAULT_TTL = 20.0
+_SETTINGS_TTL = 60.0
 
 
 def utc_now_iso() -> str:
@@ -29,6 +51,18 @@ class DataRepository:
     def __init__(self) -> None:
         self._lock = threading.RLock()
         self._demo_cache: dict[str, Any] | None = None
+        self._fs_cache: dict[str, tuple[float, list[dict[str, Any]]]] = {}
+        self._settings_cache: tuple[float, dict[str, Any]] | None = None
+
+    def invalidate_cache(self, collection: str | None = None) -> None:
+        with self._lock:
+            if collection is None:
+                self._fs_cache.clear()
+                self._settings_cache = None
+            elif collection == "systemSettings":
+                self._settings_cache = None
+            else:
+                self._fs_cache.pop(collection, None)
 
     @property
     def is_demo(self) -> bool:
@@ -101,15 +135,31 @@ class DataRepository:
     ) -> list[dict[str, Any]]:
         self._ensure_ready()
         if is_firebase_configured():
-            db = get_firestore_client()
-            query: Any = db.collection(collection)
-            if filters:
-                for field, value in filters.items():
-                    if value is not None:
-                        query = query.where(field, "==", value)
-            if limit:
-                query = query.limit(limit)
-            return [self._normalize_doc(snap.id, snap.to_dict() or {}, collection) for snap in query.stream()]
+            now = time.monotonic()
+            ttl = _COLLECTION_TTLS.get(collection, _DEFAULT_TTL)
+            cached_docs: list[dict[str, Any]] | None = None
+            with self._lock:
+                entry = self._fs_cache.get(collection)
+                if entry and (now - entry[0]) < ttl:
+                    cached_docs = entry[1]
+
+            if cached_docs is None:
+                db = get_firestore_client()
+                cached_docs = [
+                    self._normalize_doc(snap.id, snap.to_dict() or {}, collection)
+                    for snap in db.collection(collection).stream()
+                ]
+                with self._lock:
+                    self._fs_cache[collection] = (now, cached_docs)
+
+            results: list[dict[str, Any]] = []
+            for item in cached_docs:
+                if filters and any(v is not None and item.get(k) != v for k, v in filters.items()):
+                    continue
+                results.append(deepcopy(item))
+                if limit and len(results) >= limit:
+                    break
+            return results
 
         # Local demo sandbox
         with self._lock:
@@ -196,6 +246,7 @@ class DataRepository:
                 payload["createdAt"] = firestore.SERVER_TIMESTAMP
             db.collection(collection).document(doc_id).set(payload)
             snap = db.collection(collection).document(doc_id).get()
+            self.invalidate_cache(collection)
             return self._normalize_doc(snap.id, snap.to_dict() or {}, collection)
 
         with self._lock:
@@ -226,6 +277,7 @@ class DataRepository:
             payload["updatedAt"] = firestore.SERVER_TIMESTAMP
             ref.update(payload)
             snap = ref.get()
+            self.invalidate_cache(collection)
             return self._normalize_doc(snap.id, snap.to_dict() or {}, collection)
 
         with self._lock:
@@ -248,6 +300,7 @@ class DataRepository:
             if not ref.get().exists:
                 return False
             ref.delete()
+            self.invalidate_cache(collection)
             return True
 
         with self._lock:
@@ -263,17 +316,25 @@ class DataRepository:
     def get_settings(self) -> dict[str, Any]:
         self._ensure_ready()
         if is_firebase_configured():
+            now = time.monotonic()
+            with self._lock:
+                if self._settings_cache and (now - self._settings_cache[0]) < _SETTINGS_TTL:
+                    return deepcopy(self._settings_cache[1])
             db = get_firestore_client()
             snap = db.collection("systemSettings").document("hospital_config").get()
             if snap.exists:
-                return self._normalize_doc(snap.id, snap.to_dict() or {}, "systemSettings")
-            return {
-                "hospitalName": "Blount Memorial Foundation Hospital",
-                "bedWarningThresholdPct": 80,
-                "bedCriticalThresholdPct": 90,
-                "inventoryWarningMultiplier": 1.0,
-                "forecastDefaultHorizon": "7d",
-            }
+                data = self._normalize_doc(snap.id, snap.to_dict() or {}, "systemSettings")
+            else:
+                data = {
+                    "hospitalName": "Blount Memorial Foundation Hospital",
+                    "bedWarningThresholdPct": 80,
+                    "bedCriticalThresholdPct": 90,
+                    "inventoryWarningMultiplier": 1.0,
+                    "forecastDefaultHorizon": "7d",
+                }
+            with self._lock:
+                self._settings_cache = (now, data)
+            return deepcopy(data)
         with self._lock:
             return deepcopy(self._load_demo().get("settings", {}))
 
@@ -286,6 +347,7 @@ class DataRepository:
             ref = db.collection("systemSettings").document("hospital_config")
             payload = {**patch, "updatedAt": firestore.SERVER_TIMESTAMP}
             ref.set(payload, merge=True)
+            self.invalidate_cache("systemSettings")
             return self._normalize_doc("hospital_config", ref.get().to_dict() or {}, "systemSettings")
         with self._lock:
             state = self._load_demo()

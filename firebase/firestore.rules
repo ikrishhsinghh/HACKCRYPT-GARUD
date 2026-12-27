@@ -166,8 +166,13 @@ service cloud.firestore {
         || (isResourceManager() && resource.data.get('audience', 'all_authorized') != 'main_admin_only')
         || (isDepartmentManager() && matchesUserDepartment(resource.data.get('departmentId', '')))
         || (isMedicalStaff() && matchesUserDepartment(resource.data.get('departmentId', '')));
-      allow create: if isActive();
-      allow update: if isActive();
+      allow create: if canManageHospital()
+        || ((isDepartmentManager() || isMedicalStaff())
+          && matchesUserDepartment(request.resource.data.get('departmentId', '')));
+      allow update: if canManageHospital()
+        || ((isDepartmentManager() || isMedicalStaff())
+          && matchesUserDepartment(resource.data.get('departmentId', ''))
+          && request.resource.data.get('departmentId', '') == resource.data.get('departmentId', ''));
       allow delete: if false;
     }
 

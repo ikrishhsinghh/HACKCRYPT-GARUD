@@ -63,14 +63,22 @@ export const EquipmentPage: React.FC = () => {
   const addEquipment = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
-      await fsCreateEquipment({
+      const payload = {
         assetTag: assetTag.toUpperCase(),
         name,
         category,
         departmentId: isHospitalWide ? departmentId : user?.departmentId || 'general_medicine',
         status: 'available',
         maintenanceNotes: notes || 'Operational and inspected.',
-      });
+      };
+      if (health?.firebaseAdminConfigured) {
+        await api.post('/equipment', payload);
+      } else {
+        await fsCreateEquipment({
+          ...payload,
+          status: 'available',
+        });
+      }
       setAssetTag('');
       setName('');
       setNotes('');
@@ -86,7 +94,7 @@ export const EquipmentPage: React.FC = () => {
       title="Clinical Equipment Directory"
       subtitle="Asset availability, utilization rates, maintenance status, and downtime"
       action={
-        canEdit ? (
+        isHospitalWide ? (
           <button
             type="button"
             onClick={() => setShowAdd((v) => !v)}
@@ -98,7 +106,7 @@ export const EquipmentPage: React.FC = () => {
         ) : undefined
       }
     >
-      {showAdd && (
+      {showAdd && isHospitalWide && (
         <form onSubmit={addEquipment} className="ms-panel-in mb-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 rounded-lg border border-[#DCE4EC] bg-[#F7FAFC] p-5">
           <div>
             <label className="block text-[11.5px] font-semibold text-[#182B3A] mb-1.5">Asset Tag</label>

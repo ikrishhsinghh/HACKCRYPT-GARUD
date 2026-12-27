@@ -69,7 +69,7 @@ export const InventoryPage: React.FC = () => {
   const addItem = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
-      await fsCreateInventoryItem({
+      const payload = {
         sku: sku || `INV-${Math.floor(1000 + Math.random() * 9000)}`,
         name,
         category,
@@ -80,7 +80,12 @@ export const InventoryPage: React.FC = () => {
         avgDailyConsumption: Number(avgDailyConsumption),
         leadTimeDays: Number(leadTimeDays),
         supplierName: supplierName || 'Primary Hospital Supplier',
-      });
+      };
+      if (health?.firebaseAdminConfigured) {
+        await api.post('/inventory', payload);
+      } else {
+        await fsCreateInventoryItem(payload);
+      }
       setSku('');
       setName('');
       setSupplierName('');

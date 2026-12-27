@@ -33,6 +33,14 @@ export const ReportsPage: React.FC = () => {
     load();
   }, [user?.uid, health?.firebaseAdminConfigured]);
 
+  const csvCell = (val: unknown): string => {
+    const str = String(val ?? '');
+    if (/[",\n\r]/.test(str)) {
+      return `"${str.replace(/"/g, '""')}"`;
+    }
+    return str;
+  };
+
   const exportCsv = () => {
     if (!report) return;
     const rows = [
@@ -48,7 +56,7 @@ export const ReportsPage: React.FC = () => {
         d.openAlertsCount,
       ]),
     ];
-    const csv = rows.map((r) => r.join(',')).join('\n');
+    const csv = rows.map((r) => r.map(csvCell).join(',')).join('\n');
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');

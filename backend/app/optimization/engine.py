@@ -1,10 +1,15 @@
 from __future__ import annotations
 
 from datetime import datetime, timezone
+import hashlib
 from typing import Any
 
 from app.core.constants import DEPARTMENT_MAP
-from app.database.repository import generate_id
+
+
+def _stable_plan_id(department_id: str, category: str, key: str) -> str:
+    digest = hashlib.sha1(f"{department_id}|{category}|{key}".encode("utf-8")).hexdigest()[:12]
+    return f"plan-{digest}"
 
 
 def _try_ortools_bed_staff_allocation(
@@ -109,7 +114,7 @@ def generate_optimization_recommendations(
                     overflow_hint = f" Consider staging non-critical step-down transfers to {s_name} ({s_avail} usable beds currently open)."
             recs.append(
                 {
-                    "id": generate_id("plan"),
+                    "id": _stable_plan_id(did, "bed_capacity", did),
                     "departmentId": did,
                     "departmentName": dname,
                     "category": "bed_capacity",
@@ -142,7 +147,7 @@ def generate_optimization_recommendations(
             dst = DEPARTMENT_MAP.get(tr["toDepartmentId"], {}).get("name", tr["toDepartmentId"])
             recs.append(
                 {
-                    "id": generate_id("plan"),
+                    "id": _stable_plan_id(tr["toDepartmentId"], "staff_allocation", tr["fromDepartmentId"]),
                     "departmentId": tr["toDepartmentId"],
                     "departmentName": dst,
                     "category": "staff_allocation",
@@ -166,7 +171,7 @@ def generate_optimization_recommendations(
             if s["projectedGap"] > 0:
                 recs.append(
                     {
-                        "id": generate_id("plan"),
+                        "id": _stable_plan_id(s["departmentId"], "staff_allocation", s["departmentId"]),
                         "departmentId": s["departmentId"],
                         "departmentName": s["departmentName"],
                         "category": "staff_allocation",
@@ -196,7 +201,7 @@ def generate_optimization_recommendations(
             dname = DEPARTMENT_MAP.get(inv["departmentId"], {}).get("name", "Hospital-Wide")
             recs.append(
                 {
-                    "id": generate_id("plan"),
+                    "id": _stable_plan_id(did, "inventory_reorder", str(inv.get("itemId") or inv["name"])),
                     "departmentId": did,
                     "departmentName": dname,
                     "category": "inventory_reorder",
@@ -229,7 +234,7 @@ def generate_optimization_recommendations(
             tags = ", ".join(e.get("assetTag", e["id"]) for e in down_assets)
             recs.append(
                 {
-                    "id": generate_id("plan"),
+                    "id": _stable_plan_id(eq_sum["departmentId"], "equipment_maintenance", eq_sum["departmentId"]),
                     "departmentId": eq_sum["departmentId"],
                     "departmentName": eq_sum["departmentName"],
                     "category": "equipment_maintenance",
@@ -254,7 +259,7 @@ def generate_optimization_recommendations(
         maint_total = sum(1 for b in beds if b.get("status") == "maintenance")
         recs.append(
             {
-                "id": generate_id("plan"),
+                "id": _stable_plan_id("hospital_wide", "routine_monitoring", "baseline"),
                 "departmentId": "hospital_wide",
                 "departmentName": "Hospital-Wide",
                 "category": "routine_monitoring",
