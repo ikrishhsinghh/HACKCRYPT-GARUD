@@ -245,9 +245,9 @@ export const PredictiveAnalyticsPage: React.FC<{ emergencyFocus?: boolean }> = (
           subtitle="Historical admissions data required to render forecast charts"
         >
           <div className="flex h-[220px] flex-col items-center justify-center text-center text-xs text-[#687887]">
-            <p className="font-medium text-[#182B3A]">No historical admissions data found in Firestore yet.</p>
+            <p className="font-medium text-[#182B3A]">No historical admissions data available yet.</p>
             <p className="mt-1 max-w-md">
-              Run <code className="rounded bg-[#F4F7FA] px-1.5 py-0.5 font-mono text-[11px]">python backend/scripts/seed_demo_data.py</code> with your Firebase service account configured to populate departments, beds, and 90-day admissions history.
+              Historical admissions records are required to generate department forecast charts and projections.
             </p>
           </div>
         </SectionCard>

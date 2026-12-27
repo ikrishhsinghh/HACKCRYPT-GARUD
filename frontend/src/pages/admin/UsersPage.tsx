@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Check, Copy, Eye, EyeOff, KeyRound, Pencil, RefreshCw, Search, ShieldCheck, UserPlus, X } from 'lucide-react';
+import { Eye, EyeOff, KeyRound, Pencil, RefreshCw, Search, ShieldCheck, UserPlus, X } from 'lucide-react';
 import { api } from '../../services/api';
 import {
   fetchUsersFromFirestore,
@@ -23,6 +23,7 @@ export const UsersPage: React.FC = () => {
   const { user: actor, health } = useAuth();
   const isMainAdmin = actor?.role === 'main_admin';
   const isResourceManager = actor?.role === 'resource_manager';
+  const canEditUsers = isMainAdmin || isResourceManager;
   const backendReady = Boolean(health?.firebaseAdminConfigured);
 
   const [users, setUsers] = useState<UserProfile[]>([]);
@@ -44,16 +45,7 @@ export const UsersPage: React.FC = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
-  // Main Admin password reset link oversight modal/banner
-  const [generatingResetFor, setGeneratingResetFor] = useState<string | null>(null);
-  const [resetLinkModal, setResetLinkModal] = useState<{
-    email: string;
-    resetLink: string;
-    note: string;
-  } | null>(null);
-  const [copiedLink, setCopiedLink] = useState(false);
-
-  // Resource Manager edit user & password modal
+  // Edit user & password modal (Main Admin & Resource Manager)
   const [editingUser, setEditingUser] = useState<UserProfile | null>(null);
   const [editName, setEditName] = useState('');
   const [editDesignation, setEditDesignation] = useState('');
@@ -171,7 +163,7 @@ export const UsersPage: React.FC = () => {
 
   const saveUserEdit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!actor || !editingUser || !isResourceManager) return;
+    if (!actor || !editingUser || !canEditUsers) return;
     setEditError(null);
 
     if (editName.trim().length < 2) {
@@ -186,7 +178,7 @@ export const UsersPage: React.FC = () => {
     const wantsPasswordChange = editPassword.length > 0 || editConfirmPassword.length > 0;
     if (wantsPasswordChange) {
       if (!backendReady) {
-        setEditError('Password updates require the live Firebase Admin backend to be connected.');
+        setEditError('Password updates are temporarily unavailable. Please try again shortly.');
         return;
       }
       if (editPassword.length < 8) {
@@ -201,6 +193,9 @@ export const UsersPage: React.FC = () => {
 
     const isSelf = editingUser.uid === actor.uid;
     const isScoped = editRole === 'department_manager' || editRole === 'medical_staff';
+    const roleEditable = isMainAdmin
+      ? !isSelf
+      : editingUser.role !== 'resource_manager' && editingUser.role !== 'main_admin';
 
     setSavingEdit(true);
     try {
@@ -210,7 +205,7 @@ export const UsersPage: React.FC = () => {
           designation: editDesignation.trim(),
           departmentId: isScoped ? editDepartmentId : null,
         };
-        if (editingUser.role !== 'resource_manager') {
+        if (roleEditable) {
           body.role = editRole;
         }
         if (!isSelf) {
@@ -225,7 +220,7 @@ export const UsersPage: React.FC = () => {
         );
         setMessage(
           res.passwordUpdated
-            ? `Updated ${res.user.email} details and changed password in Firebase Auth (existing sessions revoked).`
+            ? `Updated ${res.user.email} details and changed password (previous sessions signed out).`
             : `Updated account details for ${res.user.email}.`
         );
       } else {
@@ -240,7 +235,7 @@ export const UsersPage: React.FC = () => {
           designation: editDesignation.trim(),
           departmentId: isScoped ? editDepartmentId : null,
         };
-        if (editingUser.role !== 'resource_manager') patch.role = editRole;
+        if (roleEditable) patch.role = editRole;
         if (!isSelf) patch.accountStatus = editStatus;
         await updateUserInFirestore(actor, editingUser.uid, patch);
         setMessage(`Updated account details for ${editingUser.email}.`);
@@ -251,43 +246,6 @@ export const UsersPage: React.FC = () => {
       setEditError(err?.message || 'Unable to update user account.');
     } finally {
       setSavingEdit(false);
-    }
-  };
-
-  const generateResetLink = async (u: UserProfile) => {
-    if (!isMainAdmin) return;
-    setError(null);
-    setMessage(null);
-    if (!backendReady) {
-      setError('Password reset links require the live Firebase Admin backend to be connected.');
-      return;
-    }
-    setGeneratingResetFor(u.uid);
-    setCopiedLink(false);
-    try {
-      const res = await api.post<{ email: string; resetLink: string; note: string }>(
-        `/users/${u.uid}/password-reset-link`
-      );
-      setResetLinkModal({
-        email: res.email,
-        resetLink: res.resetLink,
-        note: res.note,
-      });
-    } catch (err: any) {
-      setError(err?.message || 'Unable to generate password reset link.');
-    } finally {
-      setGeneratingResetFor(null);
-    }
-  };
-
-  const copyResetLink = async () => {
-    if (!resetLinkModal) return;
-    try {
-      await navigator.clipboard.writeText(resetLinkModal.resetLink);
-      setCopiedLink(true);
-      window.setTimeout(() => setCopiedLink(false), 2000);
-    } catch {
-      // Fallback: user can copy manually from the input box
     }
   };
 
@@ -307,6 +265,18 @@ export const UsersPage: React.FC = () => {
     { value: 'department_manager', label: 'Department Manager' },
     { value: 'medical_staff', label: 'Medical Staff' },
   ];
+
+  const editRoleOptions = isMainAdmin
+    ? [
+        { value: 'main_admin', label: 'Main Admin' },
+        { value: 'resource_manager', label: 'Resource Manager' },
+        { value: 'department_manager', label: 'Department Manager' },
+        { value: 'medical_staff', label: 'Medical Staff' },
+      ]
+    : [
+        { value: 'department_manager', label: 'Department Manager' },
+        { value: 'medical_staff', label: 'Medical Staff' },
+      ];
 
   const roleFilterOptions = [
     { value: '', label: 'All Roles' },
@@ -332,8 +302,8 @@ export const UsersPage: React.FC = () => {
       title="User Management"
       subtitle={
         isMainAdmin
-          ? 'Create accounts and oversee password security status & reset links. Only Resource Managers edit existing user details and passwords.'
-          : 'Create accounts and edit user details & passwords for all non-admin accounts.'
+          ? 'Create accounts, oversee password security status, and edit details or passwords for all users.'
+          : 'Create accounts and edit details or passwords for all non-admin accounts.'
       }
       action={
         <div className="flex flex-wrap items-center gap-2">
@@ -360,7 +330,7 @@ export const UsersPage: React.FC = () => {
         <div className="mb-4 flex items-start gap-2.5 rounded-lg border border-[#D4E2EE] bg-[#F3F8FC] px-4 py-3 text-xs text-[#1B3A54]">
           <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#176B87]" />
           <p>
-            <strong>Password security policy:</strong> Firebase Authentication stores one-way encrypted password hashes only, so existing plaintext passwords can never be viewed or stored. As <strong>Main Admin</strong>, you can view password security status and generate secure reset links below. Editing existing user details and updating passwords is restricted exclusively to the <strong>Resource Manager</strong> (excluding Main Admin accounts).
+            <strong>Account security policy:</strong> Passwords are stored strictly in encrypted form and cannot be viewed in plain text. Only <strong>Main Admin</strong> and <strong>Resource Manager</strong> can update user details and assign new passwords.
           </p>
         </div>
       )}
@@ -376,43 +346,6 @@ export const UsersPage: React.FC = () => {
         </div>
       )}
 
-      {resetLinkModal && (
-        <div className="mb-5 rounded-lg border border-[#176B87]/40 bg-[#F2F9FA] p-4 space-y-2.5">
-          <div className="flex items-start justify-between gap-3">
-            <div>
-              <p className="text-xs font-semibold text-[#10243A]">
-                Password Reset Link Generated — {resetLinkModal.email}
-              </p>
-              <p className="mt-0.5 text-[11px] text-[#5C6E80]">{resetLinkModal.note}</p>
-            </div>
-            <button
-              type="button"
-              onClick={() => setResetLinkModal(null)}
-              className="rounded p-1 text-[#5C6E80] hover:bg-white hover:text-[#10243A]"
-              aria-label="Close reset link panel"
-            >
-              <X className="h-4 w-4" />
-            </button>
-          </div>
-          <div className="flex flex-wrap items-center gap-2">
-            <input
-              type="text"
-              readOnly
-              value={resetLinkModal.resetLink}
-              className="flex-1 min-w-[260px] h-9 rounded border border-[#C7D3DF] bg-white px-3 font-mono text-[11px] text-[#10243A]"
-            />
-            <button
-              type="button"
-              onClick={copyResetLink}
-              className="inline-flex h-9 items-center gap-1.5 rounded bg-[#10243A] px-3.5 text-xs font-semibold text-white hover:bg-[#176B87]"
-            >
-              {copiedLink ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
-              <span>{copiedLink ? 'Copied' : 'Copy Link'}</span>
-            </button>
-          </div>
-        </div>
-      )}
-
       {showForm && (
         <form onSubmit={createAccount} className="ms-panel-in mb-6 rounded-lg border border-[#DCE4EC] bg-[#F7FAFC] p-5 space-y-4">
           <div>
@@ -420,7 +353,7 @@ export const UsersPage: React.FC = () => {
               {isMainAdmin ? 'Create New Account' : 'Create New Staff Account'}
             </h3>
             <p className="text-[11.5px] text-[#5C6E80] mt-0.5">
-              Assign the user&apos;s role, department, and initial login password (sent directly to Firebase Auth; never stored in Firestore).
+              Assign the user&apos;s role, department, and initial login password.
             </p>
           </div>
 
@@ -531,7 +464,7 @@ export const UsersPage: React.FC = () => {
         <EmptyState title="No users found" subtitle="Accounts you create here will appear immediately." />
       ) : (
         <div className="overflow-x-auto -mx-5 px-5">
-          <table className="w-full min-w-[980px] text-left text-xs">
+          <table className="w-full min-w-[960px] text-left text-xs">
             <thead>
               <tr className="border-b border-[#E6EDF3] uppercase">
                 <th className="pb-2.5 pr-4">Name &amp; Email</th>
@@ -539,14 +472,14 @@ export const UsersPage: React.FC = () => {
                 <th className="pb-2.5 pr-4">Department</th>
                 <th className="pb-2.5 pr-4">Designation</th>
                 <th className="pb-2.5 pr-4">Status</th>
-                {isMainAdmin && <th className="pb-2.5 pr-4">Password Oversight</th>}
-                <th className="pb-2.5 text-right">{isMainAdmin ? 'Access Control' : 'Edit & Password'}</th>
+                {isMainAdmin && <th className="pb-2.5 pr-4">Password Status</th>}
+                <th className="pb-2.5 text-right">Edit &amp; Password</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#EEF2F6]">
               {filteredUsers.map((u) => {
                 const isSelf = u.uid === actor?.uid;
-                const canRmEdit = isResourceManager && u.role !== 'main_admin';
+                const canEditThisUser = isMainAdmin || (isResourceManager && u.role !== 'main_admin');
                 return (
                   <tr key={u.uid} className="hover:bg-[#F7FAFC]">
                     <td className="py-3 pr-4">
@@ -569,7 +502,7 @@ export const UsersPage: React.FC = () => {
                         <div className="flex flex-col gap-0.5">
                           <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#1B3A54]">
                             <KeyRound className="h-3 w-3 text-[#176B87]" />
-                            {u.passwordManagedBy || 'Firebase Auth (encrypted)'}
+                            {u.passwordManagedBy || 'Encrypted (Protected)'}
                           </span>
                           <span className="text-[10.5px] text-[#6B7C8D]">
                             Last set: {formatDate(u.passwordUpdatedAt)}
@@ -579,20 +512,7 @@ export const UsersPage: React.FC = () => {
                       </td>
                     )}
                     <td className="py-3 text-right whitespace-nowrap">
-                      {isMainAdmin ? (
-                        <div className="inline-flex items-center gap-2">
-                          <button
-                            type="button"
-                            disabled={generatingResetFor === u.uid}
-                            onClick={() => generateResetLink(u)}
-                            className="inline-flex items-center gap-1 rounded-[6px] border border-[#C7D3DF] bg-white px-2.5 py-1.5 text-[11px] font-semibold text-[#10243A] hover:border-[#176B87] disabled:opacity-50"
-                          >
-                            <KeyRound className="h-3 w-3" />
-                            <span>{generatingResetFor === u.uid ? 'Generating...' : 'Reset Link'}</span>
-                          </button>
-                          <span className="text-[10.5px] text-[#7B8C9D]">RM edits</span>
-                        </div>
-                      ) : canRmEdit ? (
+                      {canEditThisUser ? (
                         <button
                           type="button"
                           onClick={() => openEditModal(u)}
@@ -613,8 +533,8 @@ export const UsersPage: React.FC = () => {
         </div>
       )}
 
-      {/* Resource Manager Edit User & Password Modal */}
-      {editingUser && isResourceManager && (
+      {/* Edit User & Password Modal (Main Admin & Resource Manager) */}
+      {editingUser && canEditUsers && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#10243A]/45 p-4">
           <div className="w-full max-w-lg rounded-xl border border-[#DCE4EC] bg-white p-6 shadow-xl">
             <div className="flex items-start justify-between gap-3 border-b border-[#E6EDF3] pb-3">
@@ -662,7 +582,8 @@ export const UsersPage: React.FC = () => {
                 </div>
                 <div>
                   <label className="block text-[11.5px] font-semibold text-[#182B3A] mb-1">Role</label>
-                  {editingUser.role === 'resource_manager' ? (
+                  {(isMainAdmin && editingUser.uid === actor?.uid) ||
+                  (!isMainAdmin && editingUser.role === 'resource_manager') ? (
                     <input
                       type="text"
                       readOnly
@@ -673,10 +594,7 @@ export const UsersPage: React.FC = () => {
                     <CustomSelect
                       value={editRole}
                       onChange={(v) => setEditRole(v as UserRole)}
-                      options={[
-                        { value: 'department_manager', label: 'Department Manager' },
-                        { value: 'medical_staff', label: 'Medical Staff' },
-                      ]}
+                      options={editRoleOptions}
                     />
                   )}
                 </div>
@@ -717,7 +635,7 @@ export const UsersPage: React.FC = () => {
                 <div>
                   <p className="text-[12px] font-semibold text-[#10243A]">Change Password (Optional)</p>
                   <p className="text-[11px] text-[#5C6E80]">
-                    Leave blank to keep the current password. Updates directly in Firebase Auth and signs out old sessions.
+                    Leave blank to keep the current password. Updating signs out previous active sessions.
                   </p>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">

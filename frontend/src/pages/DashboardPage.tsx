@@ -203,9 +203,9 @@ export const DashboardPage: React.FC = () => {
           <div className="h-[290px] w-full">
             {admissionsTrend.length === 0 ? (
               <div className="flex h-full flex-col items-center justify-center px-4 text-center text-xs text-[#5C6B77]">
-                <p className="font-medium text-[#10243A]">No historical admissions records found in Firestore.</p>
+                <p className="font-medium text-[#10243A]">No historical admissions records available yet.</p>
                 <p className="mt-1 max-w-md">
-                  Populate the <code className="rounded bg-[#F4F7FA] px-1.5 py-0.5 font-mono text-[11px]">admissionsHistory</code> collection (via <code className="rounded bg-[#F4F7FA] px-1.5 py-0.5 font-mono text-[11px]">backend/scripts/seed_demo_data.py</code>) to display the 14-day flow chart.
+                  Admissions history will populate this 14-day patient flow chart automatically once records are added.
                 </p>
               </div>
             ) : (
@@ -416,7 +416,7 @@ export const DashboardPage: React.FC = () => {
             <div className="h-[270px] w-full">
               {departments.length === 0 ? (
                 <div className="flex h-full flex-col items-center justify-center px-4 text-center text-xs text-[#5C6B77]">
-                  <p className="font-medium text-[#10243A]">No departments found in Firestore yet.</p>
+                  <p className="font-medium text-[#10243A]">No departments available yet.</p>
                 </div>
               ) : (
               <ResponsiveContainer width="100%" height="100%">

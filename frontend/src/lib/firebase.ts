@@ -5,7 +5,6 @@ import {
   browserSessionPersistence,
   setPersistence,
   signInWithEmailAndPassword,
-  sendPasswordResetEmail,
   signOut,
   createUserWithEmailAndPassword,
   updateProfile,
@@ -41,10 +40,6 @@ function getProvisionerApp(): FirebaseApp {
 export async function firebaseSignIn(email: string, password: string, rememberMe: boolean) {
   await setPersistence(auth, rememberMe ? browserLocalPersistence : browserSessionPersistence);
   return signInWithEmailAndPassword(auth, email, password);
-}
-
-export async function firebaseResetPassword(email: string) {
-  return sendPasswordResetEmail(auth, email);
 }
 
 export async function firebaseSignOut() {

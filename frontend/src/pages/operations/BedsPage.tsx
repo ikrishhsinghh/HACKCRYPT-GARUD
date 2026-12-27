@@ -105,7 +105,7 @@ export const BedsPage: React.FC = () => {
             : b
         )
       );
-      setError(err?.message || 'Unable to update bed status in Firebase.');
+      setError(err?.message || 'Unable to update bed status.');
     }
   };
 

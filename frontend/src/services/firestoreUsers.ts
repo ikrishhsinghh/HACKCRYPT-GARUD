@@ -191,7 +191,7 @@ export async function provisionUserDirectInFirebase(
     targetType: 'user',
     targetId: newUid,
     departmentId: assignedDept,
-    details: `Created ${input.role} account for ${emailClean} directly in Firebase Auth & Cloud Firestore.`,
+    details: `Created ${input.role} account for ${emailClean}.`,
     timestamp: serverTimestamp(),
   }).catch(() => {});
 
@@ -220,21 +220,24 @@ export async function updateUserInFirestore(
     departmentId?: DepartmentId | null;
     accountStatus?: AccountStatus;
     designation?: string;
+    approvedBy?: string | null;
   }
 ): Promise<void> {
-  if (actor.role !== 'resource_manager') {
-    throw new Error('Only Resource Managers may edit user account details.');
+  if (actor.role !== 'main_admin' && actor.role !== 'resource_manager') {
+    throw new Error('Only Main Admin and Resource Manager may edit user account details.');
   }
-  const targetSnap = await getDoc(doc(db, 'users', uid));
-  if (!targetSnap.exists()) {
-    throw new Error('User account not found.');
-  }
-  const targetRole = normalizeRole(targetSnap.data()?.role);
-  if (targetRole === 'main_admin') {
-    throw new Error('Resource Managers cannot modify Main Admin accounts.');
-  }
-  if (patch.role === 'main_admin') {
-    throw new Error('Resource Managers cannot assign the Main Admin role.');
+  if (actor.role === 'resource_manager') {
+    const targetSnap = await getDoc(doc(db, 'users', uid));
+    if (!targetSnap.exists()) {
+      throw new Error('User account not found.');
+    }
+    const targetRole = normalizeRole(targetSnap.data()?.role);
+    if (targetRole === 'main_admin') {
+      throw new Error('Resource Managers cannot modify Main Admin accounts.');
+    }
+    if (patch.role === 'main_admin') {
+      throw new Error('Resource Managers cannot assign the Main Admin role.');
+    }
   }
   await updateDoc(doc(db, 'users', uid), {
     ...patch,
@@ -248,7 +251,7 @@ export async function updateUserInFirestore(
     targetType: 'user',
     targetId: uid,
     departmentId: patch.departmentId ?? null,
-    details: `Resource Manager updated user account fields: ${Object.keys(patch).join(', ')}`,
+    details: `Updated user account fields: ${Object.keys(patch).join(', ')}`,
     timestamp: serverTimestamp(),
   }).catch(() => {});
 }

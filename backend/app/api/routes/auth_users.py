@@ -12,7 +12,6 @@ from app.core.constants import (
 from app.core.demo_auth import issue_demo_token
 from app.core.firebase import (
     create_auth_user,
-    generate_setup_link,
     is_demo_mode_active,
     is_firebase_configured,
     set_auth_user_disabled,
@@ -109,7 +108,7 @@ def list_users(
             if k not in ("password", "initialPassword", "newPassword")
         }
         if user["role"] == UserRole.MAIN_ADMIN.value:
-            clean["passwordManagedBy"] = "Firebase Auth (encrypted)"
+            clean["passwordManagedBy"] = "Encrypted (Protected)"
         sanitized.append(clean)
 
     sanitized.sort(key=lambda u: u.get("createdAt", ""), reverse=True)
@@ -177,7 +176,6 @@ def provision_user(
         else AccountStatus.ACTIVE.value
     )
 
-    setup_link: str | None = None
     if is_firebase_configured():
         try:
             fb_user = create_auth_user(
@@ -187,11 +185,10 @@ def provision_user(
             )
             uid = fb_user.uid
             set_user_claims(uid, {"role": payload.role, "departmentId": dept_id})
-            setup_link = generate_setup_link(email_norm)
         except Exception as exc:
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
-                detail=f"Firebase account provisioning failed: {exc}",
+                detail=f"Account provisioning failed: {exc}",
             ) from exc
     else:
         uid = generate_id("demo-usr")
@@ -250,12 +247,10 @@ def provision_user(
 
     return {
         "user": saved,
-        "setupLinkGenerated": setup_link is not None,
-        "passwordSetupLink": setup_link,
         "message": (
             "Account created and awaiting Main Admin approval."
             if acct_status == AccountStatus.PENDING_APPROVAL.value
-            else "Account created directly in Firebase Auth & Cloud Firestore. The user can now sign in with the assigned email and password."
+            else "Account created successfully. The user can now sign in with the assigned email and password."
         ),
     }
 
@@ -301,79 +296,48 @@ def review_resource_manager(
     return {"user": updated}
 
 
-@router.post("/users/{uid}/password-reset-link")
-def create_password_reset_link(
-    uid: str,
-    actor: dict = Depends(require_roles(UserRole.MAIN_ADMIN.value)),
-) -> dict:
-    """Main Admin only: generate a secure Firebase password-reset link (never exposes plaintext passwords)."""
-    target = repo.get_document("users", uid)
-    if not target:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="User not found.")
-
-    email_norm = (target.get("email") or "").strip().lower()
-    if not email_norm:
-        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Target account has no email address.")
-
-    reset_link: str | None = None
-    if is_firebase_configured():
-        reset_link = generate_setup_link(email_norm)
-        if not reset_link:
-            raise HTTPException(
-                status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-                detail="Could not generate password reset link from Firebase Auth.",
-            )
-    else:
-        reset_link = f"demo-reset://password-reset/{uid}"
-
-    write_audit_log(
-        actor=actor,
-        action="password_reset_link_generated",
-        target_type="user",
-        target_id=uid,
-        department_id=target.get("departmentId"),
-        details=f"Main Admin generated password reset link for {email_norm}.",
-    )
-    return {
-        "uid": uid,
-        "email": email_norm,
-        "resetLink": reset_link,
-        "note": "Firebase Authentication stores encrypted password hashes only; plaintext passwords cannot be viewed.",
-    }
-
-
 @router.patch("/users/{uid}")
 def update_user_account(
     uid: str,
     payload: UpdateUserRequest,
-    actor: dict = Depends(require_roles(UserRole.RESOURCE_MANAGER.value)),
+    actor: dict = Depends(
+        require_roles(UserRole.MAIN_ADMIN.value, UserRole.RESOURCE_MANAGER.value)
+    ),
 ) -> dict:
-    """Strictly Resource Manager only: edit non-admin user details and optionally update password in Firebase Auth."""
+    """Main Admin & Resource Manager only: edit user details and optionally update password.
+    Resource Managers cannot view/edit Main Admin accounts or escalate privileges."""
     target = repo.get_document("users", uid)
     if not target:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="User not found.")
 
-    if target.get("role") == UserRole.MAIN_ADMIN.value:
-        raise HTTPException(
-            status_code=status.HTTP_403_FORBIDDEN,
-            detail="Resource Managers cannot modify Main Admin accounts.",
-        )
+    actor_role = actor["role"]
+    is_admin = actor_role == UserRole.MAIN_ADMIN.value
 
-    if payload.role == UserRole.MAIN_ADMIN.value:
-        raise HTTPException(
-            status_code=status.HTTP_403_FORBIDDEN,
-            detail="Resource Managers cannot assign the Main Admin role.",
-        )
-
-    if payload.role is not None and payload.role != target.get("role"):
-        # Prevent escalating non-RM users to Resource Manager or demoting an existing RM
-        if (
-            target.get("role") == UserRole.RESOURCE_MANAGER.value
-            or payload.role == UserRole.RESOURCE_MANAGER.value
-        ):
+    if not is_admin:
+        if target.get("role") == UserRole.MAIN_ADMIN.value:
             raise HTTPException(
                 status_code=status.HTTP_403_FORBIDDEN,
-                detail="Resource Managers may only switch roles between Department Manager and Medical Staff.",
+                detail="Resource Managers cannot modify Main Admin accounts.",
+            )
+        if payload.role == UserRole.MAIN_ADMIN.value:
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail="Resource Managers cannot assign the Main Admin role.",
+            )
+        if payload.role is not None and payload.role != target.get("role"):
+            if (
+                target.get("role") == UserRole.RESOURCE_MANAGER.value
+                or payload.role == UserRole.RESOURCE_MANAGER.value
+            ):
+                raise HTTPException(
+                    status_code=status.HTTP_403_FORBIDDEN,
+                    detail="Resource Managers may only switch roles between Department Manager and Medical Staff.",
+                )
+    else:
+        if uid == actor["uid"] and payload.role is not None and payload.role != UserRole.MAIN_ADMIN.value:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="You cannot remove the Main Admin role from your own active account.",
             )
 
     if uid == actor["uid"] and payload.accountStatus in (
@@ -413,7 +377,7 @@ def update_user_account(
             except Exception as exc:
                 raise HTTPException(
                     status_code=status.HTTP_400_BAD_REQUEST,
-                    detail=f"Failed to update password in Firebase Auth: {exc}",
+                    detail=f"Failed to update account password: {exc}",
                 ) from exc
         else:
             repo.set_demo_credential((target.get("email") or "").strip().lower(), payload.newPassword)
@@ -462,13 +426,14 @@ def update_user_account(
 
     safe_audit_fields = [k for k in patch.keys() if k not in ("passwordUpdatedAt", "passwordUpdatedBy")]
     if password_changed:
-        safe_audit_fields.append("password (updated in Firebase Auth)")
+        safe_audit_fields.append("password (updated)")
+    actor_label = "Main Admin" if is_admin else "Resource Manager"
     write_audit_log(
         actor=actor,
         action="user_updated",
         target_type="user",
         target_id=uid,
         department_id=updated.get("departmentId"),
-        details=f"Resource Manager updated {target.get('email')}: {', '.join(safe_audit_fields)}",
+        details=f"{actor_label} updated {target.get('email')}: {', '.join(safe_audit_fields)}",
     )
     return {"user": updated, "passwordUpdated": password_changed}

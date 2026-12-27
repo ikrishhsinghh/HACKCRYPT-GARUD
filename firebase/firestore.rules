@@ -75,9 +75,12 @@ service cloud.firestore {
       allow update: if !('password' in request.resource.data)
         && !('initialPassword' in request.resource.data)
         && !('newPassword' in request.resource.data)
-        && isResourceManager()
-        && resource.data.get('role', '').lower().trim() != 'main_admin'
-        && request.resource.data.get('role', '').lower().trim() != 'main_admin';
+        && (
+          isMainAdmin() ||
+          (isResourceManager()
+            && resource.data.get('role', '').lower().trim() != 'main_admin'
+            && request.resource.data.get('role', '').lower().trim() != 'main_admin')
+        );
       allow delete: if false;
     }
 

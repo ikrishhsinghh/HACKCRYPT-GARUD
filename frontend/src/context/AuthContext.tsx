@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useEffect, useRef, useState, useCallback } from 'react';
 import { onAuthStateChanged } from 'firebase/auth';
-import { auth, firebaseSignIn, firebaseSignOut, firebaseResetPassword } from '../lib/firebase';
+import { auth, firebaseSignIn, firebaseSignOut } from '../lib/firebase';
 import { api, ApiError } from '../services/api';
 import { fetchMyFirestoreProfile } from '../services/firestoreUsers';
 import type { HealthStatus, UserProfile } from '../types';
@@ -13,7 +13,6 @@ interface AuthContextValue {
   usingDirectFirebase: boolean;
   login: (email: string, password: string, rememberMe: boolean) => Promise<void>;
   logout: () => Promise<void>;
-  requestPasswordReset: (email: string) => Promise<string>;
   refreshProfile: () => Promise<void>;
 }
 
@@ -153,17 +152,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setUser(null);
   };
 
-  const requestPasswordReset = async (email: string): Promise<string> => {
-    const cleanEmail = email.trim().toLowerCase();
-    if (!cleanEmail) throw new Error('Enter your official hospital email address first.');
-    try {
-      await firebaseResetPassword(cleanEmail);
-    } catch {
-      // Do not reveal whether arbitrary emails exist
-    }
-    return 'If this official email is registered, a password reset link has been sent.';
-  };
-
   const usingDirectFirebase = !health?.firebaseAdminConfigured;
 
   return (
@@ -176,7 +164,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         usingDirectFirebase,
         login,
         logout,
-        requestPasswordReset,
         refreshProfile,
       }}
     >

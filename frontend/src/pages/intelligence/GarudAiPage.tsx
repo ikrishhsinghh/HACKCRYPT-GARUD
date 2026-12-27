@@ -172,7 +172,7 @@ export const GarudAiPage: React.FC = () => {
         : await answerClientOperationalQuery(user, trimmed, priorHistory);
 
       const cleanedAnswer = cleanAiText(res.answer);
-      const metaLabel = res.liveGemini ? `GARUD AI · ${res.modelUsed}` : res.modelUsed;
+      const metaLabel = res.liveGemini ? 'GARUD AI' : 'Operational Summary';
       const savedBotMsg = await saveAiChatMessage(user, {
         role: 'assistant',
         text: cleanedAnswer,
@@ -237,7 +237,7 @@ export const GarudAiPage: React.FC = () => {
       } else {
         const res = await answerClientOperationalQuery(user, reportConfig.prompt);
         const cleaned = cleanAiText(res.answer);
-        const modelLabel = res.liveGemini ? `GARUD AI · ${res.modelUsed}` : res.modelUsed;
+        const modelLabel = res.liveGemini ? 'GARUD AI' : 'Operational Summary';
         const saved = await saveClientAiReport(user, reportConfig.id, cleaned, modelLabel);
         setReports((prev) => [saved, ...prev.filter((r) => r.id !== saved.id)]);
         setSelectedReport(saved);
