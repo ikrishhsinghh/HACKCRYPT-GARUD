@@ -149,11 +149,15 @@ export function getQuickJumpForRole(role: UserRole): QuickJumpItem[] {
 export function resolveActiveNavItem(role: UserRole, pathname: string): NavItem | undefined {
   const nav = getNavForRole(role);
   return nav.find(
-    (item) => item.path === pathname || (item.matchPaths && item.matchPaths.includes(pathname))
+    (item) =>
+      item.path === pathname ||
+      (item.matchPaths &&
+        item.matchPaths.some((m) => m === pathname || pathname.startsWith(`${m}/`)))
   );
 }
 
 export function resolveSubLabel(role: UserRole, pathname: string): string | null {
+  if (/^\/users\/[^/]+\/edit$/.test(pathname)) return 'Edit User';
   const hit = getQuickJumpForRole(role).find((item) => item.path === pathname);
   return hit ? hit.label : null;
 }

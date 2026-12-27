@@ -14,6 +14,7 @@ import { GarudAiPage } from './pages/intelligence/GarudAiPage';
 import { AlertsPage } from './pages/admin/AlertsPage';
 import { ReportsPage } from './pages/admin/ReportsPage';
 import { ProfilePage } from './pages/ProfilePage';
+import { EditUserPage } from './pages/admin/EditUserPage';
 import { LoadingState, ErrorState } from './components/ui/Primitives';
 import type { UserRole } from './types';
 
@@ -106,6 +107,10 @@ const AppRoutes: React.FC = () => {
       <Route
         path="/users"
         element={<ProtectedRoute allowedRoles={['main_admin', 'resource_manager']}><AdministrationHubPage activeTab="users" /></ProtectedRoute>}
+      />
+      <Route
+        path="/users/:uid/edit"
+        element={<ProtectedRoute allowedRoles={['main_admin', 'resource_manager']}><EditUserPage /></ProtectedRoute>}
       />
       <Route
         path="/audit-logs"
