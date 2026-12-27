@@ -379,6 +379,18 @@
   }
 }
 
+@keyframes msDrawerRightIn {
+  from {
+    opacity: 0;
+    transform: translateX(48px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
 @keyframes msBackdropIn {
   from {
     opacity: 0;
@@ -723,6 +735,10 @@
 
 .ms-drawer-in {
   animation: msDrawerIn 240ms var(--ms-ease-expo) both;
+}
+
+.ms-drawer-right-in {
+  animation: msDrawerRightIn 260ms var(--ms-ease-expo) both;
 }
 
 .ms-backdrop-in {

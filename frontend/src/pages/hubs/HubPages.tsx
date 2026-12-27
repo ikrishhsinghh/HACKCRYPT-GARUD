@@ -223,8 +223,48 @@ export const AdministrationHubPage: React.FC<{ activeTab: AdministrationTab }> =
   const resolvedTab =
     (activeTab === 'audit' || activeTab === 'settings') && !isMainAdmin ? 'users' : activeTab;
 
+  const headingByTab: Record<AdministrationTab, { title: string; subtitle: string; index: string }> = {
+    users: {
+      index: 'Access Directory',
+      title: 'User Management',
+      subtitle: isMainAdmin
+        ? 'Provision accounts, monitor encrypted credential status, and manage roles across the hospital.'
+        : 'Create and manage Department Manager, Medical Staff, and non-admin access across departments.',
+    },
+    audit: {
+      index: 'Governance Ledger',
+      title: 'Audit Logs',
+      subtitle: 'Immutable trail of account provisioning, credential updates, approvals, and system changes.',
+    },
+    settings: {
+      index: 'Hospital Configuration',
+      title: 'System Settings',
+      subtitle: 'Set occupancy warning limits, supply buffers, and default operational forecasting windows.',
+    },
+  };
+  const currentMeta = headingByTab[resolvedTab];
+
   return (
-    <div>
+    <div className="space-y-6">
+      {/* Editorial Administration Masthead */}
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#10243A] pb-5">
+        <div className="min-w-0">
+          <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#5C6B77]">
+            Administration · {currentMeta.index}
+          </p>
+          <h2 className="font-display mt-1.5 text-[26px] sm:text-[30px] font-bold leading-[1.1] tracking-[-0.03em] text-[#10243A]">
+            {currentMeta.title}
+          </h2>
+          <p className="mt-1.5 max-w-2xl text-[13px] text-[#5C6B77] leading-relaxed">
+            {currentMeta.subtitle}
+          </p>
+        </div>
+        <span className="inline-flex items-center gap-2 rounded-[3px] border border-[#C5CCC6] bg-white px-3 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-[#10243A]">
+          <span className={`h-1.5 w-1.5 rounded-full ${isMainAdmin ? 'bg-[#10243A]' : 'bg-[#168C83]'}`} />
+          {isMainAdmin ? 'Full Administrative Access' : 'Resource Manager Scope'}
+        </span>
+      </div>
+
       <HubTabs tabs={tabs} activeId={resolvedTab} ariaLabel="Administration views" />
       <div key={resolvedTab} className="ms-page-enter">
         {resolvedTab === 'users' && <UsersPage />}
