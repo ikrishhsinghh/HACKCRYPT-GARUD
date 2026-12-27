@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from contextlib import asynccontextmanager
+from datetime import datetime, timedelta, timezone
 import logging
 
 from fastapi import FastAPI, Request
@@ -47,6 +48,41 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+def _next_quota_reset_message() -> str:
+    """Compute the next daily quota reset (midnight Pacific Time) and format in IST + PT."""
+    now_utc = datetime.now(timezone.utc)
+    try:
+        from zoneinfo import ZoneInfo
+
+        pt_tz = ZoneInfo("America/Los_Angeles")
+        ist_tz = ZoneInfo("Asia/Kolkata")
+        now_pt = now_utc.astimezone(pt_tz)
+        next_midnight_pt = datetime(
+            now_pt.year, now_pt.month, now_pt.day, tzinfo=pt_tz
+        ) + timedelta(days=1)
+        reset_ist = next_midnight_pt.astimezone(ist_tz)
+    except Exception:
+        # Fallback if OS tzdata is unavailable (PST = UTC-8, IST = UTC+5:30)
+        pt_tz = timezone(timedelta(hours=-8))
+        ist_tz = timezone(timedelta(hours=5, minutes=30))
+        now_pt = now_utc.astimezone(pt_tz)
+        next_midnight_pt = datetime(
+            now_pt.year, now_pt.month, now_pt.day, tzinfo=pt_tz
+        ) + timedelta(days=1)
+        reset_ist = next_midnight_pt.astimezone(ist_tz)
+
+    remaining_mins = max(1, int((next_midnight_pt.astimezone(timezone.utc) - now_utc).total_seconds() // 60))
+    hours, mins = divmod(remaining_mins, 60)
+    countdown = f"{hours}h {mins}m" if hours > 0 else f"{mins}m"
+    ist_str = reset_ist.strftime("%I:%M %p IST (%d %b %Y)").lstrip("0")
+    pt_str = next_midnight_pt.strftime("%I:%M %p PT").lstrip("0")
+    return (
+        f"Firebase daily read limit reached (free tier quota exceeded). "
+        f"Access will reset automatically at {ist_str} / {pt_str} (in about {countdown}). "
+        f"To restore access immediately, upgrade the project plan in Usage & Billing."
+    )
+
+
 # Register error-catching middleware BEFORE CORSMiddleware so Starlette wraps CORSMiddleware
 # around it and ALWAYS attaches Access-Control-Allow-Origin headers to 500/503 JSON responses.
 @app.middleware("http")
@@ -60,9 +96,7 @@ async def catch_unhandled_exceptions(request: Request, call_next):
             logger.warning("Database quota exhausted on %s %s: %s", request.method, request.url.path, err_text)
             return JSONResponse(
                 status_code=503,
-                content={
-                    "detail": "The database has temporarily reached its daily read limit. Please try again shortly or upgrade the database plan."
-                },
+                content={"detail": _next_quota_reset_message()},
             )
         logger.exception("Unhandled error on %s %s", request.method, request.url.path)
         return JSONResponse(
