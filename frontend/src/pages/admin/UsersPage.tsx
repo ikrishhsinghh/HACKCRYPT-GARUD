@@ -1,21 +1,14 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
-  Building2,
   Check,
   CheckCircle2,
   Eye,
   EyeOff,
-  KeyRound,
   Loader2,
-  Lock,
   Pencil,
   RefreshCw,
   Search,
-  Shield,
-  ShieldCheck,
-  UserCheck,
   UserPlus,
-  Users,
   X,
 } from 'lucide-react';
 import { api } from '../../services/api';
@@ -40,7 +33,6 @@ import {
   ErrorState,
   LedgerStrip,
   LoadingState,
-  StatusBadge,
 } from '../../components/ui/Primitives';
 
 /* ---------- Helpers ---------- */
@@ -51,80 +43,43 @@ function getInitials(name: string): string {
   return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
 }
 
-function getRoleStyle(role: UserRole): {
-  avatarBg: string;
-  avatarText: string;
-  badge: string;
-  shortLabel: string;
-} {
-  switch (role) {
-    case 'main_admin':
-      return {
-        avatarBg: 'bg-[#10243A]',
-        avatarText: 'text-white',
-        badge: 'border-[#10243A]/20 bg-[#10243A]/8 text-[#10243A]',
-        shortLabel: 'Main Admin',
-      };
-    case 'resource_manager':
-      return {
-        avatarBg: 'bg-[#168C83]',
-        avatarText: 'text-white',
-        badge: 'border-[#168C83]/25 bg-[#E7F4F2] text-[#0F635D]',
-        shortLabel: 'Resource Mgr',
-      };
-    case 'department_manager':
-      return {
-        avatarBg: 'bg-[#176B87]',
-        avatarText: 'text-white',
-        badge: 'border-[#176B87]/25 bg-[#E8F2F6] text-[#125268]',
-        shortLabel: 'Dept. Mgr',
-      };
-    default:
-      return {
-        avatarBg: 'bg-[#5C6B77]',
-        avatarText: 'text-white',
-        badge: 'border-[#C5CCC6] bg-[#F2F3EE] text-[#3F4D57]',
-        shortLabel: 'Medical Staff',
-      };
-  }
-}
-
-function getPasswordStrength(pw: string): { score: number; label: string; color: string } {
-  if (!pw) return { score: 0, label: '', color: 'bg-[#E2E5DF]' };
+function getPasswordStrength(pw: string): { score: number; label: string } {
+  if (!pw) return { score: 0, label: '' };
   let score = 0;
   if (pw.length >= 8) score++;
   if (pw.length >= 12) score++;
   if (/[A-Z]/.test(pw) && /[a-z]/.test(pw)) score++;
   if (/\d/.test(pw) || /[^A-Za-z0-9]/.test(pw)) score++;
-  if (score <= 1) return { score: 1, label: 'Weak', color: 'bg-[#B44141]' };
-  if (score === 2) return { score: 2, label: 'Fair', color: 'bg-[#C98924]' };
-  if (score === 3) return { score: 3, label: 'Good', color: 'bg-[#176B87]' };
-  return { score: 4, label: 'Strong', color: 'bg-[#168C83]' };
+  if (score <= 1) return { score: 1, label: 'Weak' };
+  if (score === 2) return { score: 2, label: 'Fair' };
+  if (score === 3) return { score: 3, label: 'Good' };
+  return { score: 4, label: 'Strong' };
 }
 
-const ROLE_DESCRIPTIONS: Record<UserRole, string> = {
-  main_admin: 'Hospital-wide governance, approvals, audit logs & all accounts',
-  resource_manager: 'Workforce, inventory, forecasts & non-admin accounts',
-  department_manager: 'Full visibility locked to one assigned department',
-  medical_staff: 'Daily beds, admissions, equipment & shifts in unit',
-};
+function getStatusDot(status: AccountStatus): { dot: string; label: string } {
+  if (status === 'active') return { dot: 'bg-[#168C83]', label: 'Active' };
+  if (status === 'pending_approval') return { dot: 'bg-[#C98924]', label: 'Pending' };
+  if (status === 'suspended') return { dot: 'bg-[#C98924]', label: 'Suspended' };
+  if (status === 'deactivated') return { dot: 'bg-[#788794]', label: 'Inactive' };
+  return { dot: 'bg-[#A93636]', label: 'Rejected' };
+}
 
-const PasswordStrengthBar: React.FC<{ password: string }> = ({ password }) => {
+const PasswordStrengthLine: React.FC<{ password: string }> = ({ password }) => {
   if (!password) return null;
-  const { score, label, color } = getPasswordStrength(password);
+  const { score, label } = getPasswordStrength(password);
   return (
-    <div className="mt-2 flex items-center gap-2">
+    <div className="mt-1.5 flex items-center gap-2">
       <div className="flex flex-1 gap-1">
         {[1, 2, 3, 4].map((step) => (
           <div
             key={step}
-            className={`h-1 flex-1 rounded-full transition-colors duration-200 ${
-              step <= score ? color : 'bg-[#E2E5DF]'
+            className={`h-[3px] flex-1 rounded-full transition-colors duration-200 ${
+              step <= score ? 'bg-[#10243A]' : 'bg-[#E2E5DF]'
             }`}
           />
         ))}
       </div>
-      <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-[#5C6B77]">
+      <span className="font-mono text-[10px] uppercase tracking-[0.06em] text-[#5C6B77]">
         {label}
       </span>
     </div>
@@ -160,7 +115,7 @@ export const UsersPage: React.FC = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
-  // Slide-over Edit User & Password Card
+  // Clean centered Edit User & Password modal
   const [editingUser, setEditingUser] = useState<UserProfile | null>(null);
   const [editName, setEditName] = useState('');
   const [editDesignation, setEditDesignation] = useState('');
@@ -195,7 +150,6 @@ export const UsersPage: React.FC = () => {
     load();
   }, [actor?.uid, backendReady]);
 
-  // Lock background scroll and support Escape key while Edit Card is open
   useEffect(() => {
     if (!editingUser) return;
     const prevOverflow = document.body.style.overflow;
@@ -213,15 +167,13 @@ export const UsersPage: React.FC = () => {
   const stats = useMemo(() => {
     const total = users.length;
     const active = users.filter((u) => u.accountStatus === 'active').length;
-    const suspended = users.filter((u) => u.accountStatus !== 'active').length;
+    const inactive = total - active;
     const deptScoped = users.filter(
       (u) => u.role === 'department_manager' || u.role === 'medical_staff'
     ).length;
-    const managers = users.filter(
-      (u) => u.role === 'main_admin' || u.role === 'resource_manager'
-    ).length;
-    const updatedPasswords = users.filter((u) => Boolean(u.passwordUpdatedAt)).length;
-    return { total, active, suspended, deptScoped, managers, updatedPasswords };
+    const managers = total - deptScoped;
+    const rotated = users.filter((u) => Boolean(u.passwordUpdatedAt)).length;
+    return { total, active, inactive, deptScoped, managers, rotated };
   }, [users]);
 
   const createAccount = async (e: React.FormEvent) => {
@@ -263,7 +215,7 @@ export const UsersPage: React.FC = () => {
           initialPassword,
         });
         setMessage(
-          `Created ${ROLE_DISPLAY_NAMES[created.role]} account for ${created.email}. They can now sign in with the assigned password.`
+          `Created ${ROLE_DISPLAY_NAMES[created.role]} account for ${created.email}.`
         );
       }
       setName('');
@@ -360,7 +312,7 @@ export const UsersPage: React.FC = () => {
         );
         setMessage(
           res.passwordUpdated
-            ? `Updated ${res.user.email} details and changed password (previous sessions signed out).`
+            ? `Updated ${res.user.email} and changed password.`
             : `Updated account details for ${res.user.email}.`
         );
       } else {
@@ -410,23 +362,31 @@ export const UsersPage: React.FC = () => {
     { value: 'medical_staff', label: 'Medical Staff' },
   ];
 
-  const editRoleOptions: UserRole[] = isMainAdmin
-    ? ['main_admin', 'resource_manager', 'department_manager', 'medical_staff']
-    : ['department_manager', 'medical_staff'];
+  const editRoleSelectOptions = isMainAdmin
+    ? [
+        { value: 'main_admin', label: 'Main Admin' },
+        { value: 'resource_manager', label: 'Resource Manager' },
+        { value: 'department_manager', label: 'Department Manager' },
+        { value: 'medical_staff', label: 'Medical Staff' },
+      ]
+    : [
+        { value: 'department_manager', label: 'Department Manager' },
+        { value: 'medical_staff', label: 'Medical Staff' },
+      ];
 
   const roleTabs = [
     { value: '', label: 'All' },
     ...(isMainAdmin ? [{ value: 'main_admin', label: 'Admins' }] : []),
     { value: 'resource_manager', label: 'Resource Mgrs' },
     { value: 'department_manager', label: 'Dept. Mgrs' },
-    { value: 'medical_staff', label: 'Medical Staff' },
+    { value: 'medical_staff', label: 'Staff' },
   ];
 
   const formatDate = (iso?: string | null) => {
     if (!iso) return 'Initial setup';
     const dt = new Date(iso);
     if (Number.isNaN(dt.getTime())) return 'Initial setup';
-    return dt.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+    return dt.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
   };
 
   const editIsSelf = editingUser?.uid === actor?.uid;
@@ -435,15 +395,16 @@ export const UsersPage: React.FC = () => {
       ? Boolean(editIsSelf)
       : editingUser.role === 'resource_manager' || editingUser.role === 'main_admin'
     : true;
-  const editStyle = editingUser ? getRoleStyle(editRole) : getRoleStyle('medical_staff');
+  const editNeedsDept = editRole === 'department_manager' || editRole === 'medical_staff';
   const createPasswordsMatch =
     confirmPassword.length > 0 && initialPassword === confirmPassword;
   const editPasswordsMatch =
     editConfirmPassword.length > 0 && editPassword === editConfirmPassword;
+  const wantsPasswordEdit = editPassword.length > 0 || editConfirmPassword.length > 0;
 
   return (
     <div className="space-y-6">
-      {/* Executive KPI Ledger Strip */}
+      {/* Calm Monochrome Ledger Strip */}
       <LedgerStrip
         items={[
           {
@@ -451,43 +412,36 @@ export const UsersPage: React.FC = () => {
             label: 'Total Accounts',
             value: stats.total,
             subtext: `${stats.managers} leadership · ${stats.deptScoped} unit-scoped`,
-            tone: 'default',
           },
           {
             index: '02',
             label: 'Active Access',
             value: stats.active,
-            subtext:
-              stats.suspended > 0
-                ? `${stats.suspended} suspended or inactive`
-                : 'All visible accounts active',
-            tone: 'success',
+            subtext: stats.inactive > 0 ? `${stats.inactive} inactive` : 'All accounts active',
           },
           {
             index: '03',
-            label: 'Unit-Scoped Staff',
+            label: 'Unit-Scoped',
             value: stats.deptScoped,
-            subtext: 'Strictly isolated to assigned department',
-            tone: 'teal',
+            subtext: 'Locked to assigned department',
           },
           {
             index: '04',
-            label: 'Credential Security',
+            label: 'Credentials',
             value: 'Encrypted',
             subtext:
-              stats.updatedPasswords > 0
-                ? `${stats.updatedPasswords} rotated password(s)`
+              stats.rotated > 0
+                ? `${stats.rotated} password update(s)`
                 : 'One-way protected hashes',
-            tone: 'blue',
           },
         ]}
       />
 
-      {/* Feedback Banners */}
+      {/* Quiet Feedback Bar */}
       {message && (
         <div
           role="status"
-          className="ms-panel-in flex items-center justify-between gap-3 rounded-[6px] border border-[#B8DDD3] border-l-[3px] border-l-[#168C83] bg-white px-4 py-3 text-[12.5px] font-medium text-[#115E59]"
+          className="ms-panel-in flex items-center justify-between gap-3 border-b border-[#D9DDD6] bg-white px-4 py-2.5 text-[12.5px] font-medium text-[#10243A]"
         >
           <span className="inline-flex items-center gap-2">
             <CheckCircle2 className="h-4 w-4 shrink-0 text-[#168C83]" />
@@ -496,32 +450,30 @@ export const UsersPage: React.FC = () => {
           <button
             type="button"
             onClick={() => setMessage(null)}
-            className="rounded p-1 text-[#5C6B77] hover:bg-[#F2F3EE]"
-            aria-label="Dismiss notification"
+            className="rounded p-1 text-[#788794] hover:text-[#10243A]"
+            aria-label="Dismiss message"
           >
             <X className="h-3.5 w-3.5" />
           </button>
         </div>
       )}
-      {error && (
-        <ErrorState message={error} onRetry={load} />
-      )}
+      {error && <ErrorState message={error} onRetry={load} />}
 
-      {/* Action Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-[6px] border border-[#D9DDD6] bg-white p-3.5">
-        <div className="flex flex-wrap items-center gap-2.5 flex-1 min-w-[260px]">
-          <div className="relative flex-1 min-w-[220px] max-w-sm">
-            <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#788794]" />
+      {/* Clean Minimal Toolbar */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-3 flex-1 min-w-[260px]">
+          <div className="relative flex-1 min-w-[220px] max-w-xs">
+            <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#788794]" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search name, email, unit, or title..."
-              className="w-full h-9 pl-9 pr-3 text-[12.5px]"
+              placeholder="Search accounts..."
+              className="w-full h-9 pl-9 pr-3 text-[12.5px] bg-white"
             />
           </div>
 
-          <div className="hidden lg:inline-flex items-center rounded-[4px] border border-[#D9DDD6] bg-[#F5F5F0] p-0.5">
+          <div className="hidden lg:inline-flex items-center gap-1 border-l border-[#D9DDD6] pl-3">
             {roleTabs.map((t) => {
               const active = roleFilter === t.value;
               return (
@@ -529,10 +481,10 @@ export const UsersPage: React.FC = () => {
                   key={t.value || 'all'}
                   type="button"
                   onClick={() => setRoleFilter(t.value)}
-                  className={`rounded-[3px] px-2.5 py-1 text-[11.5px] font-semibold transition-colors ${
+                  className={`px-2.5 py-1.5 text-[12px] transition-colors rounded-[4px] ${
                     active
-                      ? 'bg-[#10243A] text-white'
-                      : 'text-[#5C6B77] hover:text-[#10243A]'
+                      ? 'font-semibold text-[#10243A] bg-[#E8EAE4]'
+                      : 'font-medium text-[#5C6B77] hover:text-[#10243A]'
                   }`}
                 >
                   {t.label}
@@ -549,7 +501,7 @@ export const UsersPage: React.FC = () => {
               { value: '', label: 'All Statuses' },
               { value: 'active', label: 'Active' },
               { value: 'suspended', label: 'Suspended' },
-              { value: 'deactivated', label: 'Deactivated' },
+              { value: 'deactivated', label: 'Inactive' },
             ]}
             className="w-36"
           />
@@ -559,7 +511,7 @@ export const UsersPage: React.FC = () => {
           <button
             type="button"
             onClick={load}
-            className="inline-flex h-9 items-center gap-1.5 rounded-[5px] border border-[#C5CCC6] bg-white px-3 text-[12px] font-semibold text-[#10243A] hover:bg-[#F5F5F0]"
+            className="inline-flex h-9 items-center gap-1.5 rounded-[5px] border border-[#C5CCC6] bg-white px-3 text-[12px] font-medium text-[#10243A] hover:bg-[#F5F5F0]"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
             <span className="hidden sm:inline">Refresh</span>
@@ -567,241 +519,202 @@ export const UsersPage: React.FC = () => {
           <button
             type="button"
             onClick={() => setShowCreatePanel((v) => !v)}
-            className={`inline-flex h-9 items-center gap-1.5 rounded-[5px] px-4 text-[12px] font-semibold transition-colors ${
-              showCreatePanel
-                ? 'border border-[#10243A] bg-white text-[#10243A] hover:bg-[#F5F5F0]'
-                : 'bg-[#10243A] text-white hover:bg-[#176B87]'
-            }`}
+            className="inline-flex h-9 items-center gap-1.5 rounded-[5px] bg-[#10243A] px-4 text-[12px] font-semibold text-white hover:bg-[#1E3A56]"
           >
             {showCreatePanel ? <X className="h-3.5 w-3.5" /> : <UserPlus className="h-3.5 w-3.5" />}
-            <span>{showCreatePanel ? 'Close Form' : 'New Account'}</span>
+            <span>{showCreatePanel ? 'Close' : 'New Account'}</span>
           </button>
         </div>
       </div>
 
-      {/* Collapsible Provisioning Card */}
+      {/* Flat Clean Provisioning Panel */}
       {showCreatePanel && (
         <form
           onSubmit={createAccount}
-          className="ms-panel-in overflow-hidden rounded-[8px] border border-[#10243A]/20 bg-white"
+          className="ms-panel-in rounded-[6px] border border-[#C5CCC6] bg-white p-6 space-y-5"
         >
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#D9DDD6] bg-[#10243A] px-6 py-4 text-white">
-            <div className="flex items-center gap-3">
-              <div className="flex h-9 w-9 items-center justify-center rounded-[5px] bg-[#168C83]">
-                <UserPlus className="h-4 w-4 text-white" />
-              </div>
-              <div>
-                <h3 className="text-[14px] font-bold tracking-[-0.01em]">
-                  {isMainAdmin ? 'Provision Hospital Account' : 'Provision Staff Account'}
-                </h3>
-                <p className="text-[11.5px] text-white/70">
-                  Assign role scope, department isolation, and an encrypted initial password.
-                </p>
-              </div>
+          <div className="flex items-center justify-between border-b border-[#ECEEE8] pb-3.5">
+            <div>
+              <h3 className="text-[14px] font-bold text-[#10243A]">
+                {isMainAdmin ? 'Create New Account' : 'Create Staff Account'}
+              </h3>
+              <p className="text-[11.5px] text-[#5C6B77] mt-0.5">
+                Assign role, department scope, and initial encrypted password.
+              </p>
             </div>
-            <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#9EDAD6]">
-              Private Onboarding
-            </span>
+            <button
+              type="button"
+              onClick={() => setShowCreatePanel(false)}
+              className="rounded p-1 text-[#788794] hover:text-[#10243A]"
+              aria-label="Close create account form"
+            >
+              <X className="h-4 w-4" />
+            </button>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 p-6">
-            {/* Left: Identity & Role */}
-            <div className="lg:col-span-7 space-y-4">
-              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#5C6B77]">
-                01 · Identity &amp; Role Scope
-              </p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-[11px] font-semibold text-[#10243A] mb-1.5">
-                    Full Name
-                  </label>
-                  <input
-                    required
-                    type="text"
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    className="w-full h-10 px-3.5 text-[13px]"
-                    placeholder="Dr. Jane Smith"
-                  />
-                </div>
-                <div>
-                  <label className="block text-[11px] font-semibold text-[#10243A] mb-1.5">
-                    Official Email
-                  </label>
-                  <input
-                    required
-                    type="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    className="w-full h-10 px-3.5 text-[13px]"
-                    placeholder="name@blountmemorial.org"
-                  />
-                </div>
-                <div>
-                  <label className="block text-[11px] font-semibold text-[#10243A] mb-1.5">
-                    Designation
-                  </label>
-                  <input
-                    required
-                    type="text"
-                    value={designation}
-                    onChange={(e) => setDesignation(e.target.value)}
-                    className="w-full h-10 px-3.5 text-[13px]"
-                    placeholder={isMainAdmin ? 'Director of Operations' : 'Charge Nurse'}
-                  />
-                </div>
-                <div>
-                  <label className="block text-[11px] font-semibold text-[#10243A] mb-1.5">
-                    Assign Role
-                  </label>
-                  <CustomSelect
-                    value={role}
-                    onChange={(v) => setRole(v as UserRole)}
-                    options={roleCreateOptions}
-                  />
-                </div>
-                {(role === 'department_manager' || role === 'medical_staff') && (
-                  <div className="sm:col-span-2">
-                    <label className="block text-[11px] font-semibold text-[#10243A] mb-1.5">
-                      Assigned Department
-                    </label>
-                    <CustomSelect
-                      value={departmentId}
-                      onChange={(v) => setDepartmentId(v as DepartmentId)}
-                      options={ALL_DEPARTMENTS.map((d) => ({ value: d.id, label: d.name }))}
-                    />
-                  </div>
-                )}
-              </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div>
+              <label className="block text-[11px] font-semibold text-[#3F4D57] mb-1.5">
+                Full Name
+              </label>
+              <input
+                required
+                type="text"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                className="w-full h-10 px-3 text-[13px]"
+                placeholder="Dr. Jane Smith"
+              />
             </div>
-
-            {/* Right: Initial Credentials */}
-            <div className="lg:col-span-5 flex flex-col justify-between rounded-[6px] border border-[#D9DDD6] bg-[#F5F5F0]/75 p-5 space-y-4">
-              <div className="space-y-4">
-                <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#5C6B77]">
-                  02 · Initial Credentials
-                </p>
-                <div>
-                  <label className="block text-[11px] font-semibold text-[#10243A] mb-1.5">
-                    Set Login Password
-                  </label>
-                  <div className="relative">
-                    <input
-                      required
-                      minLength={8}
-                      type={showPassword ? 'text' : 'password'}
-                      value={initialPassword}
-                      onChange={(e) => setInitialPassword(e.target.value)}
-                      className="w-full h-10 px-3.5 pr-10 text-[13px] bg-white"
-                      placeholder="Minimum 8 characters"
-                    />
-                    <button
-                      type="button"
-                      aria-label={showPassword ? 'Hide password' : 'Show password'}
-                      onClick={() => setShowPassword((v) => !v)}
-                      className="absolute right-2 top-1/2 -translate-y-1/2 flex h-7 w-7 items-center justify-center rounded text-[#5C6B77] hover:bg-[#F2F3EE]"
-                    >
-                      {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-                    </button>
-                  </div>
-                  <PasswordStrengthBar password={initialPassword} />
-                </div>
-                <div>
-                  <label className="block text-[11px] font-semibold text-[#10243A] mb-1.5">
-                    Confirm Password
-                  </label>
-                  <input
-                    required
-                    minLength={8}
-                    type={showPassword ? 'text' : 'password'}
-                    value={confirmPassword}
-                    onChange={(e) => setConfirmPassword(e.target.value)}
-                    className="w-full h-10 px-3.5 text-[13px] bg-white"
-                    placeholder="Re-enter password"
-                  />
-                  {confirmPassword.length > 0 && (
-                    <p
-                      className={`mt-1.5 inline-flex items-center gap-1 text-[11px] font-medium ${
-                        createPasswordsMatch ? 'text-[#168C83]' : 'text-[#A93636]'
-                      }`}
-                    >
-                      {createPasswordsMatch ? (
-                        <>
-                          <Check className="h-3.5 w-3.5" />
-                          Passwords match
-                        </>
-                      ) : (
-                        'Passwords do not match'
-                      )}
-                    </p>
-                  )}
-                </div>
+            <div>
+              <label className="block text-[11px] font-semibold text-[#3F4D57] mb-1.5">
+                Official Email
+              </label>
+              <input
+                required
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="w-full h-10 px-3 text-[13px]"
+                placeholder="name@blountmemorial.org"
+              />
+            </div>
+            <div>
+              <label className="block text-[11px] font-semibold text-[#3F4D57] mb-1.5">
+                Designation
+              </label>
+              <input
+                required
+                type="text"
+                value={designation}
+                onChange={(e) => setDesignation(e.target.value)}
+                className="w-full h-10 px-3 text-[13px]"
+                placeholder={isMainAdmin ? 'Operations Lead' : 'Charge Nurse'}
+              />
+            </div>
+            <div>
+              <label className="block text-[11px] font-semibold text-[#3F4D57] mb-1.5">
+                Role
+              </label>
+              <CustomSelect
+                value={role}
+                onChange={(v) => setRole(v as UserRole)}
+                options={roleCreateOptions}
+              />
+            </div>
+            {(role === 'department_manager' || role === 'medical_staff') && (
+              <div>
+                <label className="block text-[11px] font-semibold text-[#3F4D57] mb-1.5">
+                  Department
+                </label>
+                <CustomSelect
+                  value={departmentId}
+                  onChange={(v) => setDepartmentId(v as DepartmentId)}
+                  options={ALL_DEPARTMENTS.map((d) => ({ value: d.id, label: d.name }))}
+                />
               </div>
-
-              <div className="flex items-center justify-end gap-2.5 pt-2 border-t border-[#D9DDD6]">
+            )}
+            <div>
+              <label className="block text-[11px] font-semibold text-[#3F4D57] mb-1.5">
+                Password
+              </label>
+              <div className="relative">
+                <input
+                  required
+                  minLength={8}
+                  type={showPassword ? 'text' : 'password'}
+                  value={initialPassword}
+                  onChange={(e) => setInitialPassword(e.target.value)}
+                  className="w-full h-10 px-3 pr-9 text-[13px]"
+                  placeholder="Min. 8 characters"
+                />
                 <button
                   type="button"
-                  onClick={() => setShowCreatePanel(false)}
-                  className="h-10 rounded-[5px] border border-[#C5CCC6] bg-white px-4 text-[12px] font-semibold text-[#10243A] hover:bg-[#F5F5F0]"
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  onClick={() => setShowPassword((v) => !v)}
+                  className="absolute right-2 top-1/2 -translate-y-1/2 flex h-7 w-7 items-center justify-center rounded text-[#5C6B77] hover:text-[#10243A]"
                 >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  disabled={submitting}
-                  className="inline-flex h-10 items-center gap-2 rounded-[5px] bg-[#168C83] px-5 text-[12px] font-semibold text-white hover:bg-[#12736B] disabled:opacity-60"
-                >
-                  {submitting && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
-                  <span>{submitting ? 'Creating...' : 'Create Account'}</span>
+                  {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </button>
               </div>
+              <PasswordStrengthLine password={initialPassword} />
             </div>
+            <div>
+              <label className="block text-[11px] font-semibold text-[#3F4D57] mb-1.5">
+                Confirm Password
+              </label>
+              <input
+                required
+                minLength={8}
+                type={showPassword ? 'text' : 'password'}
+                value={confirmPassword}
+                onChange={(e) => setConfirmPassword(e.target.value)}
+                className="w-full h-10 px-3 text-[13px]"
+                placeholder="Re-enter password"
+              />
+              {confirmPassword.length > 0 && (
+                <p
+                  className={`mt-1.5 inline-flex items-center gap-1 text-[11px] ${
+                    createPasswordsMatch ? 'text-[#10243A]' : 'text-[#A93636]'
+                  }`}
+                >
+                  {createPasswordsMatch ? (
+                    <>
+                      <Check className="h-3 w-3" />
+                      Matches
+                    </>
+                  ) : (
+                    'Passwords do not match'
+                  )}
+                </p>
+              )}
+            </div>
+          </div>
+
+          <div className="flex items-center justify-end gap-2.5 border-t border-[#ECEEE8] pt-4">
+            <button
+              type="button"
+              onClick={() => setShowCreatePanel(false)}
+              className="h-9 rounded-[5px] border border-[#C5CCC6] bg-white px-4 text-[12px] font-medium text-[#10243A] hover:bg-[#F5F5F0]"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              disabled={submitting}
+              className="inline-flex h-9 items-center gap-2 rounded-[5px] bg-[#10243A] px-5 text-[12px] font-semibold text-white hover:bg-[#1E3A56] disabled:opacity-60"
+            >
+              {submitting && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
+              <span>{submitting ? 'Creating...' : 'Create Account'}</span>
+            </button>
           </div>
         </form>
       )}
 
-      {/* User Directory Surface */}
-      <div className="overflow-hidden rounded-[8px] border border-[#D9DDD6] bg-white">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#D9DDD6] px-5 py-3.5">
-          <div className="flex items-center gap-2.5">
-            <Users className="h-4 w-4 text-[#168C83]" />
-            <h3 className="text-[13.5px] font-bold text-[#10243A]">
-              Registered Accounts
-            </h3>
-            <span className="rounded-[3px] bg-[#F2F3EE] px-2 py-0.5 font-mono text-[10.5px] font-semibold text-[#3F4D57]">
-              {filteredUsers.length}
-            </span>
-          </div>
-          {isMainAdmin && (
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#5C6B77]">
-              <ShieldCheck className="h-3.5 w-3.5 text-[#176B87]" />
-              Passwords encrypted · Only Main Admin &amp; Resource Manager can edit
-            </span>
-          )}
-        </div>
-
+      {/* Clean Monochrome Account Table */}
+      <div className="overflow-hidden rounded-[6px] border border-[#D9DDD6] bg-white">
         {loading ? (
           <div className="p-8">
-            <LoadingState message="Loading account directory..." />
+            <LoadingState message="Loading accounts..." />
           </div>
         ) : filteredUsers.length === 0 ? (
           <div className="p-8">
             <EmptyState
-              title="No matching accounts"
-              subtitle="Adjust your search or filters, or create a new account above."
+              title="No accounts found"
+              subtitle="Try adjusting your search or filter."
             />
           </div>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[880px] text-left text-xs">
+            <table className="w-full min-w-[820px] text-left text-[12.5px]">
               <thead>
-                <tr className="border-b border-[#D9DDD6] bg-[#F9F9F6] font-mono text-[10px] uppercase tracking-[0.08em] text-[#5C6B77]">
-                  <th className="py-3 pl-5 pr-4">User</th>
-                  <th className="py-3 pr-4">Role</th>
-                  <th className="py-3 pr-4">Department &amp; Title</th>
-                  <th className="py-3 pr-4">Status</th>
-                  {isMainAdmin && <th className="py-3 pr-4">Password Status</th>}
-                  <th className="py-3 pl-4 pr-5 text-right">Action</th>
+                <tr className="border-b border-[#D9DDD6] font-mono text-[10px] uppercase tracking-[0.09em] text-[#5C6B77]">
+                  <th className="py-3 pl-5 pr-4 font-medium">User</th>
+                  <th className="py-3 pr-4 font-medium">Role</th>
+                  <th className="py-3 pr-4 font-medium">Department</th>
+                  <th className="py-3 pr-4 font-medium">Status</th>
+                  {isMainAdmin && <th className="py-3 pr-4 font-medium">Password</th>}
+                  <th className="py-3 pl-4 pr-5 text-right font-medium">Action</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#ECEEE8]">
@@ -809,27 +722,25 @@ export const UsersPage: React.FC = () => {
                   const isSelf = u.uid === actor?.uid;
                   const canEditThisUser =
                     isMainAdmin || (isResourceManager && u.role !== 'main_admin');
-                  const rs = getRoleStyle(u.role);
+                  const st = getStatusDot(u.accountStatus);
                   return (
                     <tr
                       key={u.uid}
                       onClick={() => canEditThisUser && openEditModal(u)}
                       className={`group transition-colors ${
-                        canEditThisUser ? 'cursor-pointer hover:bg-[#F5F7F6]' : 'hover:bg-[#FAFAFA]'
+                        canEditThisUser ? 'cursor-pointer hover:bg-[#F7F7F4]' : ''
                       }`}
                     >
                       <td className="py-3.5 pl-5 pr-4">
                         <div className="flex items-center gap-3">
-                          <div
-                            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[11.5px] font-bold tracking-[0.03em] ${rs.avatarBg} ${rs.avatarText}`}
-                          >
+                          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#D9DDD6] bg-[#F2F3EE] text-[10.5px] font-bold text-[#10243A]">
                             {getInitials(u.name)}
                           </div>
                           <div className="min-w-0">
-                            <p className="truncate text-[13px] font-semibold text-[#10243A]">
+                            <p className="truncate font-semibold text-[#10243A]">
                               {u.name}
                               {isSelf && (
-                                <span className="ml-1.5 rounded-[3px] bg-[#E7F4F2] px-1.5 py-0.5 font-mono text-[9.5px] font-semibold uppercase tracking-[0.06em] text-[#0F635D]">
+                                <span className="ml-2 font-mono text-[10px] font-medium uppercase tracking-[0.06em] text-[#788794]">
                                   You
                                 </span>
                               )}
@@ -841,42 +752,38 @@ export const UsersPage: React.FC = () => {
 
                       <td className="py-3.5 pr-4">
                         <span
-                          className={`inline-flex items-center gap-1.5 rounded-[4px] border px-2.5 py-1 text-[11px] font-semibold ${rs.badge}`}
+                          className={
+                            u.role === 'main_admin'
+                              ? 'font-semibold text-[#10243A]'
+                              : 'font-medium text-[#3F4D57]'
+                          }
                         >
-                          {u.role === 'main_admin' ? (
-                            <Shield className="h-3 w-3" />
-                          ) : u.role === 'resource_manager' ? (
-                            <UserCheck className="h-3 w-3" />
-                          ) : null}
                           {ROLE_DISPLAY_NAMES[u.role]}
                         </span>
                       </td>
 
                       <td className="py-3.5 pr-4">
-                        <p className="text-[12.5px] font-medium text-[#10243A]">
+                        <p className="font-medium text-[#10243A]">
                           {u.departmentId
                             ? DEPARTMENT_NAMES[u.departmentId] || u.departmentId
                             : 'Hospital-Wide'}
                         </p>
-                        <p className="text-[11px] text-[#5C6B77]">{u.designation}</p>
+                        <p className="text-[11px] text-[#687887]">{u.designation}</p>
                       </td>
 
                       <td className="py-3.5 pr-4">
-                        <StatusBadge status={u.accountStatus} />
+                        <span className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[#3F4D57]">
+                          <span className={`h-1.5 w-1.5 rounded-full ${st.dot}`} />
+                          {st.label}
+                        </span>
                       </td>
 
                       {isMainAdmin && (
                         <td className="py-3.5 pr-4">
-                          <div className="flex flex-col gap-0.5">
-                            <span className="inline-flex items-center gap-1.5 text-[11.5px] font-medium text-[#10243A]">
-                              <Lock className="h-3 w-3 text-[#176B87]" />
-                              {u.passwordManagedBy || 'Encrypted (Protected)'}
-                            </span>
-                            <span className="text-[10.5px] text-[#687887]">
-                              {formatDate(u.passwordUpdatedAt)}
-                              {u.passwordUpdatedBy ? ` · ${u.passwordUpdatedBy}` : ''}
-                            </span>
-                          </div>
+                          <p className="text-[12px] text-[#3F4D57]">Encrypted</p>
+                          <p className="text-[10.5px] text-[#788794]">
+                            {formatDate(u.passwordUpdatedAt)}
+                          </p>
                         </td>
                       )}
 
@@ -888,15 +795,13 @@ export const UsersPage: React.FC = () => {
                           <button
                             type="button"
                             onClick={() => openEditModal(u)}
-                            className="inline-flex items-center gap-1.5 rounded-[5px] border border-[#C5CCC6] bg-white px-3 py-1.5 text-[11.5px] font-semibold text-[#10243A] transition-all group-hover:border-[#168C83] hover:bg-[#168C83] hover:border-[#168C83] hover:text-white"
+                            className="inline-flex items-center gap-1.5 rounded-[5px] border border-[#D9DDD6] bg-white px-3 py-1.5 text-[11.5px] font-medium text-[#10243A] transition-colors hover:border-[#10243A] hover:bg-[#10243A] hover:text-white"
                           >
                             <Pencil className="h-3 w-3" />
                             <span>Edit</span>
                           </button>
                         ) : (
-                          <span className="font-mono text-[10.5px] uppercase tracking-[0.06em] text-[#788794]">
-                            Protected
-                          </span>
+                          <span className="text-[11px] text-[#788794]">—</span>
                         )}
                       </td>
                     </tr>
@@ -909,281 +814,203 @@ export const UsersPage: React.FC = () => {
       </div>
 
       {/* ================================================================
-          EDIT USER & PASSWORD SLIDE-OVER CARD
+          CLEAN CENTERED EDIT USER MODAL (ALL FIELDS VISIBLE, ZERO CLUTTER)
           ================================================================ */}
       {editingUser && canEditUsers && (
         <div
-          className="fixed inset-0 z-50 flex justify-end"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4"
           role="dialog"
           aria-modal="true"
-          aria-labelledby="edit-user-card-title"
+          aria-labelledby="edit-user-title"
         >
-          {/* Backdrop */}
           <div
-            className="ms-backdrop-in fixed inset-0 bg-[#0B1928]/48 backdrop-blur-[2px]"
+            className="ms-backdrop-in fixed inset-0 bg-[#0B1928]/40 backdrop-blur-[2px]"
             onClick={() => !savingEdit && closeEditModal()}
           />
 
-          {/* Slide-over Editorial Panel */}
-          <div className="ms-drawer-right-in relative z-10 flex h-full w-full max-w-[520px] flex-col bg-[#F5F5F0] shadow-2xl border-l border-[#10243A]/15">
-            {/* Hero Identity Header */}
-            <div className="relative bg-[#10243A] px-6 py-6 text-white shrink-0">
-              <div className="flex items-start justify-between gap-4">
-                <div className="flex items-center gap-4 min-w-0">
-                  <div
-                    className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-full border-2 border-white/25 text-[18px] font-bold tracking-[0.03em] ${editStyle.avatarBg} ${editStyle.avatarText}`}
-                  >
-                    {getInitials(editName || editingUser.name)}
-                  </div>
-                  <div className="min-w-0">
-                    <p className="font-mono text-[9.5px] uppercase tracking-[0.16em] text-[#9EDAD6]">
-                      Account Editor {editIsSelf ? '· Your Account' : ''}
-                    </p>
-                    <h3
-                      id="edit-user-card-title"
-                      className="font-display truncate text-[20px] font-bold leading-tight tracking-[-0.02em] text-white mt-0.5"
-                    >
-                      {editName || editingUser.name}
-                    </h3>
-                    <p className="truncate text-[12px] text-white/70 mt-0.5">
-                      {editingUser.email}
-                    </p>
-                  </div>
+          <div className="ms-panel-in relative z-10 w-full max-w-[560px] rounded-[10px] border border-[#D9DDD6] bg-white shadow-[0_24px_64px_-16px_rgba(16,36,58,0.28)] overflow-hidden">
+            {/* Minimal White Header */}
+            <div className="flex items-start justify-between gap-4 border-b border-[#ECEEE8] px-6 py-5">
+              <div className="flex items-center gap-3.5 min-w-0">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#D9DDD6] bg-[#F2F3EE] text-[12px] font-bold text-[#10243A]">
+                  {getInitials(editName || editingUser.name)}
                 </div>
-                <button
-                  type="button"
-                  onClick={closeEditModal}
-                  disabled={savingEdit}
-                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[5px] bg-white/10 text-white/80 hover:bg-white/20 hover:text-white transition-colors"
-                  aria-label="Close edit user card"
-                >
-                  <X className="h-4 w-4" />
-                </button>
+                <div className="min-w-0">
+                  <h3
+                    id="edit-user-title"
+                    className="truncate text-[16px] font-bold tracking-[-0.015em] text-[#10243A]"
+                  >
+                    {editName || editingUser.name}
+                    {editIsSelf && (
+                      <span className="ml-2 font-mono text-[10px] font-medium uppercase tracking-[0.06em] text-[#788794]">
+                        You
+                      </span>
+                    )}
+                  </h3>
+                  <p className="truncate text-[12px] text-[#5C6B77]">
+                    {editingUser.email}
+                  </p>
+                </div>
               </div>
-
-              <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-white/15 pt-3.5">
-                <span className="inline-flex items-center gap-1.5 rounded-[3px] bg-white/12 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-white">
-                  {ROLE_DISPLAY_NAMES[editRole]}
-                </span>
-                <span className="inline-flex items-center gap-1.5 rounded-[3px] bg-white/12 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-[#9EDAD6]">
-                  <Building2 className="h-3 w-3" />
-                  {editRole === 'department_manager' || editRole === 'medical_staff'
-                    ? DEPARTMENT_NAMES[editDepartmentId]
-                    : 'Hospital-Wide'}
-                </span>
-                <span
-                  className={`inline-flex items-center gap-1.5 rounded-[3px] px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.08em] ${
-                    editStatus === 'active'
-                      ? 'bg-[#168C83]/30 text-[#B4F0EB]'
-                      : 'bg-[#C98924]/30 text-[#FFE0A6]'
-                  }`}
-                >
-                  <span
-                    className={`h-1.5 w-1.5 rounded-full ${
-                      editStatus === 'active' ? 'bg-[#6CE5DA]' : 'bg-[#F5B951]'
-                    }`}
-                  />
-                  {editStatus}
-                </span>
-              </div>
+              <button
+                type="button"
+                onClick={closeEditModal}
+                disabled={savingEdit}
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[5px] text-[#788794] hover:bg-[#F5F5F0] hover:text-[#10243A]"
+                aria-label="Close modal"
+              >
+                <X className="h-4 w-4" />
+              </button>
             </div>
 
-            {/* Scrollable Form Body */}
-            <form
-              id="edit-user-form"
-              onSubmit={saveUserEdit}
-              className="flex-1 overflow-y-auto px-6 py-5 space-y-5"
-            >
+            {/* Clean Flat Form — Everything visible above the fold */}
+            <form onSubmit={saveUserEdit} className="px-6 py-5 space-y-5">
               {editError && (
                 <div
                   role="alert"
-                  className="ms-panel-in rounded-[6px] border border-[#DFB0B0] border-l-[3px] border-l-[#A93636] bg-white px-4 py-3 text-[12px] font-medium text-[#8C2B2B]"
+                  className="border-l-[3px] border-l-[#A93636] bg-[#FAF4F4] px-3.5 py-2.5 text-[12px] font-medium text-[#8C2B2B]"
                 >
                   {editError}
                 </div>
               )}
 
-              {/* Section 01: Profile Details */}
-              <div className="rounded-[8px] border border-[#D9DDD6] bg-white p-5 space-y-4">
-                <div className="flex items-center justify-between border-b border-[#ECEEE8] pb-2.5">
-                  <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#5C6B77]">
-                    01 · Profile Details
-                  </p>
+              {/* Identity */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-[11px] font-semibold text-[#3F4D57] mb-1.5">
+                    Full Name
+                  </label>
+                  <input
+                    required
+                    type="text"
+                    value={editName}
+                    onChange={(e) => setEditName(e.target.value)}
+                    className="w-full h-10 px-3 text-[13px]"
+                  />
                 </div>
-                <div className="space-y-3.5">
-                  <div>
-                    <label className="block text-[11px] font-semibold text-[#10243A] mb-1.5">
-                      Full Name
-                    </label>
-                    <input
-                      required
-                      type="text"
-                      value={editName}
-                      onChange={(e) => setEditName(e.target.value)}
-                      className="w-full h-10 px-3.5 text-[13px]"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-[11px] font-semibold text-[#10243A] mb-1.5">
-                      Designation / Title
-                    </label>
-                    <input
-                      required
-                      type="text"
-                      value={editDesignation}
-                      onChange={(e) => setEditDesignation(e.target.value)}
-                      className="w-full h-10 px-3.5 text-[13px]"
-                    />
-                  </div>
+                <div>
+                  <label className="block text-[11px] font-semibold text-[#3F4D57] mb-1.5">
+                    Designation
+                  </label>
+                  <input
+                    required
+                    type="text"
+                    value={editDesignation}
+                    onChange={(e) => setEditDesignation(e.target.value)}
+                    className="w-full h-10 px-3 text-[13px]"
+                  />
                 </div>
               </div>
 
-              {/* Section 02: Role & Access Scope */}
-              <div className="rounded-[8px] border border-[#D9DDD6] bg-white p-5 space-y-4">
-                <div className="flex items-center justify-between border-b border-[#ECEEE8] pb-2.5">
-                  <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#5C6B77]">
-                    02 · Role &amp; Access Scope
-                  </p>
-                  {editRoleLocked && (
-                    <span className="font-mono text-[9.5px] uppercase tracking-[0.08em] text-[#788794]">
-                      Role Locked
-                    </span>
+              {/* Role & Department */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-[11px] font-semibold text-[#3F4D57] mb-1.5">
+                    Role
+                  </label>
+                  {editRoleLocked ? (
+                    <input
+                      type="text"
+                      readOnly
+                      value={ROLE_DISPLAY_NAMES[editingUser.role]}
+                      className="w-full h-10 px-3 text-[13px] bg-[#F5F5F0] text-[#5C6B77] cursor-not-allowed"
+                    />
+                  ) : (
+                    <CustomSelect
+                      value={editRole}
+                      onChange={(v) => setEditRole(v as UserRole)}
+                      options={editRoleSelectOptions}
+                    />
                   )}
                 </div>
 
-                {editRoleLocked ? (
-                  <div className="rounded-[6px] border border-[#E2E5DF] bg-[#F7F7F3] px-3.5 py-3">
-                    <p className="text-[12.5px] font-semibold text-[#10243A]">
-                      {ROLE_DISPLAY_NAMES[editingUser.role]}
-                    </p>
-                    <p className="text-[11px] text-[#5C6B77] mt-0.5">
-                      {ROLE_DESCRIPTIONS[editingUser.role]}
-                    </p>
-                  </div>
-                ) : (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    {editRoleOptions.map((r) => {
-                      const selected = editRole === r;
-                      return (
-                        <button
-                          key={r}
-                          type="button"
-                          onClick={() => setEditRole(r)}
-                          className={`rounded-[6px] border p-3 text-left transition-all ${
-                            selected
-                              ? 'border-[#168C83] bg-[#EFF8F7] ring-1 ring-[#168C83]/30'
-                              : 'border-[#D9DDD6] bg-white hover:border-[#10243A]/40'
-                          }`}
-                        >
-                          <div className="flex items-center justify-between gap-2">
-                            <span className="text-[12px] font-bold text-[#10243A]">
-                              {ROLE_DISPLAY_NAMES[r]}
-                            </span>
-                            <span
-                              className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full border ${
-                                selected
-                                  ? 'border-[#168C83] bg-[#168C83] text-white'
-                                  : 'border-[#C5CCC6]'
-                              }`}
-                            >
-                              {selected && <Check className="h-2.5 w-2.5" />}
-                            </span>
-                          </div>
-                          <p className="mt-1 text-[10.5px] leading-snug text-[#5C6B77]">
-                            {ROLE_DESCRIPTIONS[r]}
-                          </p>
-                        </button>
-                      );
-                    })}
-                  </div>
-                )}
-
-                {(editRole === 'department_manager' || editRole === 'medical_staff') && (
-                  <div>
-                    <label className="block text-[11px] font-semibold text-[#10243A] mb-1.5">
-                      Assigned Department
-                    </label>
+                <div>
+                  <label className="block text-[11px] font-semibold text-[#3F4D57] mb-1.5">
+                    Department
+                  </label>
+                  {editNeedsDept ? (
                     <CustomSelect
                       value={editDepartmentId}
                       onChange={(v) => setEditDepartmentId(v as DepartmentId)}
                       options={ALL_DEPARTMENTS.map((d) => ({ value: d.id, label: d.name }))}
                     />
-                  </div>
-                )}
-
-                <div>
-                  <label className="block text-[11px] font-semibold text-[#10243A] mb-1.5">
-                    Account Status
-                  </label>
-                  {editIsSelf ? (
-                    <div className="flex items-center gap-2 rounded-[5px] border border-[#E2E5DF] bg-[#F7F7F3] px-3.5 py-2.5 text-[12px] text-[#5C6B77]">
-                      <CheckCircle2 className="h-3.5 w-3.5 text-[#168C83]" />
-                      Active — your own account cannot be suspended here.
-                    </div>
                   ) : (
-                    <div className="grid grid-cols-3 gap-1.5 rounded-[6px] border border-[#D9DDD6] bg-[#F5F5F0] p-1">
-                      {(
-                        [
-                          { id: 'active', label: 'Active', activeCls: 'bg-[#168C83] text-white' },
-                          { id: 'suspended', label: 'Suspended', activeCls: 'bg-[#C98924] text-white' },
-                          { id: 'deactivated', label: 'Inactive', activeCls: 'bg-[#A93636] text-white' },
-                        ] as const
-                      ).map((opt) => {
-                        const selected = editStatus === opt.id;
-                        return (
-                          <button
-                            key={opt.id}
-                            type="button"
-                            onClick={() => setEditStatus(opt.id)}
-                            className={`rounded-[4px] py-2 text-[11.5px] font-semibold transition-all ${
-                              selected ? opt.activeCls : 'text-[#5C6B77] hover:text-[#10243A]'
-                            }`}
-                          >
-                            {opt.label}
-                          </button>
-                        );
-                      })}
-                    </div>
+                    <input
+                      type="text"
+                      readOnly
+                      value="Hospital-Wide"
+                      className="w-full h-10 px-3 text-[13px] bg-[#F5F5F0] text-[#5C6B77] cursor-not-allowed"
+                    />
                   )}
                 </div>
               </div>
 
-              {/* Section 03: Security & Password */}
-              <div className="rounded-[8px] border border-[#176B87]/25 bg-white p-5 space-y-4">
-                <div className="flex items-start justify-between gap-2 border-b border-[#ECEEE8] pb-2.5">
-                  <div>
-                    <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#176B87] inline-flex items-center gap-1.5">
-                      <KeyRound className="h-3 w-3" />
-                      03 · Security &amp; Password
-                    </p>
-                    <p className="mt-1 text-[11px] text-[#5C6B77]">
-                      Last updated: {formatDate(editingUser.passwordUpdatedAt)}
-                      {editingUser.passwordUpdatedBy ? ` · by ${editingUser.passwordUpdatedBy}` : ''}
-                    </p>
+              {/* Account Status — clean monochrome segmented control */}
+              <div>
+                <label className="block text-[11px] font-semibold text-[#3F4D57] mb-1.5">
+                  Account Status
+                </label>
+                {editIsSelf ? (
+                  <p className="text-[12px] text-[#5C6B77] py-1">
+                    Active — your own account cannot be suspended here.
+                  </p>
+                ) : (
+                  <div className="inline-grid w-full grid-cols-3 rounded-[6px] border border-[#D9DDD6] bg-[#F5F5F0] p-1">
+                    {(
+                      [
+                        { id: 'active', label: 'Active' },
+                        { id: 'suspended', label: 'Suspended' },
+                        { id: 'deactivated', label: 'Inactive' },
+                      ] as const
+                    ).map((opt) => {
+                      const selected = editStatus === opt.id;
+                      const dot = getStatusDot(opt.id).dot;
+                      return (
+                        <button
+                          key={opt.id}
+                          type="button"
+                          onClick={() => setEditStatus(opt.id)}
+                          className={`inline-flex items-center justify-center gap-1.5 rounded-[4px] py-1.5 text-[12px] transition-all ${
+                            selected
+                              ? 'bg-white font-semibold text-[#10243A] shadow-sm'
+                              : 'font-medium text-[#5C6B77] hover:text-[#10243A]'
+                          }`}
+                        >
+                          <span className={`h-1.5 w-1.5 rounded-full ${dot}`} />
+                          {opt.label}
+                        </button>
+                      );
+                    })}
                   </div>
-                  <span className="rounded-[3px] bg-[#E8F2F6] px-2 py-0.5 font-mono text-[9.5px] font-semibold uppercase tracking-[0.06em] text-[#125268]">
-                    Encrypted
+                )}
+              </div>
+
+              {/* Password Section — flat hairline divider, zero box */}
+              <div className="border-t border-[#ECEEE8] pt-4 space-y-3">
+                <div className="flex items-baseline justify-between gap-2">
+                  <label className="text-[11px] font-semibold text-[#3F4D57]">
+                    Change Password <span className="font-normal text-[#788794]">(optional)</span>
+                  </label>
+                  <span className="text-[11px] text-[#788794]">
+                    Last set: {formatDate(editingUser.passwordUpdatedAt)}
                   </span>
                 </div>
 
-                <div className="space-y-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-[11px] font-semibold text-[#10243A] mb-1.5">
-                      New Password <span className="font-normal text-[#788794]">(optional)</span>
-                    </label>
                     <div className="relative">
                       <input
                         type={showEditPassword ? 'text' : 'password'}
                         value={editPassword}
                         onChange={(e) => setEditPassword(e.target.value)}
-                        placeholder="Leave blank to keep current password"
-                        className="w-full h-10 px-3.5 pr-10 text-[13px]"
+                        placeholder="New password (min 8 chars)"
+                        className="w-full h-10 px-3 pr-9 text-[13px]"
                       />
                       <button
                         type="button"
                         aria-label={showEditPassword ? 'Hide password' : 'Show password'}
                         onClick={() => setShowEditPassword((v) => !v)}
-                        className="absolute right-2 top-1/2 -translate-y-1/2 flex h-7 w-7 items-center justify-center rounded text-[#5C6B77] hover:bg-[#F2F3EE]"
+                        className="absolute right-2 top-1/2 -translate-y-1/2 flex h-7 w-7 items-center justify-center rounded text-[#5C6B77] hover:text-[#10243A]"
                       >
                         {showEditPassword ? (
                           <EyeOff className="h-4 w-4" />
@@ -1192,72 +1019,64 @@ export const UsersPage: React.FC = () => {
                         )}
                       </button>
                     </div>
-                    <PasswordStrengthBar password={editPassword} />
+                    <PasswordStrengthLine password={editPassword} />
                   </div>
 
-                  {(editPassword.length > 0 || editConfirmPassword.length > 0) && (
-                    <div className="ms-panel-in">
-                      <label className="block text-[11px] font-semibold text-[#10243A] mb-1.5">
-                        Confirm New Password
-                      </label>
-                      <input
-                        type={showEditPassword ? 'text' : 'password'}
-                        value={editConfirmPassword}
-                        onChange={(e) => setEditConfirmPassword(e.target.value)}
-                        placeholder="Re-enter new password"
-                        className="w-full h-10 px-3.5 text-[13px]"
-                      />
-                      {editConfirmPassword.length > 0 && (
-                        <p
-                          className={`mt-1.5 inline-flex items-center gap-1 text-[11px] font-medium ${
-                            editPasswordsMatch ? 'text-[#168C83]' : 'text-[#A93636]'
-                          }`}
-                        >
-                          {editPasswordsMatch ? (
-                            <>
-                              <Check className="h-3.5 w-3.5" />
-                              Passwords match
-                            </>
-                          ) : (
-                            'Passwords do not match'
-                          )}
-                        </p>
-                      )}
-                    </div>
-                  )}
+                  <div>
+                    <input
+                      type={showEditPassword ? 'text' : 'password'}
+                      value={editConfirmPassword}
+                      onChange={(e) => setEditConfirmPassword(e.target.value)}
+                      placeholder="Confirm new password"
+                      className="w-full h-10 px-3 text-[13px]"
+                    />
+                    {editConfirmPassword.length > 0 && (
+                      <p
+                        className={`mt-1.5 inline-flex items-center gap-1 text-[11px] ${
+                          editPasswordsMatch ? 'text-[#10243A]' : 'text-[#A93636]'
+                        }`}
+                      >
+                        {editPasswordsMatch ? (
+                          <>
+                            <Check className="h-3 w-3" />
+                            Passwords match
+                          </>
+                        ) : (
+                          'Passwords do not match'
+                        )}
+                      </p>
+                    )}
+                  </div>
+                </div>
+              </div>
 
-                  <p className="rounded-[5px] bg-[#F5F5F0] px-3 py-2 text-[11px] text-[#5C6B77] leading-relaxed">
-                    Passwords are encrypted immediately and never stored in plain text. Setting a new password automatically signs out previous active sessions.
-                  </p>
+              {/* Clean Footer */}
+              <div className="flex items-center justify-between gap-3 border-t border-[#ECEEE8] pt-4">
+                <span className="text-[11px] text-[#788794]">
+                  {wantsPasswordEdit
+                    ? 'Previous sessions sign out after saving'
+                    : 'Leave password blank to keep current'}
+                </span>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={closeEditModal}
+                    disabled={savingEdit}
+                    className="h-9 rounded-[5px] border border-[#C5CCC6] bg-white px-4 text-[12px] font-medium text-[#10243A] hover:bg-[#F5F5F0] disabled:opacity-50"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={savingEdit}
+                    className="inline-flex h-9 items-center gap-2 rounded-[5px] bg-[#10243A] px-5 text-[12px] font-semibold text-white hover:bg-[#1E3A56] disabled:opacity-60"
+                  >
+                    {savingEdit && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
+                    <span>{savingEdit ? 'Saving...' : 'Save Changes'}</span>
+                  </button>
                 </div>
               </div>
             </form>
-
-            {/* Sticky Footer */}
-            <div className="flex items-center justify-between gap-3 border-t border-[#D9DDD6] bg-white px-6 py-4 shrink-0">
-              <span className="text-[11px] text-[#5C6B77]">
-                Changes take effect immediately
-              </span>
-              <div className="flex items-center gap-2.5">
-                <button
-                  type="button"
-                  onClick={closeEditModal}
-                  disabled={savingEdit}
-                  className="h-10 rounded-[5px] border border-[#C5CCC6] bg-white px-4 text-[12px] font-semibold text-[#10243A] hover:bg-[#F5F5F0] disabled:opacity-50"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  form="edit-user-form"
-                  disabled={savingEdit}
-                  className="inline-flex h-10 items-center gap-2 rounded-[5px] bg-[#168C83] px-5 text-[12px] font-semibold text-white hover:bg-[#12736B] disabled:opacity-60"
-                >
-                  {savingEdit && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
-                  <span>{savingEdit ? 'Saving...' : 'Save Changes'}</span>
-                </button>
-              </div>
-            </div>
           </div>
         </div>
       )}
